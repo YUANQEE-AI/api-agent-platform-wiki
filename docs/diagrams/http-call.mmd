@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant App as 调用应用
+    participant GW as Gravitee 网关
+    participant Adapter as 业务适配服务
+    participant DB as 额度账本
+    participant API as 普通 HTTP 后端
+    App->>GW: HTTP 请求、订阅密钥、幂等键
+    GW->>Adapter: 应用编号、产品路径、请求参数
+    Adapter->>DB: 核对归属、权限与重复请求
+    alt 首次调用且额度充足
+        Adapter->>DB: 预留额度
+        Adapter->>API: HTTP 方法、后端路径、参数、服务端凭据
+        API-->>Adapter: HTTP 状态码、响应体
+        Adapter->>DB: 保存结果、结算与待发送事件
+    else 原请求已结束且内容一致
+        DB-->>Adapter: 读取原调用编号、结果与费用
+    end
+    Adapter-->>GW: HTTP 状态码、调用编号、结果与费用
+    GW-->>App: HTTP 响应

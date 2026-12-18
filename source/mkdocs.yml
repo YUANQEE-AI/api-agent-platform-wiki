@@ -44,6 +44,7 @@ nav:
   - 平台使用手册:
       - "登录与账号": login.md
       - "用预置应用试用": first-call.md
+      - "调用普通 HTTP API": http-call.md
       - "浏览产品目录": catalog.md
       - "用自己的应用订阅": apps.md
       - "发布已有 API": publish.md

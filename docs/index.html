@@ -748,6 +748,29 @@
   
   
     <li class="md-nav__item">
+      <a href="http-call.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    调用普通 HTTP API
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="catalog.html" class="md-nav__link">
         
   
@@ -1459,7 +1482,7 @@
 </table>
 <p>两类应用分别登记、订阅和授权，共用同一网关。应用部署在内网或公网均不改变其归属。</p>
 <h2 id="12">1.2 服务接入<a class="headerlink" href="#12" title="Permanent link">¶</a></h2>
-<p><strong>直接接入</strong>。已有服务保留原来的运行环境。服务团队登记接口地址、参数和成功条件。平台将公开路径映射到对应的服务。前四类操作均可由后端直接执行。</p>
+<p><strong>普通 HTTP API</strong>。已有服务保留原来的运行环境。应用向网关发送 HTTP 请求，业务适配服务按产品路径调用后端。前四类操作均可直接执行。<a href="integration.html#http-api">调用时序</a> · <a href="http-call.html">HTTP 请求与响应示例</a></p>
 <p><strong>Agent 接入</strong>。开发者在 kagent 中配置助手。开发者选择运行框架和模型，指定提示词、技能与工具。Kubernetes 运行助手实例。助手可以通过工具调用已授权的服务接口。平台再将助手的任务接口发布为独立产品。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/overview.svg" data-desc-position="bottom"><img alt="应用经统一网关和业务适配服务，分别调用业务后端或助手，两条路径共用账本与计费系统。" src="images/overview.svg"></a></p>
 <p><em>图 1-1　目标架构。实线表示请求或写入，虚线表示后台计量。</em></p>

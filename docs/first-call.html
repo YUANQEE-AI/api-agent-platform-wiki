@@ -13,7 +13,7 @@
         <link rel="prev" href="login.html">
       
       
-        <link rel="next" href="catalog.html">
+        <link rel="next" href="http-call.html">
       
       
       <link rel="icon" href="assets/images/favicon.png">
@@ -714,27 +714,35 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="怎样验证自己新建的应用">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#http" class="md-nav__link">
-    <span class="md-ellipsis">
-      开发者示例 · 用新应用调用 HTTP 回显
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="http-call.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    调用普通 HTTP API
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -1395,21 +1403,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="怎样验证自己新建的应用">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#http" class="md-nav__link">
-    <span class="md-ellipsis">
-      开发者示例 · 用新应用调用 HTTP 回显
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
     </ul>
@@ -1429,6 +1422,7 @@
 
 
 <h1 id="_1">用预置应用完成第一次调用<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p>单独调用普通接口时，参见<a href="http-call.html">普通 HTTP API 的请求与响应</a>。以下步骤一次验证三个预置产品。</p>
 <p>使用预置外部应用 A 可以直接验证三个产品。每轮全部成功会消耗 <strong>12 美分测试额度</strong>。你可以在窗口里看到每个产品的调用编号。</p>
 <ol>
 <li>打开本机项目的 <code>outputs</code> 文件夹。</li>
@@ -1474,14 +1468,7 @@
 <h2 id="_3">怎样验证自己新建的应用<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <p>菜单第 4 项始终使用预置应用。新建应用时，请先让管理员完成账户绑定。开发者用新应用的订阅密钥发一次请求，再按调用编号核对归属。</p>
 <p><a href="agent-use.html">查看助手结果</a> · <a href="billing.html">核对调用费用</a> · <a href="troubleshoot.html">按错误码排查</a></p>
-<h3 id="http">开发者示例 · 用新应用调用 HTTP 回显<a class="headerlink" href="#http" title="Permanent link">¶</a></h3>
-<p>在 macOS 终端中执行下列命令。命令会提示粘贴订阅 Key，密钥不会显示在屏幕上。</p>
-<div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-s<span class="w"> </span><span class="s1">'TRIAL_KEY?粘贴 HTTP 订阅密钥并回车：'</span>
-<span class="nb">echo</span>
-curl<span class="w"> </span>-i<span class="w"> </span>http://localhost:18082/v1/echo<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Gravitee-Api-Key: </span><span class="nv">$TRIAL_KEY</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="k">$(</span>uuidgen<span class="k">)</span><span class="s2">"</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"input":"hello"}'</span>
-<span class="nb">unset</span><span class="w"> </span>TRIAL_KEY
-</code></pre></div>
-<p>预期返回 HTTP 200，<code>usage.cost_cents</code> 为 1。每次新业务请求都必须使用新的幂等键。</p>
+<p><a href="http-call.html">使用新应用调用普通 HTTP API</a> · <a href="integration.html#http-api">查看调用时序</a></p>
 
 
 
@@ -1534,13 +1521,13 @@ curl<span class="w"> </span>-i<span class="w"> </span>http://localhost:18082/v1/
         
         
           
-          <a href="catalog.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 浏览产品目录">
+          <a href="http-call.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 调用普通 HTTP API">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                浏览产品目录
+                调用普通 HTTP API
               </div>
             </div>
             <div class="md-footer__button md-icon">

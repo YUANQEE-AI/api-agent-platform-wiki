@@ -30,6 +30,7 @@ GitHub Pages 只托管静态文档。手册中的 `localhost` 指读者自己的
 
 - [登录与账号](source/docs/login.md)
 - [用预置应用试用](source/docs/first-call.md)
+- [调用普通 HTTP API](source/docs/http-call.md)
 - [浏览产品目录](source/docs/catalog.md)
 - [用自己的应用订阅](source/docs/apps.md)
 - [发布已有 API](source/docs/publish.md)
