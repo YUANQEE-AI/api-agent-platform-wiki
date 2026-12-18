@@ -25,7 +25,7 @@
 
 ## 1.3 普通 HTTP API 调用设计
 
-普通 API 的调用方只实现 HTTP 客户端。调用方不需要实现 A2A，也不需要连接 kagent。平台把外部路径映射到业务适配服务，再由业务适配服务调用后端 HTTP API。
+应用向网关发送 HTTP 请求。业务适配服务按产品路径调用后端 HTTP API。
 
 | 调用阶段 | 调用方 → 平台 | 平台内部动作 | 返回给调用方 |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Content-Type: application/json
 
 ## 1.4 Agent API 调用设计
 
-Agent API 对调用方仍然是 HTTP API。业务适配服务收到请求后，才使用 A2A `SendMessage` 调用 kagent。kagent 再按 MCP 调用获准的工具。A2A 和 MCP 都是平台内部协议，不是普通 API 调用方的必需依赖。
+Agent API 对外仍是 HTTP。业务适配服务用 A2A `SendMessage` 调用 kagent，kagent 按 MCP 调用工具。A2A 与 MCP 是平台内部协议。
 
 | 路径 | 应用协议 | 平台内部协议 | 适用对象 |
 | --- | --- | --- | --- |

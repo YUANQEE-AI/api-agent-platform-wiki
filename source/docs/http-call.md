@@ -1,6 +1,6 @@
 # 调用普通 HTTP API
 
-应用直接向 Gravitee 网关发送 HTTP 请求。普通接口不需要 Agent、模型、会话编号或 A2A 消息。下面的请求与响应取自本机回显接口。
+应用向 Gravitee 网关发送 HTTP 请求。以下请求与响应取自本机回显接口。
 
 ## 1　确认地址与凭据
 
@@ -78,4 +78,4 @@ curl -i "$GATEWAY_URL/v1/echo" \
 
 ## 5　执行边界
 
-本机回显逻辑在业务适配服务内执行。接入独立 HTTP 后端时，适配服务还要按路由配置构造上游请求。参见[普通 HTTP API 调用时序](integration.md#http-api)。只有[Agent 任务路径](agent-flow.md)使用 A2A。
+本机回显逻辑在业务适配服务内执行。接入独立 HTTP 后端时，适配服务按路由配置构造上游请求。参见[普通 HTTP API 调用时序](integration.md#http-api)。

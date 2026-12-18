@@ -1459,7 +1459,7 @@
 
 <h1 id="07">07　总体架构与组件集成<a class="headerlink" href="#07" title="Permanent link">¶</a></h1>
 <h2 id="71">7.1 目标部署关系<a class="headerlink" href="#71" title="Permanent link">¶</a></h2>
-<p><strong>应用通过 HTTP 调用网关。</strong> 普通 API 请求由业务适配服务直接交给对应的 HTTP 后端。只有 Agent 任务才由业务适配服务通过 A2A 发给 kagent。调用方无须实现 A2A。</p>
+<p><strong>应用通过 HTTP 调用网关。</strong> 普通 API 由业务适配服务转发给 HTTP 后端。Agent 任务由业务适配服务通过 A2A 发给 kagent。</p>
 <table>
 <thead>
 <tr>
