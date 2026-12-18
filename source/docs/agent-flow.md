@@ -1,6 +1,6 @@
 # Agent 调用链与结果
 
-应用向 `POST /v1/agent` 提交任务目标，并携带订阅密钥和幂等键。业务适配服务通过 A2A 向 kagent 发送任务，Agent 再通过 MCP 调用模型和工具。
+应用向 `POST /v1/agent` 提交任务目标，并携带订阅密钥和幂等键。业务适配服务作为 A2A 客户端，通过 `SendMessage` 向 kagent 的 Agent 运行时提交任务。运行时负责组织模型推理、工具调用、技能、插件和子 Agent。当前原型通过 MCP 接入企业工具，但 MCP 不是 Agent 的唯一能力边界。
 
 ![从用户提问到助手调用工具，最后结算并返回应用](images/agent-flow.svg)
 

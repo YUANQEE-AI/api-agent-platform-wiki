@@ -63,12 +63,12 @@ Content-Type: application/json
 
 ## 1.5 Agent API 调用设计
 
-Agent API 对外仍是 HTTP。业务适配服务用 A2A `SendMessage` 调用 kagent，kagent 按 MCP 调用工具。A2A 与 MCP 是平台内部协议。
+Agent API 对外仍是 HTTP。业务适配服务作为 A2A 客户端，用 `SendMessage` 向 kagent 的 Agent 运行时提交任务。Agent 运行时负责组织模型推理、工具调用、技能、插件和子 Agent。工具可以通过 MCP 接入，也可以由运行时或自定义 Agent 以其他方式提供。A2A、模型调用和 MCP 是平台内部协议。当前原型验证的是 A2A 加 MCP 的企业工具接入路径。
 
 | 路径 | 应用协议 | 平台内部协议 | 适用对象 |
 | --- | --- | --- | --- |
 | 普通 API | HTTP | HTTP | 资源查询、资源变更、数据处理、模型推理 |
-| Agent API | HTTP | A2A → 模型与 MCP 工具 | Agent 任务 |
+| Agent API | HTTP | A2A → Agent 运行时 → 模型、工具和 Agent 编排能力 | Agent 任务 |
 
 ## 1.6 发布与调用
 
