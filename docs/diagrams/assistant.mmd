@@ -1,0 +1,9 @@
+flowchart LR
+    QA[调用应用] -->|操作参数| Detect[数据处理接口]
+    Engineer[任务调用方] -->|任务目标与约束| Agent[Agent]
+    Agent <-->|问题与工具选择| Model[模型]
+    Agent -->|选择工具| Tools[授权工具]
+    Tools --> Detect
+    Tools --> Records[资源查询接口]
+    Tools --> Camera[模型推理接口]
+    style Detect fill:#dbf5ec,stroke:#00796b

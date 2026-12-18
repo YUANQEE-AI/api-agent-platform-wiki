@@ -1,0 +1,70 @@
+site_name: 企业 API 与 Agent 服务平台
+site_url: https://yuanqee-ai.github.io/api-agent-platform-wiki/
+site_description: 服务类型、接口契约、授权、计量与运行架构
+use_directory_urls: false
+theme:
+  name: material
+  language: zh
+  font: false
+  palette:
+    primary: teal
+    accent: teal
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search:
+      lang: zh
+      pipeline: []
+  - glightbox
+markdown_extensions:
+  - tables
+  - attr_list
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+nav:
+  - 平台设计说明:
+      - "01 · 平台总体设计": index.md
+      - "02 · 服务类型与职责边界": scope.md
+      - "03 · 服务发布、订阅与访问控制": approach.md
+      - "04 · Agent 服务设计": assistant.md
+      - "05 · 逻辑架构与数据一致性": logic.md
+      - "06 · 开源组件选型与自研范围": selection.md
+      - "07 · 总体架构与组件集成": integration.md
+      - "08 · 接口契约与调用语义": scenarios.md
+      - "09 · 实现范围与验证边界": evidence.md
+      - "10 · 服务扩展与运行设计": extensions.md
+  - 平台使用手册:
+      - "登录与账号": login.md
+      - "用预置应用试用": first-call.md
+      - "浏览产品目录": catalog.md
+      - "用自己的应用订阅": apps.md
+      - "发布已有 API": publish.md
+      - "创建与发布 Agent": create-agent.md
+      - "读懂助手结果": agent-use.md
+      - "管理客户与授权": customers.md
+      - "核对本次费用": billing.md
+      - "按错误码排查": troubleshoot.md
+  - 技术参考手册:
+      - "Gravitee 门户与网关": gravitee.md
+      - "Kubernetes 与运行依赖": storage.md
+      - "kagent 与企业工具": kagent.md
+      - "工具、模型与记忆接入": resources.md
+      - "一次 Agent 调用": agent-flow.md
+      - "业务适配服务": services.md
+      - "Lago 计费": lago.md
+      - "Superset 对账": reporting.md
+      - "OCR 失败与重试": flow.md
+      - "结算与事件投递": settlement.md
+      - "兼容层接口与迁移": contract.md
+  - 部署与运维手册:
+      - "环境与启动顺序": operations.md
+      - "本机拓扑与兼容层": compatibility.md
+      - "维护、恢复与升级": maintenance.md

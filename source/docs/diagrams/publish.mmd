@@ -1,0 +1,7 @@
+flowchart LR
+    Owner[服务提供方] -->|提交说明| Catalog[API 产品]
+    User[应用负责人] -->|登记| App[调用应用]
+    Catalog --> Choose[选择应用与产品]
+    App --> Choose
+    Choose -->|订阅生效| Key[取得订阅密钥]
+    style Choose fill:#dbf5ec,stroke:#00796b

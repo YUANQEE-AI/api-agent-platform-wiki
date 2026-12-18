@@ -1,0 +1,19 @@
+flowchart TB
+    Portal[Gravitee 门户与控制台] -->|发布路由与订阅| Gateway[Gravitee 网关]
+    Internal[内部应用<br/>本企业自有] -->|订阅密钥与幂等键| Gateway
+    External[外部应用<br/>第三方或外部客户所有] -->|订阅密钥与幂等键| Gateway
+    Gateway -->|应用 ID 与请求| Service[自研业务适配服务<br/>授权 · 预留 · 结算]
+    Service --> HTTP[资源查询与变更]
+    Service --> Inference[数据处理与模型推理]
+    Service -->|A2A| Agent[Agent 任务 · kagent · Kubernetes]
+    Agent --> Model[模型服务]
+    Agent --> MCP[MCP 授权工具]
+    MCP --> HTTP
+    MCP --> Inference
+    Service -->|结算与事件同事务写入| Ledger[(额度账本与待发送事件)]
+    Ledger -. 投递事件 .-> Lago[Lago 计费]
+    Lago -. 计量明细 .-> Report[(PostgreSQL 报表库)]
+    Ledger -. 调用明细 .-> Report
+    Report -. 查询结果 .-> BI[Superset 运营与对账]
+    classDef main fill:#dbf5ec,stroke:#00796b,stroke-width:2px
+    class Service,Gateway main

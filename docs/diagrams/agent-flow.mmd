@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant App as 调用应用
+    participant Service as 网关与业务适配
+    participant Agent as kagent
+    participant Model as 测试模型
+    participant MCP as MCP 服务
+    App->>Service: POST /v1/agent · 读取规范
+    Service->>Service: 核对授权，预留 5 美分
+    Service->>Agent: A2A SendMessage
+    Agent->>Model: 问题和工具定义
+    Model-->>Agent: 选择 company_policy
+    Agent->>MCP: tools/call
+    MCP-->>Agent: 企业 API 规范原文
+    Agent->>Model: 工具返回值
+    Model-->>Agent: 生成回答
+    Agent-->>Service: 任务结果和 contextId
+    Service-->>App: 回答、会话编号和 5 美分费用

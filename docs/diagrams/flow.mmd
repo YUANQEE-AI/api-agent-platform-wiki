@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant App as 报销应用
+    participant GW as Gravitee
+    participant Service as 业务适配服务
+    participant DB as 额度账本
+    participant Lago as Lago
+    App->>GW: POST /v1/ocr · 3 页
+    GW->>Service: 应用 ID、幂等键、页数
+    Service->>DB: 查询原调用，首次请求预留 6 美分
+    alt 本次调用成功
+        Service->>DB: 结算 6 美分，保存结果与事件
+        Service-->>GW: 文本、调用编号与费用
+        GW-->>App: 200 · 6 美分
+    else 业务程序确认上游失败
+        Service->>DB: 释放 6 美分，记录零金额事件
+        Service-->>GW: 错误与退款金额
+        GW-->>App: 502 · 0 美分
+    end
+    Service->>Lago: 后台投递原调用编号和实际金额

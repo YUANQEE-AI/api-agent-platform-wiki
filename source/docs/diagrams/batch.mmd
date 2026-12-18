@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant Client as 调用应用
+    participant Gateway as 网关
+    participant Service as 业务适配服务
+    participant Ledger as 额度账本
+    participant Backend as 执行后端
+    participant Billing as 计费系统
+    Client->>Gateway: 调用凭据、幂等键、输入集合
+    Gateway->>Service: 应用编号、操作及请求内容
+    Service->>Ledger: 查询原调用
+    alt 首次请求且额度充足
+        Service->>Ledger: 按申请单元数预留
+        Service->>Backend: 授权范围与输入集合
+        Backend-->>Service: 逐项状态与结果
+        Service->>Ledger: 按成功单元结算、释放差额、保存事件
+        Service-->>Client: 调用编号、结果与费用
+        Service->>Billing: 后台投递调用编号与金额
+    else 相同请求已结束
+        Ledger-->>Service: 原调用记录
+        Service-->>Client: 返回原结果与原费用
+    end

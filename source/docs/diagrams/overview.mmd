@@ -1,0 +1,10 @@
+flowchart LR
+    Internal[内部应用<br/>本企业自有] --> Gateway[Gravitee 网关]
+    External[外部应用<br/>第三方或外部客户所有] --> Gateway[Gravitee 网关]
+    Gateway --> Service[自研业务适配服务]
+    Service --> Direct[直接执行后端]
+    Service --> Agent[kagent 助手]
+    Agent --> Tools[模型与授权工具]
+    Service --> Ledger[(额度账本)]
+    Ledger -. 后台投递 .-> Lago[Lago 计费]
+    style Service fill:#dbf5ec,stroke:#00796b,stroke-width:2px

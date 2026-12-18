@@ -1,0 +1,15 @@
+flowchart TB
+    Client[调用方应用] -->|订阅密钥| Gateway[Gravitee 网关 · 18082]
+    Gateway -->|应用 ID| Bridge
+    subgraph Local[本机业务适配 · 两个容器]
+       Bridge[bridge · 8100<br/>查绑定与产品策略] -->|内部调用标识| Platform[platform · 8090<br/>查客户与余额 · 执行与结算]
+    end
+    Platform -->|进程内| LocalAPI[HTTP 回显与模拟 OCR]
+    Platform -->|A2A| Agent[kagent · K3s]
+    Agent --> Tools[测试模型与 MCP 工具]
+    Platform --> DB[(SQLite 账本与事件表)]
+    DB -. 后台投递 .-> Lago[Lago 计费]
+    DB -. 调用明细 .-> PG[(PostgreSQL 报表库)]
+    Lago -. 计量记录 .-> PG
+    PG -. 查询结果 .-> BI[Superset 对账]
+    style Local fill:#e8f6f2,stroke:#00796b

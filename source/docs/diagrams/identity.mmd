@@ -1,0 +1,7 @@
+flowchart LR
+    Internal[内部应用<br/>本企业自有] -->|独立订阅| Product[API 产品]
+    External[外部应用<br/>第三方或外部客户所有] -->|独立订阅| Product
+    Internal -->|用量归属| Unit[企业内部核算账户]
+    External -->|用量归属| Customer[外部客户账户]
+    classDef account fill:#dbf5ec,stroke:#00796b
+    class Unit,Customer account

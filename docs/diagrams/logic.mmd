@@ -1,0 +1,12 @@
+flowchart TB
+    Portal[服务目录与管理控制台] -->|配置访问规则| Gate[网关 · 核对订阅]
+    Internal[内部应用<br/>本企业自有] -->|每次调用| Gate
+    External[外部应用<br/>第三方或外部客户所有] -->|每次调用| Gate
+    Gate --> Rules[客户识别、额度检查与路由]
+    Rules --> Tasks[资源查询与变更]
+    Rules --> Model[数据处理与模型推理]
+    Rules --> Assistant[Agent 任务]
+    Tasks & Model & Assistant --> Record[按执行结果记账]
+    Record -.-> Reports[计费与统计分析]
+    classDef primary fill:#dbf5ec,stroke:#00796b
+    class Rules,Record primary
