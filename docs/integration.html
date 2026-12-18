@@ -548,35 +548,12 @@
   
   
     <li class="md-nav__item">
-      <a href="evidence.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    09 · 实现范围与验证边界
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="extensions.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 服务扩展与运行设计
+    09 · 服务扩展与运行设计
     
   </span>
   
@@ -675,7 +652,7 @@
 <h1 id="07">07　总体架构与组件集成<a class="headerlink" href="#07" title="Permanent link">¶</a></h1>
 <h2 id="71">7.1 目标部署关系<a class="headerlink" href="#71" title="Permanent link">¶</a></h2>
 <p><strong>应用通过 HTTP 调用网关。</strong> 普通 API 由业务适配服务转发给 HTTP 后端。Agent 任务由业务适配服务通过 A2A 发给 kagent。</p>
-<p>本章为目标部署关系。本机部署在网关与业务适配服务之间另有兼容层，它转换应用标识，属于过渡实现，见<a href="evidence.html">第 9 章</a>。</p>
+<p>本章为目标部署关系。本机部署在网关与业务适配服务之间另有兼容层，它转换应用标识，属于过渡实现。</p>
 <table>
 <thead>
 <tr>
@@ -702,7 +679,7 @@
 </table>
 <p>内部应用和外部应用分别使用自己的订阅密钥。开发者门户负责订阅管理。正式环境的应用入口采用 HTTPS。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/architecture.svg" data-desc-position="bottom"><img alt="Gravitee、业务适配服务、执行后端、计费系统与报表库之间的连接" src="images/architecture.svg"></a></p>
-<p><em>图 7-1　目标架构。实线表示配置、请求或写入，虚线表示后台数据传递。实际部署见第 9 章。</em></p>
+<p><em>图 7-1　目标架构。实线表示配置、请求或写入，虚线表示后台数据传递。</em></p>
 <h2 id="http-api">7.2 普通 HTTP API 调用<a class="headerlink" href="#http-api" title="Permanent link">¶</a></h2>
 <p>应用按产品文档指定的方法、路径和请求格式调用网关。以下为同步、按次计量的目标设计。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/http-call.svg" data-desc-position="bottom"><img alt="应用经网关和业务适配服务调用独立 HTTP 后端并取得结果" src="images/http-call.svg"></a></p>

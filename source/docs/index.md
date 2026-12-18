@@ -74,4 +74,4 @@ Agent API 对外仍是 HTTP。业务适配服务作为 A2A 客户端，用 `Send
 
 业务适配服务在保存结算结果时一并登记待发送事件。后台将调用编号和实际金额发送给 Lago。Lago 按计费账户和账期汇总。账本与 Lago 的明细同步到 PostgreSQL 报表库，Superset 按调用编号展示两边的金额与差额。
 
-[组件接口与时序](integration.md) · [实现范围与验证边界](evidence.md)
+[组件接口与时序](integration.md)
