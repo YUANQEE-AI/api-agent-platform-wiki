@@ -468,6 +468,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 访问频率限制
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1423,6 +1432,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 访问频率限制
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1486,6 +1504,35 @@
 </tbody>
 </table>
 <p>幂等键由调用方生成，用于识别同一业务请求的重试。调用编号由平台生成，用于关联执行结果、账本和计量记录。撤销订阅后必须验证目标应用失去访问权，其他有效订阅仍可使用。</p>
+<h2 id="34">3.4 访问频率限制<a class="headerlink" href="#34" title="Permanent link">¶</a></h2>
+<p>额度限制费用，限流保护容量，两者独立生效。</p>
+<table>
+<thead>
+<tr>
+<th>控制项</th>
+<th>执行位置</th>
+<th>判定依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速率限制</td>
+<td>网关</td>
+<td>访问方案配置的单应用请求数上限，按秒或分钟计</td>
+</tr>
+<tr>
+<td>并发限制</td>
+<td>网关或业务适配服务</td>
+<td>同一应用同时执行的请求数</td>
+</tr>
+<tr>
+<td>额度</td>
+<td>业务适配服务</td>
+<td>可用余额与预留金额</td>
+</tr>
+</tbody>
+</table>
+<p>超限请求由网关直接拒绝，不进入业务适配服务。限流配置在访问方案中，随订阅生效。本机试用方案未配置限流。</p>
 
 
 

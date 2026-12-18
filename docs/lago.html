@@ -1360,8 +1360,8 @@
 <td>定义计量指标 <code>api_cost_cents</code>，对 <code>cost_cents</code> 求和。</td>
 </tr>
 <tr>
-<td>作用</td>
-<td>定义计费方案 <code>api-lab-v1</code>、计费订阅和账单。</td>
+<td>计费方案</td>
+<td>定义 <code>api-lab-v1</code>、计费订阅和账单。</td>
 </tr>
 <tr>
 <td>何时用</td>
@@ -1369,14 +1369,14 @@
 </tr>
 <tr>
 <td>本地验证</td>
-<td>验收时计量与账本均为 176 美分。之后的试调使该指标增至 188。</td>
+<td>验收时点账本合计与计量合计一致。累计值随试调增加，以验收记录为准。</td>
 </tr>
 <tr>
 <td>限制</td>
 <td>Lago 不做实时准入。本地测试钱包与账本不互通。</td>
 </tr>
 <tr>
-<td>限制</td>
+<td>许可</td>
 <td>社区版使用 AGPL v3，需法务评审。</td>
 </tr>
 </tbody>
@@ -1384,7 +1384,7 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/customer.png" data-desc-position="bottom"><img alt="Lago 客户页面" src="images/customer.png"></a></p>
 <p><em>客户 Partner A 的页面。先确认客户编号 partner-a，再进入其计费订阅。</em></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/charges.png" data-desc-position="bottom"><img alt="Lago 当期用量页面" src="images/charges.png"></a></p>
-<p><em>Usage 页。Settled API cost (cents) 行是本平台的计量，188 为累计美分数。Native APISIX integration 是历史测试项，不属于现行网关。</em></p>
+<p><em>Usage 页。Settled API cost (cents) 行是本平台的计量，数值随试调累计。Native APISIX integration 是历史测试项，不属于现行网关。</em></p>
 
 
 

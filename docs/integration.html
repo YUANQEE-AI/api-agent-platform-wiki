@@ -1460,6 +1460,7 @@
 <h1 id="07">07　总体架构与组件集成<a class="headerlink" href="#07" title="Permanent link">¶</a></h1>
 <h2 id="71">7.1 目标部署关系<a class="headerlink" href="#71" title="Permanent link">¶</a></h2>
 <p><strong>应用通过 HTTP 调用网关。</strong> 普通 API 由业务适配服务转发给 HTTP 后端。Agent 任务由业务适配服务通过 A2A 发给 kagent。</p>
+<p>本章为目标部署关系。本机部署在网关与业务适配服务之间另有兼容层，它转换应用标识，属于过渡实现，见<a href="evidence.html">第 9 章</a>。</p>
 <table>
 <thead>
 <tr>

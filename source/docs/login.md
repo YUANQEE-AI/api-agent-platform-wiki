@@ -43,4 +43,6 @@
 
 `internal-app` 代表本企业的内部应用。`partner-app` 和 `limited-app` 分别代表两个外部客户的应用。
 
+`partner-a` 与 `partner-b` 是历史命名，分别对应手册中的外部应用 A 和外部应用 B。
+
 门户、管理员控制台、Lago 和 Superset 各自登录。管理账号仅供平台运营人员使用。
