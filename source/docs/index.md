@@ -29,7 +29,7 @@
 
 ## 1.3 服务接入
 
-**普通 HTTP API**。已有服务保留原来的运行环境。应用向网关发送 HTTP 请求，业务适配服务按产品路径调用后端。前四类操作均可直接执行。[调用时序](integration.md#http-api) · [HTTP 请求与响应示例](http-call.md)
+**普通 HTTP API**。已有服务保留原来的运行环境。应用向网关发送 HTTP 请求，业务适配服务按产品路径调用后端。前四类操作均可直接执行。[调用时序](integration.md#http-api)
 
 **Agent 接入**。开发者在 kagent 中配置助手。开发者选择运行框架和模型，指定提示词、技能与工具。Kubernetes 运行助手实例。助手可以通过工具调用已授权的服务接口。平台再将助手的任务接口发布为独立产品。
 
@@ -81,4 +81,4 @@ Agent API 对外仍是 HTTP。业务适配服务作为 A2A 客户端，用 `Send
 
 业务适配服务在保存结算结果时一并登记待发送事件。后台将调用编号和实际金额发送给 Lago。Lago 按计费账户和账期汇总。账本与 Lago 的明细同步到 PostgreSQL 报表库，Superset 按调用编号展示两边的金额与差额。
 
-[组件接口与时序](integration.md) · [实现范围与验证边界](evidence.md) · [登录与试用](login.md)
+[组件接口与时序](integration.md) · [实现范围与验证边界](evidence.md)
