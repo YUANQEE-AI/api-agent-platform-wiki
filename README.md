@@ -1,19 +1,8 @@
 # 企业 API 与 Agent 服务平台
 
-本仓库包含平台设计、操作说明、技术参考和部署手册。文档使用 MkDocs Material 构建，架构图使用 Mermaid CLI 生成。
+本仓库只保留企业 API 与 Agent 服务平台的设计说明。文档使用 MkDocs Material 构建，架构图使用 Mermaid CLI 生成。
 
-| 分册 | 内容 |
-| --- | --- |
-| [平台设计说明](source/docs/index.md) | 内部应用与外部应用、操作类型、总体架构和扩展设计 |
-| [平台使用手册](source/docs/login.md) | 本地环境中的登录、订阅、调用和费用核对 |
-| [技术参考手册](source/docs/gravitee.md) | 组件职责、接口契约、交易和计量 |
-| [部署与运维手册](source/docs/operations.md) | 本地拓扑、启动、恢复和维护 |
-
-GitHub Pages 只托管静态文档。手册中的 `localhost` 指读者自己的计算机。文档仓库不含运行环境、登录凭据或业务数据文件。
-
-## 全部章节
-
-### 平台设计说明
+## 设计章节
 
 - [01 · 平台总体设计](source/docs/index.md)
 - [02 · 服务类型与职责边界](source/docs/scope.md)
@@ -26,39 +15,7 @@ GitHub Pages 只托管静态文档。手册中的 `localhost` 指读者自己的
 - [09 · 实现范围与验证边界](source/docs/evidence.md)
 - [10 · 服务扩展与运行设计](source/docs/extensions.md)
 
-### 平台使用手册
-
-- [登录与账号](source/docs/login.md)
-- [用预置应用试用](source/docs/first-call.md)
-- [调用普通 HTTP API](source/docs/http-call.md)
-- [浏览产品目录](source/docs/catalog.md)
-- [用自己的应用订阅](source/docs/apps.md)
-- [发布已有 API](source/docs/publish.md)
-- [创建与发布 Agent](source/docs/create-agent.md)
-- [读懂助手结果](source/docs/agent-use.md)
-- [管理客户与授权](source/docs/customers.md)
-- [核对本次费用](source/docs/billing.md)
-- [按错误码排查](source/docs/troubleshoot.md)
-
-### 技术参考手册
-
-- [Gravitee 门户与网关](source/docs/gravitee.md)
-- [Kubernetes 与运行依赖](source/docs/storage.md)
-- [kagent 与企业工具](source/docs/kagent.md)
-- [工具、模型与记忆接入](source/docs/resources.md)
-- [一次 Agent 调用](source/docs/agent-flow.md)
-- [业务适配服务](source/docs/services.md)
-- [Lago 计费](source/docs/lago.md)
-- [Superset 对账](source/docs/reporting.md)
-- [OCR 失败与重试](source/docs/flow.md)
-- [结算与事件投递](source/docs/settlement.md)
-- [兼容层接口与迁移](source/docs/contract.md)
-
-### 部署与运维手册
-
-- [环境与启动顺序](source/docs/operations.md)
-- [本机拓扑与兼容层](source/docs/compatibility.md)
-- [维护、恢复与升级](source/docs/maintenance.md)
+站点只发布以上平台设计章节。其他历史稿件仍保留在源码目录中，暂不纳入站点导航。
 
 ## 更新站点
 
