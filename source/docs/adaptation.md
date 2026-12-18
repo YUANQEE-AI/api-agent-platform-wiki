@@ -4,19 +4,11 @@
 
 ## 7.1 关系总览
 
-```mermaid
-flowchart LR
-    APP[内部应用 / 外部应用] -->|HTTP + 订阅 Key| GW[Gravitee 网关]
-    GW -->|可信调用上下文| RT[业务适配服务]
-    RT -->|HTTP Connector| API[普通 HTTP 后端]
-    RT -->|A2A SendMessage| AG[kagent Agent 运行时]
-    AG -->|模型 / Skill / MCP| TOOL[模型与企业工具]
-    RT -->|事务写入| LEDGER[(平台账本)]
-    RT -->|Outbox 事件| LAGO[Lago]
-    LEDGER -->|同步副本| REPORT[(PostgreSQL 报表库)]
-    LAGO -->|账单与用量副本| REPORT
-    REPORT --> BI[Superset]
-```
+![平台组件之间的核心关系与适配边界](images/adaptation.svg)
+
+*图 7-1　实线表示调用或数据写入，箭头文字表示需要定义的适配接口。*
+
+图源文件：[下载 Draw.io 源文件](diagrams/adaptation.drawio)。
 
 图中的箭头表示需要定义的接口，不表示开源组件之间存在原生联动。业务适配服务是关系的协调者。平台账本是实时准入和结算的事实源。Lago 是账期计费系统。Superset 只读报表库。
 

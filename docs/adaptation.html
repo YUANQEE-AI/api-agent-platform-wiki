@@ -729,18 +729,9 @@
 <h1 id="07">07　核心关系与适配边界<a class="headerlink" href="#07" title="Permanent link">¶</a></h1>
 <p>开源组件分别管理入口、Agent 运行、计费和报表。它们没有共享的应用、客户、权限或调用模型。平台必须由业务适配服务统一这些关系，再把各组件接入统一的调用链。</p>
 <h2 id="71">7.1 关系总览<a class="headerlink" href="#71" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code>flowchart LR
-    APP[内部应用 / 外部应用] --&gt;|HTTP + 订阅 Key| GW[Gravitee 网关]
-    GW --&gt;|可信调用上下文| RT[业务适配服务]
-    RT --&gt;|HTTP Connector| API[普通 HTTP 后端]
-    RT --&gt;|A2A SendMessage| AG[kagent Agent 运行时]
-    AG --&gt;|模型 / Skill / MCP| TOOL[模型与企业工具]
-    RT --&gt;|事务写入| LEDGER[(平台账本)]
-    RT --&gt;|Outbox 事件| LAGO[Lago]
-    LEDGER --&gt;|同步副本| REPORT[(PostgreSQL 报表库)]
-    LAGO --&gt;|账单与用量副本| REPORT
-    REPORT --&gt; BI[Superset]
-</code></pre></div>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/adaptation.svg" data-desc-position="bottom"><img alt="平台组件之间的核心关系与适配边界" src="images/adaptation.svg"></a></p>
+<p><em>图 7-1　实线表示调用或数据写入，箭头文字表示需要定义的适配接口。</em></p>
+<p>图源文件：<a href="diagrams/adaptation.drawio">下载 Draw.io 源文件</a>。</p>
 <p>图中的箭头表示需要定义的接口，不表示开源组件之间存在原生联动。业务适配服务是关系的协调者。平台账本是实时准入和结算的事实源。Lago 是账期计费系统。Superset 只读报表库。</p>
 <h2 id="72">7.2 统一对象<a class="headerlink" href="#72" title="Permanent link">¶</a></h2>
 <p>各组件使用不同的编号。平台需要维护一套稳定的内部对象，并保存外部编号映射。</p>
