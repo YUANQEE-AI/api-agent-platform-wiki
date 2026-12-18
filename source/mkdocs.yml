@@ -63,6 +63,7 @@ nav:
       - "04 · Agent 服务设计": assistant.md
       - "05 · 逻辑架构与数据一致性": logic.md
       - "06 · 开源组件选型与自研范围": selection.md
-      - "07 · 总体架构与组件集成": integration.md
-      - "08 · 接口契约与调用语义": scenarios.md
-      - "09 · 服务扩展与运行设计": extensions.md
+      - "07 · 核心关系与适配边界": adaptation.md
+      - "08 · 总体架构与组件集成": integration.md
+      - "09 · 接口契约与调用语义": scenarios.md
+      - "10 · 服务扩展与运行设计": extensions.md

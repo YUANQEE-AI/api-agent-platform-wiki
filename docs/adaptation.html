@@ -1,0 +1,1015 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="服务类型、接口契约、授权、计量与运行架构">
+      
+      
+      
+        <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/adaptation.html">
+      
+      
+        <link rel="prev" href="selection.html">
+      
+      
+        <link rel="next" href="integration.html">
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>07 · 核心关系与适配边界 - 企业 API 与 Agent 服务平台</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#07" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="." title="企业 API 与 Agent 服务平台" class="md-header__button md-logo" aria-label="企业 API 与 Agent 服务平台" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            企业 API 与 Agent 服务平台
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              07 · 核心关系与适配边界
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+  平台设计说明
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="企业 API 与 Agent 服务平台" class="md-nav__button md-logo" aria-label="企业 API 与 Agent 服务平台" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    企业 API 与 Agent 服务平台
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    平台设计说明
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            平台设计说明
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 平台总体设计
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scope.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 服务类型与职责边界
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="approach.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 服务发布、订阅与访问控制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assistant.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · Agent 服务设计
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="logic.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 逻辑架构与数据一致性
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 开源组件选型与自研范围
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    07 · 核心关系与适配边界
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="adaptation.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 · 核心关系与适配边界
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 关系总览
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 统一对象
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-gravitee" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Gravitee 到业务适配服务
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 业务适配服务到执行端
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-lago-superset" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 账本到 Lago 与 Superset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.6 适配层的责任边界
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#77" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.7 验证顺序
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="integration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 · 总体架构与组件集成
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scenarios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 · 接口契约与调用语义
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="extensions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    10 · 服务扩展与运行设计
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 关系总览
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 统一对象
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-gravitee" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Gravitee 到业务适配服务
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 业务适配服务到执行端
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-lago-superset" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 账本到 Lago 与 Superset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#76" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.6 适配层的责任边界
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#77" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.7 验证顺序
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="07">07　核心关系与适配边界<a class="headerlink" href="#07" title="Permanent link">¶</a></h1>
+<p>开源组件分别管理入口、Agent 运行、计费和报表。它们没有共享的应用、客户、权限或调用模型。平台必须由业务适配服务统一这些关系，再把各组件接入统一的调用链。</p>
+<h2 id="71">7.1 关系总览<a class="headerlink" href="#71" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code>flowchart LR
+    APP[内部应用 / 外部应用] --&gt;|HTTP + 订阅 Key| GW[Gravitee 网关]
+    GW --&gt;|可信调用上下文| RT[业务适配服务]
+    RT --&gt;|HTTP Connector| API[普通 HTTP 后端]
+    RT --&gt;|A2A SendMessage| AG[kagent Agent 运行时]
+    AG --&gt;|模型 / Skill / MCP| TOOL[模型与企业工具]
+    RT --&gt;|事务写入| LEDGER[(平台账本)]
+    RT --&gt;|Outbox 事件| LAGO[Lago]
+    LEDGER --&gt;|同步副本| REPORT[(PostgreSQL 报表库)]
+    LAGO --&gt;|账单与用量副本| REPORT
+    REPORT --&gt; BI[Superset]
+</code></pre></div>
+<p>图中的箭头表示需要定义的接口，不表示开源组件之间存在原生联动。业务适配服务是关系的协调者。平台账本是实时准入和结算的事实源。Lago 是账期计费系统。Superset 只读报表库。</p>
+<h2 id="72">7.2 统一对象<a class="headerlink" href="#72" title="Permanent link">¶</a></h2>
+<p>各组件使用不同的编号。平台需要维护一套稳定的内部对象，并保存外部编号映射。</p>
+<table>
+<thead>
+<tr>
+<th>平台对象</th>
+<th>关系</th>
+<th>组件映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>组织 <code>Organization</code></td>
+<td>拥有应用和计费账户</td>
+<td>Gravitee 组织或门户账号组；Lago 客户</td>
+</tr>
+<tr>
+<td>应用 <code>Application</code></td>
+<td>代表一个调用程序</td>
+<td>Gravitee Application；业务应用</td>
+</tr>
+<tr>
+<td>订阅 <code>Subscription</code></td>
+<td>应用获得某个产品的调用资格</td>
+<td>Gravitee Subscription 与 Plan</td>
+</tr>
+<tr>
+<td>产品 <code>Product</code></td>
+<td>对外发布的调用契约</td>
+<td>Gravitee API；业务路由；Lago 指标</td>
+</tr>
+<tr>
+<td>Agent <code>Agent</code></td>
+<td>产品内部的任务执行配置</td>
+<td>kagent Agent、模板和模型配置</td>
+</tr>
+<tr>
+<td>调用 <code>Run</code></td>
+<td>一次外部逻辑调用</td>
+<td>网关请求、业务账本记录、Lago 交易</td>
+</tr>
+<tr>
+<td>会话 <code>Session</code></td>
+<td>多次 Agent 调用的上下文范围</td>
+<td>kagent 会话；未来的 Memory 记录</td>
+</tr>
+<tr>
+<td>用量事件 <code>UsageEvent</code></td>
+<td>一次调用的计量事实</td>
+<td>Outbox 事件；Lago 用量事件；报表记录</td>
+</tr>
+</tbody>
+</table>
+<p>每个 <code>Run</code> 只生成一个平台调用编号。重试使用原编号。每个 <code>UsageEvent</code> 使用唯一事件编号，并引用 <code>Run</code>。Lago 的交易编号和报表记录都保存这两个编号。</p>
+<h2 id="73-gravitee">7.3 Gravitee 到业务适配服务<a class="headerlink" href="#73-gravitee" title="Permanent link">¶</a></h2>
+<p>Gravitee 负责验证订阅和访问方案。它不负责客户余额、业务资源权限或最终收费金额。网关通过受信通道向业务适配服务传递调用上下文。</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>适配动作</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API Key、产品路径、请求体</td>
+<td>验证订阅；查外部应用 ID；清除调用方自带的身份头</td>
+<td>应用 ID、产品 ID、订阅 ID、请求体、请求 ID</td>
+</tr>
+<tr>
+<td>OIDC Token（接入后）</td>
+<td>验证签名和声明；提取人员或服务主体</td>
+<td><code>principal_id</code> 与应用上下文</td>
+</tr>
+<tr>
+<td>网关状态或限流结果</td>
+<td>转换为平台统一错误格式</td>
+<td><code>401</code>、<code>403</code> 或 <code>429</code>，不进入业务执行</td>
+</tr>
+</tbody>
+</table>
+<p>应用 ID 必须由网关生成或查询。业务适配服务不能接受请求体中的客户 ID、应用 ID 或计费账户作为可信身份。网关与适配服务之间使用内网 mTLS 或签名令牌。</p>
+<h2 id="74">7.4 业务适配服务到执行端<a class="headerlink" href="#74" title="Permanent link">¶</a></h2>
+<p>适配服务先创建或读取 <code>Run</code>，再选择执行端。普通 API 和 Agent 使用不同连接器，但共享授权、幂等、额度和结算流程。</p>
+<table>
+<thead>
+<tr>
+<th>执行端</th>
+<th>适配输入</th>
+<th>适配输出</th>
+<th>必须处理的状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通 HTTP 后端</td>
+<td>方法、路径、参数映射、服务端凭据</td>
+<td>统一响应体、业务状态、实际用量</td>
+<td>成功、明确失败、超时未知</td>
+</tr>
+<tr>
+<td>kagent</td>
+<td>Agent ID、任务目标、会话 ID、超时和取消信息</td>
+<td>A2A 任务状态、结果、会话 ID、工具记录</td>
+<td><code>accepted</code>、<code>running</code>、<code>completed</code>、<code>failed</code>、<code>cancelled</code>、<code>unknown</code></td>
+</tr>
+<tr>
+<td>MCP 工具</td>
+<td>工具名、结构化参数、授权上下文</td>
+<td>工具结果或工具错误</td>
+<td>参数拒绝、权限拒绝、执行失败、超时</td>
+</tr>
+</tbody>
+</table>
+<p>普通 HTTP 后端的凭据由平台保存和轮换，不向调用方透传。Agent 的 A2A 结果必须映射为平台任务状态。外部请求超时不能直接重试执行；适配服务先用原任务编号查询终态。</p>
+<h2 id="75-lago-superset">7.5 账本到 Lago 与 Superset<a class="headerlink" href="#75-lago-superset" title="Permanent link">¶</a></h2>
+<p>平台账本和 Lago 不共享数据库事务。账本在在线请求内完成预留和结算，并在同一事务中写入 Outbox。后台投递器使用 <code>UsageEvent</code> 的唯一编号向 Lago 重试。</p>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>负责</th>
+<th>不负责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台账本</td>
+<td>实时余额、预留、释放、结算、幂等</td>
+<td>账期发票和收款</td>
+</tr>
+<tr>
+<td>Lago</td>
+<td>计量汇总、账单、发票和钱包</td>
+<td>在线请求准入和后端执行</td>
+</tr>
+<tr>
+<td>Superset</td>
+<td>查询报表库、展示调用和差额</td>
+<td>修改账本、批准请求或补发事件</td>
+</tr>
+</tbody>
+</table>
+<p>Lago 返回成功或明确的重复交易时，事件标记为已投递。其他错误进入重试或死信状态。补发事件不能重新执行原业务请求。报表库按 <code>run_id</code> 和 <code>usage_event_id</code> 对齐账本与 Lago。</p>
+<h2 id="76">7.6 适配层的责任边界<a class="headerlink" href="#76" title="Permanent link">¶</a></h2>
+<p>业务适配服务必须实现以下能力：</p>
+<ol>
+<li>维护应用、组织、产品、订阅和计费账户的映射。</li>
+<li>验证可信调用上下文，拒绝伪造的身份头。</li>
+<li>统一普通 API 与 Agent 的 <code>Run</code>、幂等键、会话和错误语义。</li>
+<li>在执行前预留额度，在终态确定后结算或释放。</li>
+<li>将 A2A、HTTP、MCP 和 Lago 的状态转换为平台契约。</li>
+<li>通过 Outbox 投递唯一用量事件，并支持重试、死信和对账。</li>
+<li>输出统一的调用编号、任务状态、费用和审计字段。</li>
+</ol>
+<p>配置中心可以减少新增产品时的代码修改，但不能替代这些运行时职责。新增执行协议仍需要实现对应连接器和状态映射。</p>
+<h2 id="77">7.7 验证顺序<a class="headerlink" href="#77" title="Permanent link">¶</a></h2>
+<p>每接入一个组件，按以下顺序验证关系：</p>
+<ol>
+<li>用一个允许的应用和一个拒绝的应用验证身份与产品权限。</li>
+<li>验证首次调用、原样重试和内容冲突的 <code>Run</code> 结果。</li>
+<li>验证成功、明确失败、超时未知三种执行终态。</li>
+<li>验证预留、结算、释放与余额的事务结果。</li>
+<li>停止下游系统，恢复后验证 Outbox 补投和唯一计费。</li>
+<li>按 <code>run_id</code> 对比账本、Lago 和报表库。</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚">
+        
+          
+          <a href="selection.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 06 · 开源组件选型与自研范围">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                06 · 开源组件选型与自研范围
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="integration.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 08 · 总体架构与组件集成">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                08 · 总体架构与组件集成
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "navigation.top", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
