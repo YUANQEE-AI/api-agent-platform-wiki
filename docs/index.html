@@ -801,43 +801,7 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/overview.svg" data-desc-position="bottom"><img alt="应用经统一网关和业务适配服务，分别调用业务后端或助手，两条路径共用账本与计费系统。" src="images/overview.svg"></a></p>
 <p><em>图 1-1　目标架构。实线表示请求或写入，虚线表示后台计量。</em></p>
 <h2 id="14-http-api">1.4 普通 HTTP API 调用设计<a class="headerlink" href="#14-http-api" title="Permanent link">¶</a></h2>
-<p>应用向网关发送 HTTP 请求。业务适配服务按产品路径调用后端 HTTP API。</p>
-<table>
-<thead>
-<tr>
-<th>调用阶段</th>
-<th>调用方 → 平台</th>
-<th>平台内部动作</th>
-<th>返回给调用方</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>请求提交</td>
-<td><code>HTTP method</code>、产品路径、订阅密钥、幂等键、请求参数</td>
-<td>网关验证订阅。业务适配服务识别应用、账户和产品。</td>
-<td>尚未返回业务结果</td>
-</tr>
-<tr>
-<td>后端执行</td>
-<td>不新增请求</td>
-<td>业务适配服务预留额度，按路由配置调用后端 HTTP API。</td>
-<td>后端状态与响应体</td>
-</tr>
-<tr>
-<td>结果交付</td>
-<td>等待当前 HTTP 响应，或按异步契约查询任务</td>
-<td>适配服务解析结果，完成结算，写入调用记录和待发送事件。</td>
-<td>HTTP 状态码、业务结果、调用编号、费用</td>
-</tr>
-<tr>
-<td>请求重试</td>
-<td>使用原幂等键和原请求体</td>
-<td>已结束时读取原记录。执行中返回冲突。内容变化时拒绝复用。</td>
-<td>原结果，或明确的冲突错误</td>
-</tr>
-</tbody>
-</table>
+<p>应用向网关发送 HTTP 请求。业务适配服务预留额度，按产品路由调用后端，解析结果并完成结算。调用阶段与异常处理见<a href="integration.html#http-api">第 7 章</a>。</p>
 <p>普通 API 的最小请求结构如下。具体方法、路径和业务字段由产品契约定义。</p>
 <div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/{product-path}</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">X-Gravitee-Api-Key</span><span class="o">:</span> <span class="l">&lt;subscription-key&gt;</span>

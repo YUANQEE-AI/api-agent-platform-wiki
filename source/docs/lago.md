@@ -15,6 +15,4 @@ Lago 接收计量事件，按计费方案汇总当期用量，并生成账单。
 
 *客户 Partner A 的页面。先确认客户编号 partner-a，再进入其计费订阅。*
 
-![Lago 当期用量页面](images/charges.png)
-
-*Usage 页。Settled API cost (cents) 行是本平台的计量，数值随试调累计。Native APISIX integration 是历史测试项，不属于现行网关。*
+用量核对的操作步骤见[核对本次费用](billing.md)。

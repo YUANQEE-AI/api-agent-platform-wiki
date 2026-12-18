@@ -32,6 +32,6 @@
 
 脚本菜单第 4 项固定使用预置应用，不读取任何新应用的配置。新建应用时，请先让管理员完成账户绑定。开发者用新应用的订阅密钥发一次请求，再按调用编号核对归属。
 
-[查看助手结果](agent-use.md) · [核对调用费用](billing.md) · [按错误码排查](troubleshoot.md)
+[查看助手调用记录](agent-flow.md) · [核对调用费用](billing.md) · [按错误码排查](troubleshoot.md)
 
 [使用新应用调用普通 HTTP API](http-call.md) · [查看调用时序](integration.md#http-api)

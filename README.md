@@ -1,25 +1,14 @@
 # 企业 API 与 Agent 服务平台
 
-本仓库只保留企业 API 与 Agent 服务平台的设计说明。文档使用 MkDocs Material 构建，架构图使用 Mermaid CLI 生成。
+GitHub Pages 当前只发布「平台设计说明」一册：面向汇报与评审的正式设计文档。平台使用手册、技术参考和部署运维内容保留在 `source/docs/`，未列入站点导航。
 
-## 设计章节
+文档使用 MkDocs Material 构建，架构图使用 Mermaid CLI 生成。GitHub Pages 只托管静态文档。手册中的 `localhost` 指读者自己的计算机。仓库不含运行环境、登录凭据或业务数据文件。
 
-- [01 · 平台总体设计](source/docs/index.md)
-- [02 · 服务类型与职责边界](source/docs/scope.md)
-- [03 · 服务发布、订阅与访问控制](source/docs/approach.md)
-- [04 · Agent 服务设计](source/docs/assistant.md)
-- [05 · 逻辑架构与数据一致性](source/docs/logic.md)
-- [06 · 开源组件选型与自研范围](source/docs/selection.md)
-- [07 · 总体架构与组件集成](source/docs/integration.md)
-- [08 · 接口契约与调用语义](source/docs/scenarios.md)
-- [09 · 实现范围与验证边界](source/docs/evidence.md)
-- [10 · 服务扩展与运行设计](source/docs/extensions.md)
-
-站点只发布以上平台设计章节。其他历史稿件仍保留在源码目录中，暂不纳入站点导航。
+站点目录只在 `source/mkdocs.yml` 的 `nav` 中定义。新增或调整章节时修改该文件。
 
 ## 更新站点
 
-正文位于 `source/docs/`。站点目录由 `source/mkdocs.yml` 定义。修改 `source/docs/diagrams/` 中的 Mermaid 图源后，用 Mermaid CLI 11.12.0 和 `source/mermaid.json` 生成对应的 SVG，写入 `source/docs/images/`。
+正文位于 `source/docs/`。修改 `source/docs/diagrams/` 中的 Mermaid 图源后，用 Mermaid CLI 11.12.0 和 `source/mermaid.json` 生成对应的 SVG，写入 `source/docs/images/`。
 
 在仓库根目录执行以下命令生成站点。
 
@@ -28,3 +17,5 @@ uv run --with-requirements source/requirements.txt mkdocs build --strict -f sour
 ```
 
 将源稿和生成的 `docs/` 一起推送到 `main`。Pages 的发布目录为 `main` 分支的 `/docs`。
+
+截图 PNG 提交前压缩：`pngquant --quality=80-95 --skip-if-larger --force --ext .png source/docs/images/*.png`。

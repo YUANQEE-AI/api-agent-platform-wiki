@@ -1,6 +1,6 @@
 # 环境与启动顺序
 
-本机环境包含业务服务、Gravitee 网关与门户、kagent、Lago、报表服务和 Wiki。各服务使用独立配置和持久化数据。迁移到新环境前，先核对[本机拓扑](compatibility.md)、[依赖版本](storage.md)和[恢复条件](maintenance.md)。
+本机环境包含业务服务、Gravitee 网关与门户、kagent、Lago、报表服务和 Wiki。各服务使用独立配置和持久化数据。迁移到新环境前，先核对[兼容层拓扑](contract.md)、[依赖版本](storage.md)和[恢复条件](maintenance.md)。
 
 ## 启动顺序
 

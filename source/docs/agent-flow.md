@@ -2,6 +2,14 @@
 
 应用向 `POST /v1/agent` 提交任务目标，并携带订阅密钥和幂等键。业务适配服务作为 A2A 客户端，通过 `SendMessage` 向 kagent 的 Agent 运行时提交任务。运行时负责组织模型推理、工具调用、技能、插件和子 Agent。当前原型通过 MCP 接入企业工具，但 MCP 不是 Agent 的唯一能力边界。
 
+| 请求头 | 值 |
+| --- | --- |
+| Content-Type | application/json |
+| X-Gravitee-Api-Key | 本应用对应产品的有效订阅 Key |
+| Idempotency-Key | 每次新业务生成唯一编号，例如 UUID，最多 128 字符 |
+
+首次调用的正文为任务目标。追问同一会话时，正文携带上次返回的 `result.session_id`。
+
 ![从用户提问到助手调用工具，最后结算并返回应用](images/agent-flow.svg)
 
 一次请求的结果位于 `result.a2a.task.artifacts`，可包含工具调用、工具响应和最终文本。任务完成后，平台返回任务状态、结果、会话编号、调用编号和费用。一次应用请求可以产生多次模型调用或工具调用。
