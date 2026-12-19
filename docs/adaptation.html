@@ -521,7 +521,7 @@
         <li class="md-nav__item">
   <a href="#76" class="md-nav__link">
     <span class="md-ellipsis">
-      7.6 适配层的责任边界
+      7.6 适配接口矩阵
     </span>
   </a>
   
@@ -530,7 +530,76 @@
         <li class="md-nav__item">
   <a href="#77" class="md-nav__link">
     <span class="md-ellipsis">
-      7.7 验证顺序
+      7.7 关键接口结构
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.7 关键接口结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      可信调用上下文
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      Agent 连接器
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      MCP 工具连接
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lago" class="md-nav__link">
+    <span class="md-ellipsis">
+      账本与 Lago
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#superset" class="md-nav__link">
+    <span class="md-ellipsis">
+      Superset 报表接口
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#78" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.8 适配服务的实现边界
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#79" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.9 验证顺序
     </span>
   </a>
   
@@ -695,7 +764,7 @@
         <li class="md-nav__item">
   <a href="#76" class="md-nav__link">
     <span class="md-ellipsis">
-      7.6 适配层的责任边界
+      7.6 适配接口矩阵
     </span>
   </a>
   
@@ -704,7 +773,76 @@
         <li class="md-nav__item">
   <a href="#77" class="md-nav__link">
     <span class="md-ellipsis">
-      7.7 验证顺序
+      7.7 关键接口结构
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.7 关键接口结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      可信调用上下文
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      Agent 连接器
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      MCP 工具连接
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lago" class="md-nav__link">
+    <span class="md-ellipsis">
+      账本与 Lago
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#superset" class="md-nav__link">
+    <span class="md-ellipsis">
+      Superset 报表接口
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#78" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.8 适配服务的实现边界
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#79" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.9 验证顺序
     </span>
   </a>
   
@@ -878,19 +1016,147 @@
 </tbody>
 </table>
 <p>Lago 返回成功或明确的重复交易时，事件标记为已投递。其他错误进入重试或死信状态。补发事件不能重新执行原业务请求。报表库按 <code>run_id</code> 和 <code>usage_event_id</code> 对齐账本与 Lago。</p>
-<h2 id="76">7.6 适配层的责任边界<a class="headerlink" href="#76" title="Permanent link">¶</a></h2>
-<p>业务适配服务必须实现以下能力：</p>
+<h2 id="76">7.6 适配接口矩阵<a class="headerlink" href="#76" title="Permanent link">¶</a></h2>
+<p>下表把每个框架的原生接口和平台适配接口分开。平台适配服务实现“平台接口”一列。</p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>框架原生接口</th>
+<th>平台适配接口</th>
+<th>适配服务必须完成的转换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调用方 → Gravitee</td>
+<td>HTTP、<code>X-Gravitee-Api-Key</code>、Plan</td>
+<td><code>POST /v1/{product}</code></td>
+<td>统一请求头、错误体和 <code>run_id</code></td>
+</tr>
+<tr>
+<td>Gravitee → 适配服务</td>
+<td>API Gateway Flow、<code>X-Lab-Application</code></td>
+<td><code>CallerContext</code></td>
+<td>应用 ID、产品 ID、订阅 ID 和主体映射</td>
+</tr>
+<tr>
+<td>适配服务 → 普通后端</td>
+<td>HTTP method、URL、JSON、服务凭据</td>
+<td><code>HttpConnector.invoke()</code></td>
+<td>参数映射、超时、状态码和响应体转换</td>
+</tr>
+<tr>
+<td>适配服务 → kagent</td>
+<td>A2A <code>SendMessage</code></td>
+<td><code>AgentConnector.submit()</code>、<code>AgentConnector.get_status()</code></td>
+<td>任务目标、会话、取消和任务状态映射</td>
+</tr>
+<tr>
+<td>kagent → MCP Server</td>
+<td>MCP <code>tools/list</code>、<code>tools/call</code></td>
+<td><code>ToolPolicy</code></td>
+<td>工具白名单、参数约束和授权上下文</td>
+</tr>
+<tr>
+<td>适配服务 → 账本</td>
+<td>事务数据库操作</td>
+<td><code>RunRepository.reserve/settle/release()</code></td>
+<td>预留、结算、释放、幂等和状态持久化</td>
+</tr>
+<tr>
+<td>Outbox → Lago</td>
+<td>Lago <code>POST /api/v1/events</code></td>
+<td><code>UsagePublisher.publish()</code></td>
+<td>事件格式、交易编号、重试和重复事件处理</td>
+</tr>
+<tr>
+<td>报表库 → Superset</td>
+<td>PostgreSQL 只读连接</td>
+<td><code>run_detail</code>、<code>usage_reconciliation</code> 视图</td>
+<td>字段规范、脱敏和账本/Lago 对齐</td>
+</tr>
+</tbody>
+</table>
+<h2 id="77">7.7 关键接口结构<a class="headerlink" href="#77" title="Permanent link">¶</a></h2>
+<h3 id="_1">可信调用上下文<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
+<p>Gravitee 验证订阅后，通过网关 Flow 写入应用标识。适配服务只接受网关产生的上下文，不接受调用方在请求体中提交的客户或应用标识。</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"application_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gravitee-app-123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"product_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"agent-v1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"subscription_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"subscription-456"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"organization_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"org-789"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"principal_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req-abc"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"trace_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"trace-def"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>当前原型使用 <code>X-Lab-Application</code> 传递应用标识。生产实现应把该头放入网关到适配服务的受信请求中，并使用 mTLS 或签名令牌保护。适配服务收到请求后删除外部身份头，再生成内部 <code>CallerContext</code>。</p>
+<h3 id="agent">Agent 连接器<a class="headerlink" href="#agent" title="Permanent link">¶</a></h3>
+<p><code>AgentConnector.submit()</code> 负责把平台请求映射为 A2A <code>SendMessage</code>。至少传递 Agent 标识、任务目标、会话标识和超时约束。</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"agent"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api-lab-agent"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="nt">"parts"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"请读取企业 API 规范"</span><span class="p">}]},</span>
+<span class="w">  </span><span class="nt">"context_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"session-123"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>连接器把 A2A 任务状态映射为平台状态：<code>TASK_STATE_SUBMITTED</code> → <code>accepted</code>，执行中 → <code>running</code>，<code>TASK_STATE_COMPLETED</code> → <code>completed</code>，失败或取消 → <code>failed</code> 或 <code>cancelled</code>。超时但无法确认终态时返回 <code>unknown</code>，不能自动再次执行。</p>
+<h3 id="mcp">MCP 工具连接<a class="headerlink" href="#mcp" title="Permanent link">¶</a></h3>
+<p>kagent 通过 <code>RemoteMCPServer</code> 连接工具服务。适配服务负责在 Agent 配置发布前检查工具白名单；工具服务负责在 <code>tools/call</code> 时检查资源权限。工具结果必须保留工具名、参数摘要、结果状态和调用时间，写入 Agent 审计记录。</p>
+<p>本机样本使用 Streamable HTTP MCP Server，工具名为 <code>company_policy</code>。它验证了 <code>tools/list</code> 发现和 <code>tools/call</code> 执行。MCP Server 不接收 Gravitee API Key；需要传递调用主体时，使用独立的服务凭据或受信调用上下文。</p>
+<h3 id="lago">账本与 Lago<a class="headerlink" href="#lago" title="Permanent link">¶</a></h3>
+<p><code>RunRepository.reserve()</code>、执行、<code>settle()</code> 或 <code>release()</code> 必须在平台数据库中形成明确状态转换。结算成功后，适配服务在同一事务写入 Outbox。</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run-123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"external_subscription_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"partner-a"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api_cost_cents"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1797386360</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"units"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"cost_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"product"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ocr"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"price_version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Outbox Worker 调用 Lago <code>POST /api/v1/events</code>。成功或明确的重复交易标记为 <code>delivered</code>。其他响应保留 <code>pending</code> 并重试。补投只发送事件，不重新调用后端或 kagent。</p>
+<h3 id="superset">Superset 报表接口<a class="headerlink" href="#superset" title="Permanent link">¶</a></h3>
+<p>同步任务把账本和 Lago 明细写入 PostgreSQL。Superset 只读以下视图：</p>
+<table>
+<thead>
+<tr>
+<th>视图</th>
+<th>最小字段</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_detail</code></td>
+<td><code>run_id</code>、应用、产品、状态、费用、创建时间</td>
+<td>查询一次调用</td>
+</tr>
+<tr>
+<td><code>usage_reconciliation</code></td>
+<td><code>run_id</code>、账本金额、Lago 金额、事件状态</td>
+<td>对账和补投定位</td>
+</tr>
+</tbody>
+</table>
+<p>Superset 不调用在线适配接口，不修改账本，也不触发补投。</p>
+<h2 id="78">7.8 适配服务的实现边界<a class="headerlink" href="#78" title="Permanent link">¶</a></h2>
+<p>业务适配服务需要实现这些接口和状态转换：</p>
 <ol>
-<li>维护应用、组织、产品、订阅和计费账户的映射。</li>
-<li>验证可信调用上下文，拒绝伪造的身份头。</li>
-<li>统一普通 API 与 Agent 的 <code>Run</code>、幂等键、会话和错误语义。</li>
-<li>在执行前预留额度，在终态确定后结算或释放。</li>
-<li>将 A2A、HTTP、MCP 和 Lago 的状态转换为平台契约。</li>
-<li>通过 Outbox 投递唯一用量事件，并支持重试、死信和对账。</li>
-<li>输出统一的调用编号、任务状态、费用和审计字段。</li>
+<li><code>CallerContext</code>：应用、组织、订阅和主体映射。</li>
+<li><code>HttpConnector</code>：普通 HTTP 后端的请求构造、凭据注入和响应转换。</li>
+<li><code>AgentConnector</code>：A2A <code>SendMessage</code>、任务查询、会话续接和取消。</li>
+<li><code>ToolPolicy</code>：Agent 可用 MCP 工具的白名单和参数约束。</li>
+<li><code>RunRepository</code>：幂等键、调用状态、额度预留、结算和释放。</li>
+<li><code>UsagePublisher</code>：Outbox 到 Lago 的事件投递、重试、死信和去重。</li>
+<li>报表同步：账本与 Lago 明细的字段映射和差异视图。</li>
 </ol>
-<p>配置中心可以减少新增产品时的代码修改，但不能替代这些运行时职责。新增执行协议仍需要实现对应连接器和状态映射。</p>
-<h2 id="77">7.7 验证顺序<a class="headerlink" href="#77" title="Permanent link">¶</a></h2>
+<p>Gravitee、kagent、MCP、Lago 和 Superset 只负责各自的原生功能。配置中心可以生成路由、Agent 引用、计价参数和报表字段，但不能替代上述接口实现。新增执行协议时，必须增加连接器、状态映射和契约测试。</p>
+<h2 id="79">7.9 验证顺序<a class="headerlink" href="#79" title="Permanent link">¶</a></h2>
 <p>每接入一个组件，按以下顺序验证关系：</p>
 <ol>
 <li>用一个允许的应用和一个拒绝的应用验证身份与产品权限。</li>
