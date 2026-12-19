@@ -1,0 +1,98 @@
+direction: down
+
+vars: {
+  d2-config: {
+    title: DREAM 产品体系的 API 与 Agent 目标架构
+    description: YQ Dev 提供 API、Agent 和共享服务，Realm、Arena、Engine 和 Matrix 各自运行产品后端。
+    data: {
+      elk-nodeNodeBetweenLayers: 32
+      elk-nodeNode: 24
+      elk-edgeNodeBetweenLayers: 22
+      elk-edgeEdgeBetweenLayers: 18
+      elk-padding: "[top=42,left=22,bottom=24,right=22]"
+      elk-forceNodeModelOrder: true
+    }
+  }
+}
+
+classes: {
+  reuse: {
+    style: {fill: "#EAF2FF"; stroke: "#7899D0"; font-color: "#183964"; border-radius: 12; font-size: 18}
+  }
+  extension: {
+    style: {fill: "#E9F7F1"; stroke: "#68A78D"; font-color: "#164838"; border-radius: 12; font-size: 18}
+  }
+  product: {
+    style: {fill: "#FFF4E5"; stroke: "#D7A563"; font-color: "#633D16"; border-radius: 12; font-size: 18}
+  }
+  neutral: {
+    style: {fill: "#F1F4F8"; stroke: "#A7B6CA"; font-color: "#263D59"; border-radius: 12; font-size: 18}
+  }
+  section: {
+    style: {fill: "#F8FAFD"; stroke: "#C3CFDE"; font-color: "#1D3450"; border-radius: 16; bold: true; font-size: 20}
+  }
+  call: {
+    style: {stroke: "#426997"; font-color: "#304D6D"; stroke-width: 2; font-size: 16}
+  }
+  outbox_delivery: {
+    style: {stroke: "#39846F"; font-color: "#245F51"; stroke-width: 2; stroke-dash: 5; font-size: 16}
+  }
+}
+
+clients: "产品客户端 / 企业内部应用 / 外部应用" {class: neutral}
+dev: "YQ Dev 开放平台 · 共享控制面" {
+  class: section
+
+  gateway: "Gravitee\nAPI 发布 · 订阅 · API Key" {class: reuse}
+  identity: "统一账号与资源权限\nOIDC · 组织 · 项目" {class: extension}
+  adapter: "业务适配服务\n应用绑定 · 路由 · 幂等 · 额度" {class: reuse}
+  agents: "kagent\nAgent 运行 · Skill · MCP" {class: reuse}
+  models: "模型网关\n模型路由 · 凭据 · 用量" {class: extension}
+  jobs: "长任务服务\n状态 · 取消 · 事件通知" {class: extension}
+
+  gateway -> adapter: 可信应用标识 {class: call}
+  adapter -> identity: 资源授权 {class: call}
+  adapter -> agents: A2A {class: call}
+  adapter -> jobs: 提交与查询 {class: call}
+  agents -> models: 模型推理 {class: call}
+}
+
+products: "产品团队建设并运行的后端" {
+  class: section
+  grid-columns: 2
+  grid-gap: 12
+
+  realm: "YQ Realm\n3D/4D 重建 · 空间测量\n训练数据与仿真资产" {class: product}
+  engine: "YQ Engine\n空间分析 · 任务规划\n审批 · 影子孪生" {class: product}
+  arena: "YQ Arena\n仿真训练 · 工况生成\n评测与上岗报告" {class: product}
+  matrix: "YQ Matrix\n设备登记 · 标定\n采集批次 · 数据导入" {class: product}
+}
+
+execution: "共享执行与数据服务" {
+  class: section
+  grid-columns: 3
+  grid-gap: 12
+
+  assets: "空间资产服务\n对象存储 · 资产索引 · 版本" {class: extension}
+  workers: "计算与制品\nGPU 队列 · 执行器 · 制品库" {class: extension}
+  devices: "设备接入\nROS2 / DJI · 消息 · 遥测" {class: extension}
+}
+
+billing: "平台结算与对账" {
+  class: section
+
+  ledger: "平台账本\n结算结果与待发送事件" {class: reuse}
+  lago: "Lago\n账期汇总" {class: reuse}
+  reporting: "报表库 / Superset\n费用与差额" {class: reuse}
+
+  ledger -> lago: "Outbox 异步投递\n失败后重试" {class: outbox_delivery}
+  ledger -> reporting: 同步账本明细 {class: call}
+  lago -> reporting: 同步计量明细 {class: call}
+}
+field: "现场设备\nYQ Matrix · 机器人 · 无人机" {class: neutral}
+
+clients -> dev: HTTPS → Gravitee {class: call}
+dev -> products: "按需接入\nHTTP API · MCP 工具 · 任务接口" {class: call}
+dev -> billing: 适配服务写入账本 {class: call}
+products -> execution: 资产读写 · 计算作业 · 设备任务 {class: call}
+execution <-> field: "设备接入 · 状态与遥测\n采集文件直传对象存储" {class: call}
