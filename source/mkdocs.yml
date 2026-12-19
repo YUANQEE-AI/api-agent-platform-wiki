@@ -67,3 +67,4 @@ nav:
       - "08 · 总体架构与组件集成": integration.md
       - "09 · 接口契约与调用语义": scenarios.md
       - "10 · 服务扩展与运行设计": extensions.md
+      - "11 · DREAM 产品体系与当前架构适配性": product-fit.md
