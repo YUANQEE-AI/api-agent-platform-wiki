@@ -1,0 +1,12 @@
+flowchart TB
+    Client[内部应用 / 外部应用] -->|HTTP + 订阅密钥| Gateway[Gravitee 网关]
+    Gateway -->|应用编号与请求参数| Service[YQ Dev 业务适配服务]
+    Service -->|HTTP| Backend[普通 HTTP 后端]
+    Service -->|A2A SendMessage| Agent[kagent Agent 运行时]
+    Agent -->|模型调用与工具执行| Tools[模型服务与 MCP 工具]
+    Service -->|事务写入| Ledger[(平台账本与待发事件)]
+    Ledger -. 异步投递 .-> Lago[Lago 计费系统]
+    Ledger -->|调用记录| Compare[YQ Dev 账务对账]
+    Lago -->|计量事件| Compare
+    classDef main fill:#dbf5ec,stroke:#00796b,stroke-width:2px
+    class Service,Compare main

@@ -198,6 +198,26 @@
   
 
       
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="login.html" class="md-tabs__link">
+          
+  
+  
+  操作笔记
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -617,6 +637,171 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    操作笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            操作笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 登录账号与权限
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 应用与 API 订阅
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="customers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 个人账户与额度
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · Lago 用量与对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="first-call.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -701,9 +886,10 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/publish.svg" data-desc-position="bottom"><img alt="服务提供方发布产品及应用申请订阅的流程" src="images/publish.svg"></a></p>
 <p><em>图 3-1　产品发布与订阅流程。发布操作仅配置访问入口，不创建底层业务服务。</em></p>
 <h2 id="32">3.2 身份与授权关系<a class="headerlink" href="#32" title="Permanent link">¶</a></h2>
-<p>门户账号标识人员。应用编号标识调用程序。订阅记录应用对指定产品的访问权。订阅生效后，程序使用订阅密钥（API Key）调用该产品。平台将内部应用绑定到企业内部核算账户，将外部应用绑定到所属第三方或外部客户的账户。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/identity.svg" data-desc-position="bottom"><img alt="内部应用与外部应用的独立订阅和账户归属" src="images/identity.svg"></a></p>
-<p><em>图 3-2　应用与客户的映射关系。同一核算账户可以关联多个应用。</em></p>
+<p>门户账号标识人员。应用编号标识调用程序。订阅记录应用对指定产品的访问权。订阅生效后，程序使用订阅密钥（API Key）调用该产品。</p>
+<p>YQ Dev 根据 Gravitee 应用的主所有者自动关联个人账户。用户改名不会改变扣费账户。应用转让后，待归属同步完成，新调用从新主所有者的账户扣费。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/identity.svg" data-desc-position="bottom"><img alt="同一用户的两个应用共用个人账户，只有 YQ First Call 订阅了回显服务" src="images/identity.svg"></a></p>
+<p><em>图 3-2　<a href="apps.html">实操示例</a>中，<code>user_c</code> 的两个应用共用余额，只有 YQ First Call 可调用回显服务。</em></p>
 <h2 id="33">3.3 请求校验与审计要求<a class="headerlink" href="#33" title="Permanent link">¶</a></h2>
 <table>
 <thead>

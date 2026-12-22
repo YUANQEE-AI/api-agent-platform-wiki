@@ -196,6 +196,26 @@
   
 
       
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="login.html" class="md-tabs__link">
+          
+  
+  
+  操作笔记
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -642,6 +662,171 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    操作笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            操作笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 登录账号与权限
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 应用与 API 订阅
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="customers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 个人账户与额度
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · Lago 用量与对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="first-call.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -749,8 +934,9 @@
 
 <h1 id="api-agent">企业 API 与 Agent 服务平台总体设计<a class="headerlink" href="#api-agent" title="Permanent link">¶</a></h1>
 <p>平台将服务操作发布为可订阅的 API 产品。根据接口承诺的结果，操作分为资源查询、资源变更、数据处理、模型推理和智能助手（Agent）任务五类。每个产品有独立的访问路径、输入输出约定、授权范围和计量规则。</p>
+<p><a href="login.html">操作笔记 · 登录账号与权限</a>　｜　<a href="first-call.html">完整实操 · 从创建用户到首次调用与对账</a></p>
 <h2 id="11">1.1 平台组成<a class="headerlink" href="#11" title="Permanent link">¶</a></h2>
-<p>平台由五个组件组成。后续章节按此表展开。</p>
+<p>平台通过 Keycloak 管理用户登录。应用调用、服务执行与计费由以下组件协作完成。</p>
 <table>
 <thead>
 <tr>
@@ -762,14 +948,20 @@
 </thead>
 <tbody>
 <tr>
+<td>Keycloak</td>
+<td>用户认证与单点登录</td>
+<td>登录请求、用户与组</td>
+<td>身份令牌与用户组信息</td>
+</tr>
+<tr>
 <td>Gravitee APIM</td>
-<td>唯一入口。开发者门户、API 发布与网关</td>
+<td>开发者门户、API 发布与网关</td>
 <td>API 定义、访问方案、订阅密钥</td>
 <td>验证后的请求与可信应用编号</td>
 </tr>
 <tr>
 <td>业务适配服务</td>
-<td>商务层。归属核对、额度控制、幂等与结算</td>
+<td>归属核对、额度控制、幂等、结算与对账</td>
 <td>应用编号、产品路径、请求体</td>
 <td>业务结果、调用编号、费用</td>
 </tr>
@@ -785,12 +977,6 @@
 <td>计量事件</td>
 <td>用量与账单</td>
 </tr>
-<tr>
-<td>PostgreSQL 报表库与 Superset</td>
-<td>对账与运营分析</td>
-<td>账本与计量明细副本</td>
-<td>调用明细、余额与差额报表</td>
-</tr>
 </tbody>
 </table>
 <p>网关只回答"这把密钥是否可以进入"。它不回答"这次调用归属哪个客户、是否收费、收多少"。业务适配服务补齐这三类规则。这是平台必须自研的部分，其余组件采用开源产品。</p>
@@ -801,23 +987,23 @@
 <tr>
 <th>应用类型</th>
 <th>归属</th>
-<th>授权与用量归属</th>
+<th>授权范围</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>内部应用</strong></td>
 <td>本企业自有的应用</td>
-<td>由企业内部团队登记。按应用授权，用量归入所属部门或项目。</td>
+<td>由企业内部团队登记，按应用授予所需权限。</td>
 </tr>
 <tr>
 <td><strong>外部应用</strong></td>
 <td>第三方或外部客户自有的应用</td>
-<td>按外部组织登记。仅授予对该组织开放的产品权限，用量归入对应客户账户。</td>
+<td>按应用订阅对该第三方或客户开放的产品。</td>
 </tr>
 </tbody>
 </table>
-<p>两类应用分别登记、订阅和授权，共用同一网关。应用部署在内网或公网均不改变其归属。</p>
+<p>两类应用共用同一网关。当前按人扣费。YQ Dev 为每位业务用户开通一个<a href="customers.html">个人账户</a>，自动将应用关联到 Gravitee 主所有者的账户。同一用户的多个应用共用余额，各自订阅 API。按部门、项目或外部组织合并核算属于后续扩展。</p>
 <h2 id="13">1.3 服务接入<a class="headerlink" href="#13" title="Permanent link">¶</a></h2>
 <p><strong>普通 HTTP API</strong>。已有服务保留原来的运行环境。应用向网关发送 HTTP 请求，业务适配服务按产品路径调用后端。前四类操作均可直接执行。<a href="integration.html#http-api">调用时序</a></p>
 <p><strong>Agent 接入</strong>。开发者在 kagent 中配置助手。开发者选择运行框架和模型，指定提示词、技能与工具。Kubernetes 运行助手实例。助手可以通过工具调用已授权的服务接口。平台再将助手的任务接口发布为独立产品。</p>
@@ -868,7 +1054,7 @@
 <li><strong>结算并返回。</strong> 业务适配服务根据执行结果更新账本，向应用返回调用编号、结果和费用。确认失败时释放预留。幂等键和请求内容均相同且调用已结束时，重试返回原结果。</li>
 </ol>
 <h2 id="17">1.7 计量与对账<a class="headerlink" href="#17" title="Permanent link">¶</a></h2>
-<p>业务适配服务在保存结算结果时一并登记待发送事件。后台将调用编号和实际金额发送给 Lago。Lago 按计费账户和账期汇总。账本与 Lago 的明细同步到 PostgreSQL 报表库，Superset 按调用编号展示两边的金额与差额。</p>
+<p>业务适配服务在保存结算结果时一并登记待发送事件。后台将调用编号和实际金额发送给 Lago。Lago 按计费账户和账期汇总。在 YQ Dev 的「账务对账」中，运营人员可按调用编号核对平台结算金额与 Lago 计量事件。</p>
 <p><a href="integration.html">组件接口与时序</a></p>
 
 

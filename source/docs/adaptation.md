@@ -1,16 +1,16 @@
 # 07　核心关系与适配边界
 
-开源组件分别管理入口、Agent 运行、计费和报表。它们没有共享的应用、客户、权限或调用模型。平台必须由业务适配服务统一这些关系，再把各组件接入统一的调用链。
+开源组件分别管理用户登录、API 入口、Agent 运行和计费。它们没有共享的应用、客户、权限或调用模型。平台必须由业务适配服务统一这些关系，再把各组件接入统一的调用链。
 
 ## 7.1 关系总览
 
 ![平台组件之间的核心关系与适配边界](images/adaptation.svg)
 
-*图 7-1　实线表示调用或数据写入，箭头文字表示需要定义的适配接口。*
+*图 7-1　实线表示调用、写入或查询结果，虚线表示异步投递计量事件。*
 
-图源文件：[下载 Draw.io 源文件](diagrams/adaptation.drawio)。
+图源文件：[下载 Mermaid 源文件](diagrams/adaptation.mmd)。
 
-图中的箭头表示需要定义的接口，不表示开源组件之间存在原生联动。业务适配服务是关系的协调者。平台账本是实时准入和结算的事实源。Lago 是账期计费系统。Superset 只读报表库。
+图中的箭头表示需要定义的接口，不表示开源组件之间存在原生联动。业务适配服务是关系的协调者。平台账本是实时准入和结算的事实源。Lago 是账期计费系统。
 
 本章同时描述当前原型和目标设计。写明“当前原型”的内容以本机代码为准。没有标注的接口名称是目标设计中的抽象边界。
 
@@ -24,7 +24,7 @@
 4. **适配层选执行端。** 普通 API 走后端 HTTP 服务。Agent API 走 kagent。kagent 再按配置调用模型、Skill 和 MCP 工具。
 5. **适配层收结果。** 适配服务把后端或 Agent 的结果转换成平台统一响应，并确定调用成功、明确失败或状态未知。
 6. **平台记账。** 适配服务结算或释放预留额度，同时写入一条待发送的计量事件。
-7. **后台做对账。** Outbox Worker 把计量事件发送给 Lago。同步任务把账本和 Lago 的明细复制到报表库，Superset 只读报表。
+7. **投递与对账。** 后台把计量事件发送给 Lago。YQ Dev 按调用编号核对账本和 Lago 的记录。
 
 因此，适配层的工作可以概括为四件事：确认“谁在调用”，确认“调用什么”，把请求送到正确的执行端，最后把结果和费用记下来。
 
@@ -37,7 +37,6 @@
 | Gravitee | API、Plan、Application、订阅 Key | 客户余额、业务资源权限、最终费用 |
 | kagent | Agent、模型、Skill、工具、任务 | API 订阅、客户归属、平台额度 |
 | Lago | 计量事件、账期、账单、发票 | 请求是否允许执行、后端是否成功 |
-| Superset | 报表库中的调用和金额 | 在线授权、扣款、补发事件 |
 | 业务适配服务 | 应用与客户关系、执行结果、账本状态 | 具体模型推理和具体业务资源实现 |
 
 如果没有适配服务，网关会认为“订阅有效”就放行，Lago 会认为“收到事件”就计费，但没有组件能回答“这个请求属于谁、是否有额度、失败后是否退款”。
@@ -49,13 +48,14 @@
 | 中文记录 | 英文名称 | 用途 | 关联的开源对象 |
 | --- | --- | --- | --- |
 | 组织 | `Organization` | 目标设计中说明应用属于哪个内部团队或外部客户 | Gravitee 组织；Lago 客户 |
-| 应用 | `Application` | 说明哪个程序发起请求 | Gravitee Application；当前原型的 `applications` 表 |
+| 应用 | `Application` | 说明哪个程序发起请求 | Gravitee Application；同步的 `owned_apps` 表 |
+| 个人账户 | `PersonalAccount` | 根据 Keycloak 用户 ID 确定扣费账户 | `personal_accounts` 表、Lago 客户及其计费订阅 |
 | 订阅 | `Subscription` | 说明应用可以调用哪个产品 | Gravitee Subscription、Plan |
 | 产品 | `Product` | 说明路径、输入输出、价格和执行端 | Gravitee API；当前原型的产品配置；Lago 指标 |
 | Agent 配置 | `Agent` | 说明使用哪个模型、提示词、Skill 和工具 | kagent Agent、Template、ModelConfig |
 | 调用记录 | `Run` | 记录一次外部请求从开始到结束的状态 | 当前原型的 `runs` 表；Lago 交易 |
 | 会话记录 | `Session` | 关联同一个 Agent 的多轮请求 | 当前原型的 `agent_sessions` 表；未来 Memory 记录 |
-| 计量事件 | `UsageEvent` | 把一次调用的费用发送给 Lago | 当前原型的 Outbox 记录；Lago 用量；报表记录 |
+| 计量事件 | `UsageEvent` | 把一次调用的费用发送给 Lago | 当前原型的 Outbox 记录；Lago 用量 |
 
 这些记录解决的是“同一个请求在多个系统里如何对上”。一个 `Run` 只有一个 `run_id`。原样重试仍使用这个编号。当前原型直接使用 `run_id` 作为 Outbox 主键和 Lago `transaction_id`。目标设计可以再增加独立的 `usage_event_id`，但不能改变 `run_id` 的幂等语义。
 
@@ -66,11 +66,13 @@ Gravitee 负责“能不能进入”。适配服务负责“进来以后属于�
 | 步骤 | Gravitee 的功能 | 适配服务的功能 |
 | --- | --- | --- |
 | 验证 Key | 检查 API Key、产品和 Plan | 接收网关确认后的应用编号 |
-| 传递身份 | 通过 Gateway Flow 写入应用标识，并移除调用方提交的身份头 | 校验网关来源和共享密钥，建立 `CallerContext` |
+| 传递身份 | 通过 Gateway Flow 写入应用标识，并移除调用方提交的身份头 | 校验网关来源和共享密钥，按应用编号查询主所有者和账户 |
 | 处理限流 | 按 Plan 返回 `429` | 不执行请求，也不预留额度 |
-| 返回拒绝 | API Key 或 Plan 校验失败返回 `401` 或 `429`；当前 bridge 的绑定和产品策略校验返回 `403` | 对进入 platform 的请求记录拒绝原因；bridge 层拒绝的审计属于目标设计 |
+| 返回拒绝 | 订阅密钥无效时拒绝转发 | 缺少绑定或账户停用返回 `403`，余额不足返回 `402`，无法确认最新归属返回 `503` |
 
-当前原型由 Gravitee Flow 写入 `X-Lab-Application`，由 bridge 转换为 `X-Consumer-Username`，再由 platform 校验 `X-Lab-Gateway` 共享密钥。生产实现应使用内网 mTLS 或签名令牌保护网关到适配服务的请求。适配服务不能相信请求体中的客户 ID、应用 ID 或计费账户。
+**调用时**，Gravitee Flow 写入 `X-Lab-Application`。适配服务入口核对来源地址，检查应用编号是否为唯一的 UUID，再转发应用编号并附加 `X-Lab-Gateway`。业务处理程序校验共享密钥，查询应用与个人账户的绑定。调用方不能通过请求体指定扣费账户。
+
+**同步归属时**，本机每 5 秒从 Gravitee 的 MongoDB 读取有效应用的 `PRIMARY_OWNER`，用该用户的 `sourceId` 对应 Keycloak 的 `sub`。登录名和显示名都可能变化，关联使用稳定的用户 ID。归属快照超过 30 秒未更新时，暂停新调用。该读取方式依赖 Gravitee 内部字段，升级时须验证字段和角色映射。
 
 ## 7.6 第二条适配关系：业务适配服务到执行端
 
@@ -124,28 +126,29 @@ kagent 通过 `RemoteMCPServer` 连接工具服务。MCP 客户端用 `tools/lis
 
 MCP Server 不接收 Gravitee API Key。当前样本没有向 MCP 工具传递调用主体，工具服务只返回固定的验证结果。生产接入需要传递独立的服务凭据或受信调用上下文。工具审计至少保存工具名、参数摘要、结果状态和调用时间。
 
-## 7.8 第四条适配关系：平台账本、Lago 和 Superset
+## 7.8 第四条适配关系：平台账本与 Lago
 
-账本解决在线请求，Lago 解决账期计费，Superset 解决查询展示。三者不是一个事务。
+平台账本在调用时结算费用。Lago 异步接收计量事件，按客户和账期汇总。
 
 | 系统 | 在线请求时做什么 | 不做什么 |
 | --- | --- | --- |
 | 平台账本 | 预留、结算、释放、幂等 | 生成账期发票 |
 | Lago | 接收用量、汇总账期、生成账单 | 判断请求能否执行 |
-| Superset | 查询报表库、展示调用和差额 | 修改账本或重新调用后端 |
 
 结算和 Outbox 必须在同一个平台数据库事务中提交。Outbox Worker 调用 Lago `POST /api/v1/events`。成功或明确的重复交易标记为已投递，其他错误保留待重试。补投事件不能重新执行原业务请求。
 
+[首次调用](first-call.md#ledger)对应的计量事件节选如下。
+
 ```json
 {
-  "transaction_id": "run-123",
-  "external_subscription_id": "partner-a",
+  "transaction_id": "34610f7d6699ce47d209bb2cf28662bb",
+  "external_subscription_id": "user-7f2cdcad650f5783a209952ceb6e45ff",
   "code": "api_cost_cents",
-  "properties": {"units": 1, "cost_cents": 5, "product": "agent", "price_version": "v1"}
+  "properties": {"units": 1, "cost_cents": 1, "currency": "CNY", "product": "echo"}
 }
 ```
 
-Superset 只读 PostgreSQL 报表库。本机同步任务实际生成 `usage_detail`、`customer_balance` 和 `invoices` 视图。目标设计可以再提供 `run_detail` 和 `usage_reconciliation` 视图，分别查询调用详情和账本/Lago 差异。
+YQ Dev 的「账务对账」调用 Lago `GET /api/v1/events`，按 `transaction_id` 匹配平台的 `run_id`。对账检查订阅、应用、产品、币种和金额，区分待投递、缺少事件、重复事件和明细不符。
 
 ## 7.9 适配接口名称
 
@@ -153,7 +156,7 @@ Superset 只读 PostgreSQL 报表库。本机同步任务实际生成 `usage_det
 
 | 接口名称 | 中文作用 | 对接对象 |
 | --- | --- | --- |
-| `CallerContext` | 保存“谁在调用”的可信信息 | 当前由 `X-Lab-Application`、`X-Consumer-Username` 和共享网关密钥组合实现；目标设计抽象为上下文对象 |
+| `CallerContext` | 保存“谁在调用”的可信信息 | 校验 `X-Lab-Gateway` 后，用 `X-Lab-Application` 查询应用归属和个人账户 |
 | `HttpConnector.invoke()` | 把平台请求发给普通 HTTP 后端 | 当前样本的回显和 OCR 在适配服务进程内执行；独立后端连接器属于目标设计 |
 | `AgentConnector.submit()` | 把平台任务提交给 kagent | 当前由 `agent_call()` 直接发送 JSON-RPC `SendMessage`；目标设计抽象为连接器 |
 | `AgentConnector.get_status()` | 查询 A2A 任务最终状态 | 当前未单独实现；当前请求等待 `SendMessage` 完成，目标设计需要补充 |
@@ -174,9 +177,9 @@ Superset 只读 PostgreSQL 报表库。本机同步任务实际生成 `usage_det
 3. 普通 HTTP、A2A 和 MCP 的请求与状态转换。
 4. 幂等、额度预留、结算、释放和调用记录。
 5. Outbox 到 Lago 的投递、重试、死信和去重。
-6. 账本、Lago 和报表库的字段映射与差异查询。
+6. 平台账本与 Lago 计量事件的字段映射与差异查询。
 
-配置中心可以生成路由、Agent 引用、计价参数和报表字段，但不能替代这些运行时接口。新增执行协议时，必须增加连接器、状态映射和契约测试。
+配置中心可以生成路由、Agent 引用、计价参数和计量字段，但不能替代这些运行时接口。新增执行协议时，必须增加连接器、状态映射和契约测试。
 
 ## 7.11 验证顺序
 
@@ -187,4 +190,4 @@ Superset 只读 PostgreSQL 报表库。本机同步任务实际生成 `usage_det
 3. 验证成功、明确失败、超时未知三种执行终态。
 4. 验证预留、结算、释放与余额的事务结果。
 5. 停止下游系统，恢复后验证 Outbox 补投和唯一计费。
-6. 按 `run_id` 对比账本、Lago 和报表库。
+6. 按 `run_id` 对比平台账本与 Lago 计量事件。

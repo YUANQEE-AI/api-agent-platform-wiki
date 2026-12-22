@@ -17,22 +17,20 @@ theme:
     - search.highlight
     - content.code.copy
 exclude_docs: |
+  diagrams/adaptation.drawio
+  images/dashboard.png
+  images/reconcile.png
   agent-flow.md
   agent-use.md
-  apps.md
-  billing.md
   catalog.md
   compatibility.md
   contract.md
   create-agent.md
-  customers.md
-  first-call.md
   flow.md
   gravitee.md
   http-call.md
   kagent.md
   lago.md
-  login.md
   maintenance.md
   operations.md
   publish.md
@@ -68,3 +66,9 @@ nav:
       - "09 · 接口契约与调用语义": scenarios.md
       - "10 · 服务扩展与运行设计": extensions.md
       - "11 · DREAM 产品体系与当前架构适配性": product-fit.md
+  - 操作笔记:
+      - "01 · 登录账号与权限": login.md
+      - "02 · 应用与 API 订阅": apps.md
+      - "03 · 个人账户与额度": customers.md
+      - "04 · Lago 用量与对账": billing.md
+      - "05 · 从开户到首次调用": first-call.md

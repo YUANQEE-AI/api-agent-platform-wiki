@@ -198,6 +198,26 @@
   
 
       
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="login.html" class="md-tabs__link">
+          
+  
+  
+  操作笔记
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -599,6 +619,171 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    操作笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            操作笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 登录账号与权限
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 应用与 API 订阅
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="customers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 个人账户与额度
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · Lago 用量与对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="first-call.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -661,8 +846,8 @@
 
 <h1 id="05">05　逻辑架构与数据一致性<a class="headerlink" href="#05" title="Permanent link">¶</a></h1>
 <h2 id="51">5.1 功能划分<a class="headerlink" href="#51" title="Permanent link">¶</a></h2>
-<p>平台分别管理服务配置、在线调用和后台计量。在线请求依赖授权结果与实时额度。统计分析不参与在线授权或余额判断。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/logic.svg" data-desc-position="bottom"><img alt="配置管理、请求执行和后台统计的逻辑关系" src="images/logic.svg"></a></p>
+<p>平台分别管理服务配置、在线调用和后台计量。在线请求依赖授权结果与实时额度。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/logic.svg" data-desc-position="bottom"><img alt="配置管理、请求执行和后台计量的逻辑关系" src="images/logic.svg"></a></p>
 <p><em>图 5-1　平台逻辑架构。实线表示配置或在线处理，虚线表示后台处理。</em></p>
 <table>
 <thead>
@@ -694,7 +879,7 @@
 <td>返回业务状态、结果和实际用量</td>
 </tr>
 <tr>
-<td>结算与分析</td>
+<td>结算与对账</td>
 <td>执行结果、调用编号、计量事件</td>
 <td>更新账本，按客户汇总费用，生成差异明细</td>
 </tr>
@@ -702,7 +887,7 @@
 </table>
 <h2 id="52">5.2 事务要求<a class="headerlink" href="#52" title="Permanent link">¶</a></h2>
 <p>预留指在调用前暂时冻结预计费用。结算指根据最终执行状态确定实际费用。余额检查、预留和调用记录必须在同一数据库事务内完成，防止并发请求重复占用额度。</p>
-<p>业务执行完成后，账本变更、返回结果和待发送事件必须一并提交。计量系统暂时不可用时，后台保留事件并重试。报表允许延迟刷新。后台补发不得重新执行业务请求。</p>
+<p>业务执行完成后，账本变更、返回结果和待发送事件必须一并提交。计量系统暂时不可用时，后台保留事件并重试。后台补发不得重新执行业务请求。</p>
 
 
 

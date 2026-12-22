@@ -9,7 +9,6 @@ flowchart TB
     Agent --> Tools[测试模型与 MCP 工具]
     Platform --> DB[(SQLite 账本与事件表)]
     DB -. 后台投递 .-> Lago[Lago 计费]
-    DB -. 调用明细 .-> PG[(PostgreSQL 报表库)]
-    Lago -. 计量记录 .-> PG
-    PG -. 查询结果 .-> BI[Superset 对账]
+    DB -->|结算记录| Check[YQ Dev 账务对账]
+    Lago -->|计量事件| Check
     style Local fill:#e8f6f2,stroke:#00796b

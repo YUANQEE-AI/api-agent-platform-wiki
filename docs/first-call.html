@@ -1,0 +1,1354 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="服务类型、接口契约、授权、计量与运行架构">
+      
+      
+      
+        <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/first-call.html">
+      
+      
+        <link rel="prev" href="billing.html">
+      
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>05 · 从开户到首次调用 - 企业 API 与 Agent 服务平台</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#05" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="." title="企业 API 与 Agent 服务平台" class="md-header__button md-logo" aria-label="企业 API 与 Agent 服务平台" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            企业 API 与 Agent 服务平台
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              05 · 从开户到首次调用
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+  平台设计说明
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="login.html" class="md-tabs__link">
+          
+  
+  
+  操作笔记
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="企业 API 与 Agent 服务平台" class="md-nav__button md-logo" aria-label="企业 API 与 Agent 服务平台" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    企业 API 与 Agent 服务平台
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1">
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    平台设计说明
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            平台设计说明
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 平台总体设计
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scope.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 服务类型与职责边界
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="approach.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 服务发布、订阅与访问控制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="assistant.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · Agent 服务设计
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="logic.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 逻辑架构与数据一致性
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 开源组件选型与自研范围
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="adaptation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 · 核心关系与适配边界
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="integration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 · 总体架构与组件集成
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="scenarios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 · 接口契约与调用语义
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="extensions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    10 · 服务扩展与运行设计
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="product-fit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · DREAM 产品体系与当前架构适配性
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    操作笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            操作笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 登录账号与权限
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 应用与 API 订阅
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="customers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 个人账户与额度
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · Lago 用量与对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    05 · 从开户到首次调用
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="first-call.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 创建开发者
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 确认系统已自动开户
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-http-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 创建应用，同时订阅 HTTP API
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 取得应用的 API Key
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 核对哪个应用能调用，哪个账户付费
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grant" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 赠送 1 元试用额度
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7 发起一次成功调用
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 发起一次成功调用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      复现请求
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.8 核对个人余额和扣费流水
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-lago" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.9 按交易编号核对 Lago 计量
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-lago" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.10 在 Lago 核对当期用量和赠额
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#511" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.11 重试会重复扣费吗
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 创建开发者
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 确认系统已自动开户
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-http-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 创建应用，同时订阅 HTTP API
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 取得应用的 API Key
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 核对哪个应用能调用，哪个账户付费
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grant" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 赠送 1 元试用额度
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#call" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7 发起一次成功调用
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 发起一次成功调用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      复现请求
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.8 核对个人余额和扣费流水
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-lago" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.9 按交易编号核对 Lago 计量
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-lago" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.10 在 Lago 核对当期用量和赠额
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#511" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.11 重试会重复扣费吗
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="05">05　从创建用户到首次调用与对账<a class="headerlink" href="#05" title="Permanent link">¶</a></h1>
+<p><a href="login.html">登录账号与权限</a> · <a href="http://localhost:18090/#/check?q=34610f7d6699ce47d209bb2cf28662bb">直接核对这笔交易</a></p>
+<p>2026 年 12 月 22 日，开发者 <code>user_c</code> 创建应用 <strong>YQ First Call</strong>，订阅 HTTP 回显服务。运营人员赠送 <strong>¥1.00</strong>。应用成功调用一次，扣费 <strong>¥0.01</strong>，余额 <strong>¥0.99</strong>。同一请求重试后，余额保持不变。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-result.png" data-desc-position="bottom"><img alt="开发者的个人账户中，① 为调用后的可用额度，② 为应用、调用时间和费用" src="images/guide/5-18-result.png"></a></p>
+<blockquote>
+<p>文中的 <code>localhost</code> 链接仅在部署了演示环境的本机可用。其他读者可以按红框编号阅读截图。</p>
+</blockquote>
+<p><strong>只想查看结果</strong>　用 <code>user_c</code> 打开<a href="http://localhost:18090/#/account">我的账户</a>，再用 <code>admin</code> 从 <a href="#ledger">5.8</a> 核对交易。演示资源已保留，无需再次创建用户、赠额或发起请求。</p>
+<p><strong>核对登录名</strong>　这笔交易属于 <code>user_c</code>。如需查看其他示例，<code>partner-a YQ</code> 对应 <code>user_a</code>，<code>partner-b YQ</code> 对应 <code>user_b</code>。可在<a href="images/guide/1-current-logins.png">当前用户列表</a>核对 <strong>Username</strong>。</p>
+<p><strong>从头操作</strong>　为新用户和应用另取名称。以下操作按角色分开，开发者和运营人员各用一个浏览器配置文件，避免 Keycloak 自动沿用另一个人的登录会话。图中红框按数字顺序阅读。</p>
+<table>
+<thead>
+<tr>
+<th>谁来操作</th>
+<th>使用哪个入口</th>
+<th>要核对的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>身份管理员 <code>kc-admin</code></td>
+<td><a href="http://localhost:18091/admin/master/console/#/yq-dev/users">Keycloak</a></td>
+<td>用户已启用，属于开发者组</td>
+</tr>
+<tr>
+<td>运营人员 <code>admin</code></td>
+<td><a href="http://localhost:18090/#/accounts">YQ Dev</a></td>
+<td>个人账户已开通，应用归属正确，试用额度到账</td>
+</tr>
+<tr>
+<td>开发者 <code>user_c</code></td>
+<td><a href="http://localhost:18085/user/login">Gravitee 开发者门户</a> 和<a href="http://localhost:18090/#/account">我的账户</a></td>
+<td>应用有有效订阅，调用费用从本人余额扣除</td>
+</tr>
+<tr>
+<td>计费管理员</td>
+<td><a href="http://localhost:8091/login">Lago</a></td>
+<td>在同一客户的订阅下查到 ¥0.01 的当期费用</td>
+</tr>
+</tbody>
+</table>
+<h2 id="51">5.1　创建开发者<a class="headerlink" href="#51" title="Permanent link">¶</a></h2>
+<ol>
+<li>用 <code>kc-admin</code> 登录 Keycloak。切换到 <strong>YQ Dev</strong>（<code>yq-dev</code>），进入 <strong>Users → Add user</strong>。</li>
+<li>填写用户名 <code>user_c</code>、邮箱 <code>user_c@sso.api-lab.local</code>、名 <code>user_c</code>、姓 <code>YQ</code>。本机使用演示邮箱，截图中的 <strong>Email verified</strong> 已打开。</li>
+<li>在 <strong>Groups</strong> 点 <strong>Join Groups</strong>，勾选 <code>yq-developers</code>，点 <strong>Join</strong>。确认表单中出现 <code>/yq-developers</code>，点 <strong>Create</strong>。</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-01-users.png" data-desc-position="bottom"><img alt="① 选择 Users，② 点击 Add user" src="images/guide/5-01-users.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-03-group.png" data-desc-position="bottom"><img alt="① 选择开发者组，② 加入该组" src="images/guide/5-03-group.png"></a></p>
+<p><a href="images/guide/5-02-create.png">查看提交前的完整用户表单</a></p>
+<p>打开新用户的 <strong>Credentials → Set password</strong>，输入两次密码。本机演示把 <strong>Temporary</strong> 设为 <strong>Off</strong>，依次点 <strong>Save</strong> 和 <strong>Save password</strong>。确认用户名称旁显示 <strong>Enabled</strong>。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-04-credentials.png" data-desc-position="bottom"><img alt="① 两次输入密码，② 检查 Temporary，③ 保存" src="images/guide/5-04-credentials.png"></a></p>
+<h2 id="52">5.2　确认系统已自动开户<a class="headerlink" href="#52" title="Permanent link">¶</a></h2>
+<p>在开发者第一次登录之前，用 <code>admin</code> 打开 <a href="http://localhost:18090/#/accounts">YQ Dev → 账户与额度</a>。搜索 <code>user_c</code>，确认类型为「开发者」、Lago 订阅为「有效」、可用额度为 ¥0.00。若刚加组，等 5 至 10 秒再刷新。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-05-account.png" data-desc-position="bottom"><img alt="① 账户与额度，② 新用户已出现，订阅有效且初始额度为零" src="images/guide/5-05-account.png"></a></p>
+<p>记下账户标识。后面在 Lago 用它查找客户和订阅。应用名称、用户名和账户标识各有用途。</p>
+<table>
+<thead>
+<tr>
+<th>查询对象</th>
+<th>本次使用的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keycloak 登录名</td>
+<td><code>user_c</code></td>
+</tr>
+<tr>
+<td>YQ Dev 个人账户、Lago 客户与订阅的外部标识</td>
+<td><code>user-7f2cdcad650f5783a209952ceb6e45ff</code></td>
+</tr>
+<tr>
+<td>Gravitee 应用 ID</td>
+<td><code>425ad9f0-4f3e-4aa5-9ad9-f04f3efaa5b3</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="53-http-api">5.3　创建应用，同时订阅 HTTP API<a class="headerlink" href="#53-http-api" title="Permanent link">¶</a></h2>
+<p>换到开发者的浏览器，打开<a href="http://localhost:18085/user/login">开发者门户</a>，选 <strong>Keycloak</strong>，用 <code>user_c</code> <a href="images/guide/5-06-login.png">登录</a>。进入 <a href="http://localhost:18085/applications/mine">Applications → My applications</a>。</p>
+<p>首次登录后已有 <strong>Default application</strong>。保留它，点 <strong>Create an app</strong> 创建第二个应用，用来对照两个应用的权限。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-07-apps.png" data-desc-position="bottom"><img alt="① 进入 Applications，② 新建应用" src="images/guide/5-07-apps.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>向导页面</th>
+<th>填写内容</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="images/guide/5-08-form.png">General</a></td>
+<td>名称填 <code>YQ First Call</code>，描述填「首次调用 HTTP 回显服务，核对个人账户扣费」</td>
+<td>点 <strong>Next</strong></td>
+</tr>
+<tr>
+<td><a href="images/guide/5-09-security.png">Security</a></td>
+<td>选 <strong>Simple</strong>，Type 填 <code>Web</code>。本次使用 API Key，Client ID 和证书留空</td>
+<td>点 <strong>Next</strong></td>
+</tr>
+<tr>
+<td><a href="images/guide/5-10-find.png">Subscription</a></td>
+<td>搜索 <code>HTTP</code>，选 <strong>HTTP 回显服务</strong></td>
+<td>选 <strong>本地试用 · API Key</strong>，点 <strong>Subscribe</strong></td>
+</tr>
+</tbody>
+</table>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-11-plan.png" data-desc-position="bottom"><img alt="① 选择本地试用计划，② 将订阅加入应用创建申请" src="images/guide/5-11-plan.png"></a></p>
+<p>看到 <strong>Only one subscription</strong> 后点 <strong>Next</strong>。在确认页核对 <strong>Subscription request (1)</strong>、API 名称和 <strong>Automatic</strong>，再点 <strong>Create the app</strong>。出现 <strong>Bravo !</strong> 表示应用已创建。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-12-confirm.png" data-desc-position="bottom"><img alt="① 检查申请的 API 和自动审批方式，② 提交创建" src="images/guide/5-12-confirm.png"></a></p>
+<blockquote>
+<p>门户的服务描述仍写着「1 美分」。本次实际返回的币种是 <code>CNY</code>，每次成功调用扣人民币 1 分。核价时查看 YQ Dev 服务绑定和本次响应的 <code>usage</code>。</p>
+</blockquote>
+<h2 id="54-api-key">5.4　取得应用的 API Key<a class="headerlink" href="#54-api-key" title="Permanent link">¶</a></h2>
+<ol>
+<li>在 <strong>My applications</strong> 打开 <strong>YQ First Call</strong>，点 <strong>Subscriptions</strong>。</li>
+<li>点 <strong>HTTP 回显服务 1.0</strong> 这一行。确认状态为 <strong>Accepted</strong>。</li>
+<li>从右侧 <strong>API Keys</strong> 复制密钥。截图已遮住密钥值。查看现有密钥无需点击 <strong>Renew</strong> 或 <strong>Revoke</strong>。</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-13-open.png" data-desc-position="bottom"><img alt="① 应用内的 Subscriptions，② HTTP 回显服务订阅" src="images/guide/5-13-open.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-13-key.png" data-desc-position="bottom"><img alt="① 确认 Accepted，② 从右侧 API Keys 复制密钥" src="images/guide/5-13-key.png"></a></p>
+<p>也可以从 <a href="images/guide/5-13-link.png">My subscriptions</a> 找到应用和对应的订阅。<a href="http://localhost:18085/applications/425ad9f0-4f3e-4aa5-9ad9-f04f3efaa5b3/subscriptions?subscription=08750606-6dad-433b-b506-066dad033b7a">打开本次订阅详情</a>。</p>
+<h2 id="55">5.5　核对哪个应用能调用，哪个账户付费<a class="headerlink" href="#55" title="Permanent link">¶</a></h2>
+<p>开发者打开<a href="http://localhost:18090/#/account">我的账户</a>，确认「我的应用」出现 <a href="images/guide/5-14-mine.png">Default application 和 YQ First Call</a>。</p>
+<p>运营人员在<a href="http://localhost:18090/#/bindings">应用绑定</a>搜索 <code>user_c</code>。两行的扣费账户相同。默认应用没有有效订阅，只有 <strong>YQ First Call</strong> 的「可调用 API」列显示 <code>echo</code>。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-15-bind.png" data-desc-position="bottom"><img alt="① 默认应用尚无订阅，② 新应用可调用 echo，两者共用同一账户" src="images/guide/5-15-bind.png"></a></p>
+<p>点 <strong>YQ First Call → 查看归属</strong>，核对应用 ID、个人账户和 <code>/v1/echo</code>。这里的「可调用」表示订阅和服务配置已生效。执行收费请求还需要足够的余额。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-15-ownership.png" data-desc-position="bottom"><img alt="① 应用 ID，② 个人账户，③ 有效的 HTTP 服务" src="images/guide/5-15-ownership.png"></a></p>
+<p><strong>零余额验证</strong>　本次先在余额为零时发出一次请求。返回 <code>HTTP 402</code> 和 <code>insufficient_balance</code>。接口需要 1 分，当前可用 0 分。此时应给所属账户增加额度，保留已经生效的订阅和密钥。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-15-denied.png" data-desc-position="bottom"><img alt="终端返回 402，required_cents 为 1，available_cents 为 0" src="images/guide/5-15-denied.png"></a></p>
+<h2 id="grant">5.6　赠送 1 元试用额度<a class="headerlink" href="#grant" title="Permanent link">¶</a></h2>
+<p>用 <code>admin</code> 打开<a href="http://localhost:18090/#/accounts?q=user_c">账户与额度</a>，找到 <code>user_c</code>，点 <strong>管理额度 → 赠送额度</strong>。输入 <code>1</code>，点击 <strong>赠送额度</strong>。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-16-grant.png" data-desc-position="bottom"><img alt="① 确认目标用户，② 选择赠送额度，③ 填写金额，④ 提交" src="images/guide/5-16-grant.png"></a></p>
+<p><a href="images/guide/5-16-confirm.png">确认框</a>显示账户标识和 <strong>¥0.00 → ¥1.00</strong>。核对后点「确定」。若出现「待核查」，保留流水号并等待查询结果，避免重复提交。</p>
+<p>开发者刷新「我的账户」，确认<a href="images/guide/5-16-balance.png">可用额度已变为 ¥1.00</a>。本次操作增加试用额度，没有微信支付或真实收款。</p>
+<h2 id="call">5.7　发起一次成功调用<a class="headerlink" href="#call" title="Permanent link">¶</a></h2>
+<p>应用向 Gravitee 网关发送 <code>POST http://localhost:18082/v1/echo</code>。请求体为 <code>{"input":"hello-yq"}</code>。两个请求头分别标识订阅和这次请求。</p>
+<table>
+<thead>
+<tr>
+<th>请求头</th>
+<th>填写内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X-Gravitee-Api-Key</code></td>
+<td>第 5.4 节从当前应用订阅复制的密钥</td>
+</tr>
+<tr>
+<td><code>Idempotency-Key</code></td>
+<td>本次请求生成的唯一编号。重试同一次请求时复用</td>
+</tr>
+</tbody>
+</table>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-17-success.png" data-desc-position="bottom"><img alt="真实终端响应，① HTTP 200，② 交易编号，③ 数量、单价、费用及币种" src="images/guide/5-17-success.png"></a></p>
+<p>接口返回原始输入 <code>hello-yq</code>。复制 <code>run_id</code> 以便查账。响应中的 <code>units = 1</code>、<code>cost_cents = 1</code>、<code>currency = CNY</code> 表示一次调用共扣人民币 1 分。</p>
+<h3 id="_1">复现请求<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
+<p>在 macOS 的 zsh 终端执行第一行，粘贴 API Key 后按回车。输入时不会显示密钥。每次重新执行整段都会生成新的请求编号，成功后会扣费。</p>
+<div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-rs<span class="w"> </span><span class="s1">'API_KEY?API Key: '</span>
+<span class="nb">echo</span>
+<span class="nv">REQUEST_ID</span><span class="o">=</span><span class="k">$(</span>uuidgen<span class="k">)</span>
+curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1/echo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"X-Gravitee-Api-Key: </span><span class="nv">$API_KEY</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Idempotency-Key: </span><span class="nv">$REQUEST_ID</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"input":"hello-yq"}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-w<span class="w"> </span><span class="s1">'%{stderr}HTTP %{http_code}\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.
+</code></pre></div>
+<h2 id="ledger">5.8　核对个人余额和扣费流水<a class="headerlink" href="#ledger" title="Permanent link">¶</a></h2>
+<p>开发者在<a href="http://localhost:18090/#/account">我的账户</a>点「刷新」。本次可用额度从 ¥1.00 降到 <strong>¥0.99</strong>，冻结额度为 ¥0.00。「最近调用」显示 <code>YQ First Call</code> 在 09:50:25 调用 <code>/v1/echo</code> 成功。</p>
+<p>运营人员进入 <strong>账户与额度 → user_c → 管理额度 → 额度流水</strong>。页面按时间倒序排列，按图中编号从下向上读。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-ledger.png" data-desc-position="bottom"><img alt="① 赠额增加 1 元，② 预留扣去 1 分，③ 结算使用已预留金额" src="images/guide/5-18-ledger.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>流水</th>
+<th style="text-align: right;">可用额度变化</th>
+<th style="text-align: right;">变化后余额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>管理员赠额</td>
+<td style="text-align: right;">+¥1.00</td>
+<td style="text-align: right;">¥1.00</td>
+</tr>
+<tr>
+<td>②</td>
+<td>预留</td>
+<td style="text-align: right;">−¥0.01</td>
+<td style="text-align: right;">¥0.99</td>
+</tr>
+<tr>
+<td>③</td>
+<td>结算</td>
+<td style="text-align: right;">¥0.00</td>
+<td style="text-align: right;">¥0.99</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么结算行是 ¥0.00？</strong> 「余额变动」只显示可用额度的变化。平台已在预留时扣减可用额度，成功后用冻结的 1 分结算。两条流水去掉 <code>reserve-</code> 和 <code>settle-</code> 后，编号都等于本次 <code>run_id</code>。</p>
+<h2 id="59-lago">5.9　按交易编号核对 Lago 计量<a class="headerlink" href="#59-lago" title="Permanent link">¶</a></h2>
+<p>用 <code>admin</code> 打开<a href="http://localhost:18090/#/runs">调用记录</a>，按交易编号搜索，点<a href="images/guide/5-18-runs.png">对应行的「详情」</a>。</p>
+<div class="highlight"><pre><span></span><code>34610f7d6699ce47d209bb2cf28662bb
+</code></pre></div>
+<p>确认 HTTP 状态为 200、实际结算为 ¥0.01、Lago 显示「已投递」。点 <strong>查看 Lago 对账</strong>。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-detail.png" data-desc-position="bottom"><img alt="① 核对 run_id，② 实际结算，③ 进入 Lago 对账" src="images/guide/5-18-detail.png"></a></p>
+<p>在<a href="http://localhost:18090/#/check?q=34610f7d6699ce47d209bb2cf28662bb">账务对账</a>中，平台结算与 Lago 金额均为 <strong>¥0.01</strong>。点「核对」可<a href="images/guide/5-18-match.png">核实订阅标识、调用标识和金额</a>。若尚未投递，先等待计量事件送达，再刷新对账页。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-audit.png" data-desc-position="bottom"><img alt="① 交易编号与响应相同，② 平台与 Lago 金额一致" src="images/guide/5-18-audit.png"></a></p>
+<h2 id="510-lago">5.10　在 Lago 核对当期用量和赠额<a class="headerlink" href="#510-lago" title="Permanent link">¶</a></h2>
+<ol>
+<li>用独立的计费管理员账号登录 <a href="http://localhost:8091/login">Lago</a>。在 <strong>Customers</strong> 搜索第 5.2 节的<a href="images/guide/5-19-search.png">个人账户标识</a>，点 <code>user_c</code>。</li>
+<li>在 <strong>Overview → Subscriptions</strong> 打开<a href="images/guide/5-20-sub.png">状态为 Active 的人民币订阅</a>。确认套餐代码为 <code>api-cny-v1</code>，<strong>Subscription external_id</strong> 与个人账户标识一致。</li>
+<li>点 <strong>Usage</strong>，找到 <strong>Current billing period</strong>。本次账期为 2026 年 12 月 22 日至 31 日。看 <strong>Current usage</strong> 下的 <code>api_cost_cents</code>。</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-21-plan.png" data-desc-position="bottom"><img alt="① 人民币套餐代码，② 订阅外部标识，③ Usage 入口" src="images/guide/5-21-plan.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-22-usage.png" data-desc-position="bottom"><img alt="① 当期费用 CN¥0.01，② api_cost_cents 为 1 个计量单位" src="images/guide/5-22-usage.png"></a></p>
+<p>这里的 <strong>1 个单位表示人民币 1 分</strong>。本次只有一笔成功调用，所以当期累计费用与单笔结算金额相同。页面上方的 <strong>Unlock Progressive billing</strong> 是功能展示区，核对费用时只读当期用量表。</p>
+<p>返回客户详情，打开 <a href="images/guide/5-24-wallet.png">Wallets → 人民币余额</a>，点 <strong>Transactions</strong>。本次可查到一笔 <strong>Credit offered</strong>，金额为 <strong>+1 credit</strong>。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-25-credit.png" data-desc-position="bottom"><img alt="① 钱包余额为 1 个积分，② 赠送交易为 1 个积分" src="images/guide/5-25-credit.png"></a></p>
+<p><strong>为什么钱包仍有 ¥1.00？</strong> YQ Dev 在调用时实时扣减可用额度。Lago 此时已收到 ¥0.01 用量，钱包按账期出账抵扣。本次核对截至计量入账，尚未验证月末出账。</p>
+<h2 id="511">5.11　重试会重复扣费吗<a class="headerlink" href="#511" title="Permanent link">¶</a></h2>
+<p>保留相同的应用、API、请求体和 <code>Idempotency-Key</code>，只重发第 5.7 节中的 <code>curl</code> 请求。不要再次执行 <code>REQUEST_ID=$(uuidgen)</code>。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-23-retry.png" data-desc-position="bottom"><img alt="① 重试沿用 REQUEST_ID，② 返回与第一次成功调用相同的交易编号" src="images/guide/5-23-retry.png"></a></p>
+<p>本次重试仍返回 HTTP 200，<code>run_id</code> 未变。复查平台账本，只有 1 条成功调用、1 条预留和 1 条结算。个人余额仍为 <strong>¥0.99</strong>，Lago 当期费用仍为 <strong>¥0.01</strong>。</p>
+<p><a href="login.html">返回操作笔记</a> · <a href="http://localhost:18090/#/check?q=34610f7d6699ce47d209bb2cf28662bb">打开本次交易</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚">
+        
+          
+          <a href="billing.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 04 · Lago 用量与对账">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                04 · Lago 用量与对账
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "navigation.top", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

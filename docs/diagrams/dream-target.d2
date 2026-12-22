@@ -83,11 +83,11 @@ billing: "平台结算与对账" {
 
   ledger: "平台账本\n结算结果与待发送事件" {class: reuse}
   lago: "Lago\n账期汇总" {class: reuse}
-  reporting: "报表库 / Superset\n费用与差额" {class: reuse}
+  reconcile: "YQ Dev 账务对账\n核对调用编号与费用" {class: reuse}
 
   ledger -> lago: "Outbox 异步投递\n失败后重试" {class: outbox_delivery}
-  ledger -> reporting: 同步账本明细 {class: call}
-  lago -> reporting: 同步计量明细 {class: call}
+  ledger -> reconcile: 结算记录 {class: call}
+  lago -> reconcile: 计量事件 {class: call}
 }
 field: "现场设备\nYQ Matrix · 机器人 · 无人机" {class: neutral}
 

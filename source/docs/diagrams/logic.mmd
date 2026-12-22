@@ -7,6 +7,6 @@ flowchart TB
     Rules --> Model[数据处理与模型推理]
     Rules --> Assistant[Agent 任务]
     Tasks & Model & Assistant --> Record[按执行结果记账]
-    Record -.-> Reports[计费与统计分析]
+    Record -.-> Billing[按账期汇总费用]
     classDef primary fill:#dbf5ec,stroke:#00796b
     class Rules,Record primary

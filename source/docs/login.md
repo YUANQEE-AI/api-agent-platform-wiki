@@ -1,48 +1,45 @@
-# 第一次登录
+# 01　登录账号与权限
 
-!!! note "本地试用环境"
-    GitHub Pages 仅提供文档。以下链接中的 `localhost` 指当前设备。只有在该设备部署相应服务后，才能打开控制台。预置账号和启动脚本由本地环境提供。
+第一次体验请用 **`user_c`** 登录[我的账户](http://localhost:18090/#/account)。打开「最近调用」，可以找到应用 **YQ First Call** 已完成的 HTTP 请求。想从创建用户开始，请阅读[完整实操](first-call.md)。
 
-第一次试用，请打开[开发者门户](http://localhost:18085/)。人用 Gravitee 本地账号管理应用。程序用订阅密钥调用服务。费用记在应用绑定的客户账户上。
+!!! note "本机演示"
+    本页的 `localhost` 指运行演示环境的计算机。GitHub Pages 只展示文档。请向演示环境管理员获取密码。切换身份时，请为运营人员和开发者使用不同的浏览器配置文件。
 
-| 你想完成的事 | 本机入口 | 成功标志 |
+## 登录名与显示名
+
+| Keycloak 登录名 | Gravitee 显示名 | 身份 | 名下应用 |
+| --- | --- | --- | --- |
+| `admin` | admin YQ | 运营人员 | Default application、演示应用 · admin、YQ Dev HTTP 示例 |
+| `user_a` | partner-a YQ | 开发者 | Default application、演示应用 · partner-a |
+| `user_b` | partner-b YQ | 开发者 | 演示应用 · partner-b |
+| `user_c` | user_c YQ | 开发者 | Default application、YQ First Call |
+
+登录时填写第一列，注意下划线。Gravitee 的 **Owner** 可能显示姓名或邮箱。看到 `partner-a YQ` 或 `partner-a@sso.api-lab.local` 时，用 `user_a` 登录。看到 `partner-b YQ` 时，用 `user_b` 登录。
+
+![Keycloak Users 页面红框内是实际登录名](images/guide/1-current-logins.png)
+
+## 选择入口
+
+| 要做的事 | 入口 | 使用的身份 |
 | --- | --- | --- |
-| 使用预置应用 | [登录门户](http://localhost:18085/)后，按[第一次调用](first-call.md)操作 | 看见三个不同的调用编号 |
-| 发布产品 | [Gravitee 控制台](http://localhost:18084/) | APIs 中有目标产品 |
-| 查看助手 | [kagent](http://localhost:8082/) | Agents 中有 `api-lab-agent` |
-| 查费用和明细 | [Lago](http://localhost:8091/) 与 [Superset](http://localhost:18088/) | 前者按账期汇总，后者按调用编号查询 |
+| 管理用户与组 | [Keycloak](http://localhost:18091/admin/master/console/#/yq-dev/users) | `kc-admin` 登录 master，切换到 yq-dev |
+| 创建应用、订阅 API、取得密钥 | [开发者门户](http://localhost:18085/user/login) | 选择 Keycloak，用开发者账号登录 |
+| 查看个人余额、应用和调用明细 | [我的账户](http://localhost:18090/#/account) | 运营人员和开发者均可查看本人账户 |
+| 管理 API 和访问计划 | [Gravitee 控制台](http://localhost:18084/) | 选 Keycloak，用 `admin` 登录 |
+| 核对归属、赠额和对账 | [YQ Dev](http://localhost:18090/#/accounts) | `admin` |
+| 查询客户、钱包和账单 | [Lago](http://localhost:8091/login) | 独立计费管理员账号 |
 
-页面无法打开时，先看[本机启动顺序](operations.md)。本手册的截图来自本机试用环境，截图中的余额和编号仅供定位。
+Gravitee 控制台的本地表单只供应急管理员使用。Keycloak 身份管理员和 Gravitee 应急管理员均无业务扣费账户。
 
-## 使用预置账号登录
+## 创建用户和分配权限
 
-1.  在本项目的 outputs 文件夹中，双击「查看本地测试账号.command」。
-2.  从窗口中取得 partner-a 的门户密码。密码保存在本机，不要写入文档或聊天。
-3.  打开开发者门户的登录页，用户名填 `partner-a`，粘贴密码，然后登录。
-4.  登录后，顶部出现 Applications 菜单即表示成功。
+1. 在 **yq-dev → Users → Add user** 填写用户名、姓名和邮箱。
+2. 在 **Groups → Join Groups** 选择一个组。`yq-developers` 允许开发者管理自己的应用和余额，`yq-operators` 另有平台运营权限。
+3. 保存后，在 **Credentials → Set password** 设置密码，确认用户已启用。
+4. 在[账户与额度](http://localhost:18090/#/accounts)按登录名查询。系统自动开通个人账户和 Lago 计费资源。
 
-![开发者门户登录页](images/login.png)
+![在 Keycloak 选择开发者组并加入](images/guide/5-03-group.png)
 
-*用户名填 partner-a。登录按钮下方是注册入口。*
+改名后，用户 ID 和余额不变。删除后重建同名用户会产生新的用户 ID 和个人账户。
 
-## 注册新账号
-
-注册页面只创建个人账号。注册不会自动开通应用、订阅或额度。当前本地环境未配置激活邮件，不要等待邮件。
-
-![开发者门户注册表单](images/register.png)
-
-*此表单只申请个人账号。创建应用、订阅产品、分配额度是后续步骤。*
-
-## 预置账号的默认应用
-
-| 账号 | 业务应用 | 核算账户 | 已授权产品 |
-|-----------|--------------|-----------|------------------|
-| partner-a | partner-app  | partner-a | HTTP、OCR、Agent |
-| partner-b | limited-app  | partner-b | HTTP             |
-| admin     | internal-app | internal  | HTTP             |
-
-`internal-app` 代表本企业的内部应用。`partner-app` 和 `limited-app` 分别代表两个外部客户的应用。
-
-`partner-a` 与 `partner-b` 是历史命名，分别对应手册中的外部应用 A 和外部应用 B。
-
-门户、管理员控制台、Lago 和 Superset 各自登录。管理账号仅供平台运营人员使用。
+[下一篇　应用与 API 订阅](apps.md)

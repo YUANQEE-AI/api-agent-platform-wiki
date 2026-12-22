@@ -12,8 +12,7 @@ flowchart TB
     MCP --> Inference
     Service -->|结算与事件同事务写入| Ledger[(额度账本与待发送事件)]
     Ledger -. 投递事件 .-> Lago[Lago 计费]
-    Lago -. 计量明细 .-> Report[(PostgreSQL 报表库)]
-    Ledger -. 调用明细 .-> Report
-    Report -. 查询结果 .-> BI[Superset 运营与对账]
+    Ledger -->|结算记录| Check[YQ Dev 账务对账]
+    Lago -->|计量事件| Check
     classDef main fill:#dbf5ec,stroke:#00796b,stroke-width:2px
     class Service,Gateway main

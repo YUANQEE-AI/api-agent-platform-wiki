@@ -1,7 +1,8 @@
 flowchart LR
-    Internal[内部应用<br/>本企业自有] -->|独立订阅| Product[API 产品]
-    External[外部应用<br/>第三方或外部客户所有] -->|独立订阅| Product
-    Internal -->|用量归属| Unit[企业内部核算账户]
-    External -->|用量归属| Customer[外部客户账户]
+    User["Keycloak 用户<br/>user_c"] -->|主所有者| Default["Default application<br/>无有效订阅"]
+    User -->|主所有者| App["YQ First Call"]
+    App -->|订阅| Product["HTTP 回显服务"]
+    Default -->|归属| Account["个人账户<br/>user_c"]
+    App -->|归属| Account
     classDef account fill:#dbf5ec,stroke:#00796b
-    class Unit,Customer account
+    class Account account

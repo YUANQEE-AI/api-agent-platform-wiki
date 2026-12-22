@@ -1,37 +1,39 @@
-# 创建应用与订阅
+# 02　应用与 API 订阅
 
-应用是调用 API 的软件。订阅表示应用获准访问某个产品。两者都必须存在，调用才能成功。
+Gravitee 的 **Application** 代表调用程序。应用在某个 API 下选择 **Plan**，获批后会出现一条 **Subscription**。使用 API Key 计划时，应用凭订阅密钥调用该接口。
 
-## 创建应用
+## 创建并订阅
 
-1.  登录后打开 Applications，点击创建应用。
-2.  在 Application name 中填写调用方程序名称。
-3.  描述中写明用途。不要把 API Key 填入描述或域名。
+1. 用开发者身份进入[开发者门户](http://localhost:18085/applications/mine)，打开 **Applications → My applications → Create an app**。
+2. 在 **General** 填写名称和用途。在 **Security** 选择 **Simple**，Type 填 `Web`。
+3. 在 **Subscription** 搜索 HTTP，选择「HTTP 回显服务」和「本地试用 · API Key」，点 **Subscribe**。
+4. 点 **Next**，核对 **Subscription request (1)**，再点 **Create the app**。
 
-![创建应用表单](images/create.png)
+![应用创建向导中的试用计划及订阅按钮](images/guide/5-11-plan.png)
 
-*Application name 填调用方程序名称。不要把 API Key 填入描述或域名。*
+## 找到正确的密钥
 
-## 订阅产品
+从 **My applications** 进入目标应用，打开 **Subscriptions**，点击目标 API 所在行。检查状态是否为 **Accepted**，从右侧 **API Keys** 复制密钥。查看密钥时无需更新或撤销订阅。
 
-1.  打开 Catalog，选择产品，点击 Subscribe。
-2.  选择访问方案「本地试用 · API Key」。
-3.  选择调用它的应用，确认后提交。
+![订阅状态和密钥位置，密钥值已遮盖](images/guide/5-13-key.png)
 
-![订阅确认页面](images/subscribe.png)
+同名应用可以属于不同用户。先核对主所有者和应用 ID，再看 API 名称。例如，`user_a` 应选择「演示应用 · partner-a」调用 Agent，名下的 Default application 只订阅了 `echo`。
 
-*方案、应用、确认。只看不提交即可退出。*
+## 本机应用清单
 
-## 取得订阅 Key
+| 主所有者登录名 | Gravitee 应用 | 有效订阅 |
+| --- | --- | --- |
+| `admin` | Default application | agent、echo |
+| `admin` | YQ Dev HTTP 示例 | query |
+| `admin` | 演示应用 · admin | echo |
+| `user_a` | Default application | echo |
+| `user_a` | 演示应用 · partner-a | agent、echo、ocr |
+| `user_b` | 演示应用 · partner-b | echo |
+| `user_c` | Default application | 无 |
+| `user_c` | YQ First Call | echo |
 
-在 My subscriptions 中，左栏选择应用，右栏选择产品。点击产品行右侧的箭头，在详情中找到 API Keys。每个产品有独立的 Key，不能混用。
+![YQ Dev 应用绑定页按应用列出主所有者、扣费账户和 API](images/guide/3-current-owners.png)
 
-![订阅列表](images/subscriptions.png)
+订阅确认访问权。付费调用还需要有效的个人账户和足够的可用额度。本文列出的订阅以 2026 年 12 月 22 日的演示环境为准。
 
-*左栏选应用，右栏选产品。*
-
-![订阅详情与 API Key](images/accepted.png)
-
-*点产品行右侧的箭头进入订阅详情。*
-
-订阅只说明网关允许使用这把 Key。新应用还必须由管理员完成业务绑定，包括客户、产品权限和额度。只有订阅而无绑定的应用，调用会被拒绝。
+[下一篇　个人账户与额度](customers.md)

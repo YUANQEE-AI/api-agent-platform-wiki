@@ -198,6 +198,26 @@
   
 
       
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="login.html" class="md-tabs__link">
+          
+  
+  
+  操作笔记
+
+        </a>
+      </li>
+    
+  
+
+      
     </ul>
   </div>
 </nav>
@@ -662,6 +682,171 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    操作笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            操作笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 登录账号与权限
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 应用与 API 订阅
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="customers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 个人账户与额度
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · Lago 用量与对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="first-call.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -804,7 +989,7 @@
 </tr>
 <tr>
 <td>新增直接执行操作</td>
-<td>网关、账本和报表</td>
+<td>网关、账本和计量事件</td>
 <td>登记后端、参数校验、资源权限、计量单位和失败条件</td>
 </tr>
 <tr>
@@ -848,7 +1033,7 @@
 </tbody>
 </table>
 <h2 id="102">10.2 身份与数据范围<a class="headerlink" href="#102" title="Permanent link">¶</a></h2>
-<p>应用编号确定产品访问权和费用归属。接入员工统一登录后，业务适配服务从可信身份声明读取员工编号。数据服务同时核对客户、应用、员工和资源范围。个人操作不得只凭应用密钥授权。本机使用门户本地账号，未部署 Keycloak。</p>
+<p>本机使用 Keycloak 管理人员登录。应用的 API Key 标识调用程序，应用编号用于核对产品访问权和费用归属。如果业务需要限制员工可操作的资源，适配服务还需从可信身份声明读取员工编号，由数据服务核对客户、应用、员工和资源范围。</p>
 <h3 id="_2">员工身份接入（预留设计）<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
 <p>平台预留 OIDC 兼容的身份提供方接入点。网关在转发请求时附带员工身份声明。业务适配服务从声明读取员工编号，与客户、应用编号共同限定数据范围。个人操作记录员工编号。接入时新增身份提供方与声明校验，不改变订阅与计费模型。</p>
 <h2 id="103">10.3 会话与独立记忆<a class="headerlink" href="#103" title="Permanent link">¶</a></h2>
