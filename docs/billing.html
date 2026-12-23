@@ -799,6 +799,15 @@
         <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
+      内部应用使用内部套餐
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
       查当期用量
     </span>
   </a>
@@ -965,6 +974,15 @@
         <li class="md-nav__item">
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
+      内部应用使用内部套餐
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
       查当期用量
     </span>
   </a>
@@ -1096,7 +1114,16 @@
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-audit.png" data-desc-position="bottom"><img alt="相同交易编号下平台与 Lago 的金额都为 0.01 元" src="images/guide/5-18-audit.png"></a></p>
 <p>如果尚未投递，先查看投递状态。补发计量事件时应沿用原交易编号，避免重复执行业务请求。</p>
-<h2 id="_7">查当期用量<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h2 id="_7">内部应用使用内部套餐<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<p>内部技术账户的 Lago 订阅指向 <code>internal-v1</code>。调用仍经过同一网关和 YQ Dev，生成调用记录、用量事件与审计；套餐单价为零且适配层跳过 Blnk，因此内部账户不需要余额，也不产生冻结和扣款流水。外部账户仍订阅 <code>api-cny-v1</code>，余额不足时返回 402。</p>
+<ol>
+<li>在 Lago <strong>Customers</strong> 找到内部客户，打开有效订阅，确认套餐代码 <code>internal-v1</code>。</li>
+<li>用内部应用的 API Key 调用已发布 API。响应返回调用编号，YQ Dev 的调用记录显示 <code>billing_mode = internal</code>、费用 ¥0.00。</li>
+<li>在 <strong>Usage → Current usage</strong> 核对对应 <code>yq_*</code> 指标的累计用量；在 <a href="http://localhost:18090/#/check">账务对账</a>确认事件已投递。</li>
+<li>换用外部应用的 Key，确认余额为零时仍返回 402，外部扣费路径未改变。</li>
+</ol>
+<p>2026 年 12 月 23 日本机验证：内部账户调用 <code>/v1/echo</code> 返回 200，调用记录为 <code>internal</code> 模式、费用为零；账户余额与冻结均为零，资金流水为空；Lago 收到 <code>yq_echo</code> 用量事件。外部账户在零余额下仍返回 402。</p>
+<h2 id="_8">查当期用量<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
 <p>在 YQ Dev 复制 <code>user-</code> 开头的个人账户标识。登录 <a href="http://localhost:8091/login">Lago</a>，在 <strong>Customers</strong> 按外部标识找到客户。打开有效订阅，确认 <strong>Subscription external_id</strong> 和套餐代码 <code>api-cny-v1</code>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-21-plan.png" data-desc-position="bottom"><img alt="套餐代码、订阅标识与 Usage 入口" src="images/guide/5-21-plan.png"></a></p>
 <p>打开 <strong>Usage → Current usage</strong>，查看对应服务指标。<code>api_cost_cents</code> 只保留历史费用，单位为人民币分。</p>

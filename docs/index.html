@@ -449,6 +449,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#internal-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.10 内部应用套餐与内部核算
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1005,6 +1014,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#internal-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.10 内部应用套餐与内部核算
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1250,6 +1268,14 @@
 <li><strong>业务恢复。</strong> 测试客户端只保存用户确认等记录，登录会话与正在显示的订单保存在进程内。正式产品应先持久化业务单号，在 <code>reserved</code> 后启动任务，保存可核实的业务结果。进程重启后先按业务单号查单，再根据持久化结果回报。结果不明进入人工核实。</li>
 <li><strong>运行方式。</strong> 当前 FastAPI 单进程使用 SQLite 和进程内账户锁。用量投递、费用核对和目录同步由同进程的后台线程执行。单实例可以继续用于内部接入验证。部署多个写实例前，需要验证跨进程并发控制、后台任务独占领取与故障接管。</li>
 <li><strong>运维验收。</strong> 上线前以业务单号追踪到收费单、Lago 用量事件及 Blnk 回执。按预期峰值验证延迟和积压，演练待核实订单处理、告警送达和三方数据恢复后对账。目前有本机功能回归及隔离账务验证，尚未给出生产容量和恢复时间指标。</li>
+</ul>
+<h2 id="internal-plan">1.10 内部应用套餐与内部核算<a class="headerlink" href="#internal-plan" title="Permanent link">¶</a></h2>
+<p><strong>设计决策 · 2026 年 12 月 23 日</strong>　内部技术账户使用单独的内部套餐，保留完整计量和审计，不产生个人扣款。外部账户继续使用 <code>api-cny-v1</code>，按预留后结算从 Blnk 扣款。</p>
+<ul>
+<li><strong>套餐由 Lago 管理。</strong> 每个账户的 Lago 订阅指向一个套餐。外部账户订阅 <code>api-cny-v1</code>，内部账户订阅 <code>internal-v1</code>。两套套餐复用同一组 <code>yq_*</code> 计量指标，内部套餐当前单价为零、无月费。</li>
+<li><strong>结算方式由 YQ Dev 按订阅判断。</strong> 适配层读取账户订阅的套餐代码。外部套餐继续执行余额检查、预留、扣款和释放；内部套餐跳过 Blnk 资金动作，仍创建调用记录、保存结果、投递 Lago 用量并保留审计。</li>
+<li><strong>不改开源框架。</strong> Lago 负责套餐、定价与用量汇总，Blnk 负责外部用户的资金账本，Gravitee 与 Keycloak 的职责不变。改动仅在 YQ Dev 适配层。</li>
+<li><strong>不做临时增额。</strong> 首期不提供管理员赠额或一次性加额入口。内部应用如需成本分摊，后续调整 <code>internal-v1</code> 的单价为内部核算价即可；如需限量，再增加配额。</li>
 </ul>
 
 
