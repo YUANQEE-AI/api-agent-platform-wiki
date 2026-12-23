@@ -2,20 +2,28 @@ sequenceDiagram
     participant Client as 调用应用
     participant Gateway as 网关
     participant Service as 业务适配服务
-    participant Ledger as 额度账本
+    participant Ledger as 调用记录
+    participant Wallet as Blnk
     participant Backend as 执行后端
-    participant Billing as 计费系统
+    participant Billing as Lago
     Client->>Gateway: 调用凭据、幂等键、输入集合
     Gateway->>Service: 应用编号、操作及请求内容
     Service->>Ledger: 查询原调用
     alt 首次请求且额度充足
-        Service->>Ledger: 按申请单元数预留
+        Service->>Billing: 核对计费订阅与套餐
+        Service->>Ledger: 保存冻结请求
+        Service->>Wallet: 按申请单元数冻结
+        Wallet-->>Service: 确认冻结
         Service->>Backend: 授权范围与输入集合
         Backend-->>Service: 逐项状态与结果
-        Service->>Ledger: 按成功单元结算、释放差额、保存事件
-        Service-->>Client: 调用编号、结果与费用
-        Service->>Billing: 后台投递调用编号与金额
+        Service->>Ledger: 保存结果和用量事件
+        Service-->>Client: 调用编号、结果与预估费用
+        Service->>Billing: 后台投递调用编号与成功单元数
+        Billing-->>Service: 累计用量与当期费用
+        Service->>Wallet: 扣除新增费用、释放余款
+        Wallet-->>Service: 返回交易凭据
+        Service->>Ledger: 记录结算结果
     else 相同请求已结束
         Ledger-->>Service: 原调用记录
-        Service-->>Client: 返回原结果与原费用
+        Service-->>Client: 返回原结果与原预估费用
     end

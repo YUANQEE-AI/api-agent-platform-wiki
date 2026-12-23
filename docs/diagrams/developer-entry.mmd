@@ -1,0 +1,9 @@
+flowchart TB
+    Dev[开发者] --> Portal[Gravitee 开发者门户<br/>应用 · 订阅 · API Key]
+    Portal -->|费用中心| Billing[YQ Dev 我的账户<br/>可用余额 · 消费明细]
+    Portal -->|账号中心| Profile[Keycloak 个人设置<br/>资料 · 密码 · 会话]
+    Portal -. 登录 .-> SSO[Keycloak 统一身份认证]
+    Billing -. 单点登录 .-> SSO
+    Profile -. 身份校验 .-> SSO
+    classDef main fill:#dbf5ec,stroke:#00796b,stroke-width:2px
+    class Portal main

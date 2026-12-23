@@ -575,6 +575,48 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#billing-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 内部应用统一收费接口
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.5 内部应用统一收费接口">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      接入条件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      请求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      结果与重试
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -761,7 +803,7 @@
   
   
   <span class="md-ellipsis">
-    04 · Lago 用量与对账
+    04 · 用量与资金对账
     
   </span>
   
@@ -785,6 +827,29 @@
   
   <span class="md-ellipsis">
     05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
     
   </span>
   
@@ -861,6 +926,48 @@
       9.4 版本策略
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#billing-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 内部应用统一收费接口
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.5 内部应用统一收费接口">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      接入条件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      请求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      结果与重试
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -962,6 +1069,67 @@
 <p>本章定义设计可选项。</p>
 <h2 id="94">9.4 版本策略<a class="headerlink" href="#94" title="Permanent link">¶</a></h2>
 <p>外部路径携带主版本号，例如 <code>/v1/</code>。主版本内的变更必须保持兼容：不删除字段，不改变字段含义，不收紧取值范围。破坏性变更发布新的主版本产品。旧版本在通知期内并行提供，费用分别计量。两个版本可以同时订阅。</p>
+<h2 id="billing-v1">9.5 内部应用统一收费接口<a class="headerlink" href="#billing-v1" title="Permanent link">¶</a></h2>
+<p>适用于自行执行业务的内部应用。原有 HTTP 与 Agent API 沿用应用主所有者付费规则。接入前确认同一项服务只向用户收取一次费用。</p>
+<h3 id="_1">接入条件<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
+<ol>
+<li>在 Gravitee 申请「YQ Dev · 内部应用统一收费」的 API Key 订阅，由管理员人工审批。产品后端保管密钥。</li>
+<li>为应用注册独立的 Keycloak 客户端。用户访问令牌须包含受众 <code>yq-billing</code>、布尔值 <code>yq_charge=true</code> 和对应客户端标识 <code>azp</code>。</li>
+<li>将应用登记为内部应用。在<a href="http://localhost:18090/#/charging">统一收费</a>点「关联收费项」，选择应用，填写客户端 ID、收费项代码、Lago 指标、单位和每单上限。价格来自 Lago。首期要求固定单价、无免费量。</li>
+</ol>
+<h3 id="_2">请求<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<p>本机网关地址为 <code>http://localhost:18082/billing/v1</code>。所有请求带 <code>X-Gravitee-Api-Key</code>。POST 使用 JSON，每次操作设置独立的 <code>Idempotency-Key</code>，最长 128 个字符。报价和创建收费单还需传 <code>Authorization: Bearer &lt;用户访问令牌&gt;</code>。</p>
+<table>
+<thead>
+<tr>
+<th>方法与相对路径</th>
+<th>JSON 请求体</th>
+<th>处理结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /quotes</code></td>
+<td><code>{"item":"document-page","max_units":10}</code></td>
+<td>返回 <code>quote_id</code>、单位、单价、最高费用和 <code>expires_at</code>。最长有效 5 分钟</td>
+</tr>
+<tr>
+<td><code>POST /charges</code></td>
+<td><code>{"quote_id":"&lt;报价编号&gt;","order_id":"job-01","confirmation_id":"ok-01","authorized_cents":20}</code></td>
+<td>返回 <code>charge_id</code> 和 <code>status</code>。仅在 <code>reserved</code> 时启动任务</td>
+</tr>
+<tr>
+<td><code>POST /charges/{id}/complete</code></td>
+<td><code>{"units":6,"result_id":"result-01"}</code></td>
+<td>确认实际用量，进入 <code>settling</code></td>
+</tr>
+<tr>
+<td><code>POST /charges/{id}/cancel</code></td>
+<td><code>{"reason":"任务未执行"}</code></td>
+<td>确认无应计费用，进入 <code>cancelling</code></td>
+</tr>
+<tr>
+<td><code>GET /charges/{id}</code></td>
+<td>无</td>
+<td>用 <code>charge_id</code> 查询状态、用量、实扣和释放金额</td>
+</tr>
+<tr>
+<td><code>GET /charges?order_id=job-01</code></td>
+<td>无</td>
+<td>原应用凭订阅密钥按自己的业务单号查单，返回与按收费单号查询相同的对象。找不到返回 404</td>
+</tr>
+</tbody>
+</table>
+<p>金额单位为人民币分。产品页面展示单价和最高费用。用户确认后，可信产品后端保存确认记录，提交唯一的 <code>confirmation_id</code>，并将 <code>authorized_cents</code> 设为报价的 <code>max_cents</code>。平台核验应用与用户身份及报价，依赖产品后端留存确认依据。应用不能指定付款账户或实扣金额。</p>
+<h3 id="_3">结果与重试<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
+<ul>
+<li><code>authorizing</code>、<code>settling</code> 和 <code>cancelling</code> 表示处理中。收到 HTTP 202 后查询原单。实扣未确认时 <code>charged_cents</code> 为 <code>null</code>。</li>
+<li><code>settled</code> 或 <code>cancelled</code> 表示资金处理完成。用 <code>charged_cents</code> 和 <code>released_cents</code> 展示结果。完成与取消互斥。</li>
+<li>余额不足返回 402。报价过期返回 409 和 <code>requote_required</code>，重新报价并取得用户确认。申请的用量不得超过收费项上限。</li>
+<li>响应丢失时使用原幂等键和原请求体重试。每个应用内业务订单号与确认编号均须唯一。重复提交相同结果不会重复扣款，冲突返回 409。其他应用查单返回 404。</li>
+<li>产品后端在首次建单前持久保存业务订单号。若建单响应丢失且用户会话已结束，可按业务订单号查询。返回 <code>reserved</code> 后，先核对本地任务是否已启动。若查询返回 404 且原请求仍在途中，继续查询或按原参数和原授权重试，避免另建一单。</li>
+<li>自创建起 15 分钟内未确认业务结果，或回报用量超过预留上限，订单进入 <code>review_required</code>。保留冻结，交由<a href="billing.html#charging-trial">运营人员核实</a>。</li>
+</ul>
 
 
 

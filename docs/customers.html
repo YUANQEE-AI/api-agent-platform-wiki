@@ -725,7 +725,7 @@
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      给用户赠送额度
+      核对余额
     </span>
   </a>
   
@@ -752,7 +752,7 @@
   
   
   <span class="md-ellipsis">
-    04 · Lago 用量与对账
+    04 · 用量与资金对账
     
   </span>
   
@@ -776,6 +776,29 @@
   
   <span class="md-ellipsis">
     05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
     
   </span>
   
@@ -840,7 +863,7 @@
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      给用户赠送额度
+      核对余额
     </span>
   </a>
   
@@ -865,8 +888,35 @@
 <h1 id="03">03　个人账户与额度<a class="headerlink" href="#03" title="Permanent link">¶</a></h1>
 <p><strong>一人一个人民币扣费账户。</strong> 应用自动使用 Gravitee 主所有者的余额。每个应用单独订阅 API，同一用户的多个应用共用余额。</p>
 <h2 id="_1">开发者查看余额<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>登录<a href="http://localhost:18090/#/account">我的账户</a>，查看可用额度、冻结额度、个人账户标识、名下应用及最近 20 笔调用。运营人员进入同名菜单时也只看到本人账户。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-result.png" data-desc-position="bottom"><img alt="user_c 的个人余额和最近一次成功调用" src="images/guide/5-18-result.png"></a></p>
+<p>在<a href="http://localhost:18085/user/login">开发者门户</a>选择 Keycloak 登录，再打开<a href="http://localhost:18090/sso/billing">个人费用中心</a>。YQ Dev「我的账户」按当前登录身份显示本人数据。账号资料与密码在 <a href="http://localhost:18091/realms/yq-dev/account/">Keycloak 账号中心</a>维护。</p>
+<table>
+<thead>
+<tr>
+<th>页面字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blnk 余额</td>
+<td>已入账的资金总额，包含冻结金额</td>
+</tr>
+<tr>
+<td>可用余额</td>
+<td>Blnk 余额减去冻结金额</td>
+</tr>
+<tr>
+<td>Lago 本期用量费用</td>
+<td>套餐计算的本期累计用量费用</td>
+</tr>
+<tr>
+<td>本期 Blnk 用量实扣</td>
+<td>本期已经从 Blnk 钱包扣除的用量费用</td>
+</tr>
+</tbody>
+</table>
+<p>在「最近调用」按应用名、API 路径或交易编号搜索，也可按状态筛选。每页 20 条。展开记录核对 HTTP 状态、预留金额、数量、单价和错误原因。<a href="onboarding.html">查看查询示例</a></p>
+<p>「钱包交易」显示最近 20 笔入账和扣款。调用明细中的费用是预估值。微信充值尚未开放。</p>
 <h2 id="_2">运营人员核对归属<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <p>打开<a href="http://localhost:18090/#/bindings">应用绑定</a>，搜索登录名，点击「查看归属」。核对应用 ID、主所有者邮箱、个人账户和有效订阅。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-15-ownership.png" data-desc-position="bottom"><img alt="应用 ID、个人账户与有效订阅" src="images/guide/5-15-ownership.png"></a></p>
@@ -875,15 +925,10 @@
 <li>在 Keycloak 停用用户或将其移出两个业务组后，同步会阻止该用户名下应用的新调用。恢复用户后，运营人员手动暂停的账户仍需手动启用。</li>
 <li>如果目录超过 30 秒未更新，服务暂停受影响的新调用。遇到归属同步提示，先核对主所有者和账号状态。</li>
 </ul>
-<h2 id="_3">给用户赠送额度<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<ol>
-<li>用 <code>admin</code> 登录<a href="http://localhost:18090/#/accounts">账户与额度</a>，按当前登录名搜索收款账户。</li>
-<li>打开「管理额度 → 赠送额度」，用人民币元填写金额。提交前核对账户标识和预计余额。</li>
-<li>平台确认 Lago 钱包交易后增加 API 可用额度。若显示「待核查」，保留流水号并等待查单，避免重复提交。</li>
-</ol>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-16-grant.png" data-desc-position="bottom"><img alt="选择目标账号，填写赠送金额并提交" src="images/guide/5-16-grant.png"></a></p>
-<p>演示环境未启用微信支付。赠额不会产生真实收款。直接在 Lago 调整积分不会反向增加 API 可用额度。</p>
-<p><a href="billing.html">下一篇　Lago 用量与对账</a></p>
+<h2 id="_3">核对余额<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>在<a href="http://localhost:18090/#/accounts">账户与额度</a>选择用户，点「查看账户」。核对钱包 ID、冻结额度和同步时间，再打开「Blnk 钱包交易」查看资金流水。</p>
+<p>新账户余额为零。本机没有自助充值或赠额入口。试用收费 API 可使用已有余额的演示账户 <code>user_c</code>。余额不足时请求返回 <code>402 insufficient_balance</code>，无需重新申请密钥。</p>
+<p><a href="billing.html">下一篇　用量与资金对账</a></p>
 
 
 
@@ -936,13 +981,13 @@
         
         
           
-          <a href="billing.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 04 · Lago 用量与对账">
+          <a href="billing.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 04 · 用量与资金对账">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                04 · Lago 用量与对账
+                04 · 用量与资金对账
               </div>
             </div>
             <div class="md-footer__button md-icon">

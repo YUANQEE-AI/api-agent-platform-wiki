@@ -417,6 +417,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3.2 身份与授权关系">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      谁可以调用
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -761,7 +776,7 @@
   
   
   <span class="md-ellipsis">
-    04 · Lago 用量与对账
+    04 · 用量与资金对账
     
   </span>
   
@@ -785,6 +800,29 @@
   
   <span class="md-ellipsis">
     05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
     
   </span>
   
@@ -844,6 +882,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3.2 身份与授权关系">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      谁可以调用
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -882,7 +935,12 @@
 
 <h1 id="03">03　服务发布、订阅与访问控制<a class="headerlink" href="#03" title="Permanent link">¶</a></h1>
 <h2 id="31">3.1 发布流程<a class="headerlink" href="#31" title="Permanent link">¶</a></h2>
-<p>服务提供方提交接口说明、负责人、后端地址及版本。产品管理员确认开放范围、计量单位、单价及失败规则。在测试环境核对请求和响应后，管理员发布访问方案与产品文档。</p>
+<ol>
+<li>产品团队部署 HTTP 后端或 kagent Agent。计费管理员在 Lago 设置指标和单价。</li>
+<li>管理员在 Gravitee 创建 API，配置入口、转发策略和 API Key 计划。先发布计划，保留 API 未发布状态。</li>
+<li>在 YQ Dev 关联 API、执行端和指标。试运行确认真实结果、实际用量和预估费用。同一操作人在 10 分钟内确认生效。</li>
+<li>回到 Gravitee 部署、启动和发布 API。使用已订阅的应用验证网关和计费。<a href="onboarding.html">查看操作步骤</a></li>
+</ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/publish.svg" data-desc-position="bottom"><img alt="服务提供方发布产品及应用申请订阅的流程" src="images/publish.svg"></a></p>
 <p><em>图 3-1　产品发布与订阅流程。发布操作仅配置访问入口，不创建底层业务服务。</em></p>
 <h2 id="32">3.2 身份与授权关系<a class="headerlink" href="#32" title="Permanent link">¶</a></h2>
@@ -890,6 +948,30 @@
 <p>YQ Dev 根据 Gravitee 应用的主所有者自动关联个人账户。用户改名不会改变扣费账户。应用转让后，待归属同步完成，新调用从新主所有者的账户扣费。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/identity.svg" data-desc-position="bottom"><img alt="同一用户的两个应用共用个人账户，只有 YQ First Call 订阅了回显服务" src="images/identity.svg"></a></p>
 <p><em>图 3-2　<a href="apps.html">实操示例</a>中，<code>user_c</code> 的两个应用共用余额，只有 YQ First Call 可调用回显服务。</em></p>
+<h3 id="_1">谁可以调用<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>开放范围</th>
+<th>执行条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>所有已订阅应用</td>
+<td>订阅及密钥有效</td>
+</tr>
+<tr>
+<td>仅企业内部应用</td>
+<td>有效订阅，且运营人员已在 YQ Dev 确认该应用和当前主所有者的内部资格</td>
+</tr>
+<tr>
+<td>Gravitee 手动审批</td>
+<td>所有已发布计划均使用手动审批的 API Key。管理员在 Gravitee 核对并处理已有订阅</td>
+</tr>
+</tbody>
+</table>
+<p>应用默认归为外部应用，转让后需重新确认内部资格。用户组控制人员的管理权限。门户可见性和订阅审批由 Gravitee 管理，YQ Dev 在调用时校验开放范围。</p>
 <h2 id="33">3.3 请求校验与审计要求<a class="headerlink" href="#33" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -951,7 +1033,7 @@
 </tr>
 <tr>
 <td>额度</td>
-<td>业务适配服务</td>
+<td>YQ Dev 与 Blnk</td>
 <td>可用余额与预留金额</td>
 </tr>
 </tbody>

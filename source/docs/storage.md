@@ -12,7 +12,7 @@ Kubernetes 按声明的配置维护助手实例。本机用单节点 K3s。开�
 |----|----|
 | MongoDB 7.0 | 保存 Gravitee 的 API 定义、方案、应用和订阅等管理数据。发布配置应走管理台。 |
 | Elasticsearch 8.17.3 | 支持 Gravitee 的流量分析。索引延迟会影响最新图表。金额核对以账本为准。 |
-| PostgreSQL 16 | 承载只读报表库。Superset 只读查询。kagent 与 Lago 使用各自的数据库服务。 |
+| PostgreSQL 16 | Keycloak 和 Lago 分别使用独立的数据库服务。 |
 | Redis 7 | 支持 Lago 后台任务。 |
 | SQLite | 保存业务服务的额度、流水和事件投递记录。 |
 | Registry 2 | 保存本机使用的容器镜像和 OCI 制品。 |

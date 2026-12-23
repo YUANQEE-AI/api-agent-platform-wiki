@@ -18,7 +18,9 @@
 
 **[kagent](https://kagent.dev/docs/)** 管理 Kubernetes 中的助手定义及运行配置。它接收模板、模型配置、工具引用和任务请求，输出任务状态、工具记录与回答。模型质量和工具授权由业务团队验证。
 
-**[Lago](https://docs.getlago.com/)** 接收计费订阅、交易编号、时间和金额，按指标和账期汇总费用。计费订阅指定费用归属，门户订阅指定调用权限。本机由业务适配服务计算金额，Lago 直接累计该金额。
+**[Lago](https://docs.getlago.com/)** 管理计费指标、套餐单价、客户订阅和账单。它接收交易编号、时间和原始用量，按计费订阅和账期计算费用。适配服务读取套餐价格，用于实时额度控制。Gravitee 订阅决定应用的访问权限。
+
+**Blnk** 管理钱包和资金流水。它接收带唯一引用的冻结、扣款和释放请求，返回交易凭据及余额。YQ Dev 用它核对实际扣款。
 
 **Keycloak** 负责 Gravitee 和 YQ Dev 的用户登录，通过 OIDC 提供身份与组信息。各系统根据组信息授予管理权限。应用调用仍使用 Gravitee 签发的订阅密钥。
 
@@ -26,10 +28,10 @@
 
 | 组件 | 采用理由 | 运行限制 |
 | --- | --- | --- |
-| [SQLite](https://sqlite.org/about.html) | 本机用单个文件保存额度、流水和计量事件 | 业务服务扩展为多个实例前须迁移共享事务库 |
-| [PostgreSQL](https://www.postgresql.org/docs/) | 分别保存 Keycloak 和 Lago 的业务数据 | 身份数据与计费数据独立管理和备份 |
+| [SQLite](https://sqlite.org/about.html) | 本机用单个文件保存调用结果、结算进度及待发送事件 | 业务服务扩展为多个实例前须迁移共享事务库 |
+| [PostgreSQL](https://www.postgresql.org/docs/) | 分别保存 Keycloak、Lago 和 Blnk 的业务数据 | 身份、计费与资金数据独立管理和备份 |
 
-公司自研范围限定为客户绑定、产品执行规则、额度预留、幂等处理、结算、事件投递和账务对账。各组件间的交接条件见[第 7 章](adaptation.md)和[第 8 章](integration.md)。
+YQ Dev 提供[个人费用中心](index.md#developer-experience)。后端自研范围包括客户绑定、产品执行规则、额度预留、幂等处理、结算、事件投递和账务对账。各组件间的交接条件见[第 7 章](adaptation.md)和[第 8 章](integration.md)。
 
 ## 6.4 组件许可边界
 

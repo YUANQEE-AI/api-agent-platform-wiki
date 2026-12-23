@@ -2,7 +2,9 @@
 
 [登录账号与权限](login.md) · [直接核对这笔交易](http://localhost:18090/#/check?q=34610f7d6699ce47d209bb2cf28662bb)
 
-2026 年 12 月 22 日，开发者 `user_c` 创建应用 **YQ First Call**，订阅 HTTP 回显服务。运营人员赠送 **¥1.00**。应用成功调用一次，扣费 **¥0.01**，余额 **¥0.99**。同一请求重试后，余额保持不变。
+2026 年 12 月 22 日，开发者 `user_c` 创建应用 **YQ First Call**，订阅 HTTP 回显服务。试用账户获得 **¥1.00** 赠额。应用成功调用一次，扣费 **¥0.01**，余额 **¥0.99**。同一请求重试后，余额保持不变。
+
+截图记录首次调用时的余额。当前请在[个人费用中心](http://localhost:18090/sso/billing)核对 Blnk 余额。[第六篇](onboarding.md)继续使用同一账户，另计 ¥0.06，验收后可用 ¥0.93。
 
 ![开发者的个人账户中，① 为调用后的可用额度，② 为应用、调用时间和费用](images/guide/5-18-result.png)
 
@@ -19,7 +21,7 @@
 | 身份管理员 `kc-admin` | [Keycloak](http://localhost:18091/admin/master/console/#/yq-dev/users) | 用户已启用，属于开发者组 |
 | 运营人员 `admin` | [YQ Dev](http://localhost:18090/#/accounts) | 个人账户已开通，应用归属正确，试用额度到账 |
 | 开发者 `user_c` | [Gravitee 开发者门户](http://localhost:18085/user/login) 和[我的账户](http://localhost:18090/#/account) | 应用有有效订阅，调用费用从本人余额扣除 |
-| 计费管理员 | [Lago](http://localhost:8091/login) | 在同一客户的订阅下查到 ¥0.01 的当期费用 |
+| 计费管理员 | [Lago](http://localhost:8091/login) | 核对套餐、用量和当期费用 |
 
 ## 5.1　创建开发者
 
@@ -71,7 +73,7 @@
 
 ![① 检查申请的 API 和自动审批方式，② 提交创建](images/guide/5-12-confirm.png)
 
-> 门户的服务描述仍写着「1 美分」。本次实际返回的币种是 `CNY`，每次成功调用扣人民币 1 分。核价时查看 YQ Dev 服务绑定和本次响应的 `usage`。
+> 门户的服务描述仍写着「1 美分」。本次实际返回的币种是 `CNY`，每次成功调用扣人民币 1 分。核价时查看 Lago 套餐、YQ Dev 服务绑定和本次响应的 `usage`。
 
 ## 5.4　取得应用的 API Key
 
@@ -97,19 +99,13 @@
 
 ![① 应用 ID，② 个人账户，③ 有效的 HTTP 服务](images/guide/5-15-ownership.png)
 
-**零余额验证**　本次先在余额为零时发出一次请求。返回 `HTTP 402` 和 `insufficient_balance`。接口需要 1 分，当前可用 0 分。此时应给所属账户增加额度，保留已经生效的订阅和密钥。
+**零余额验证**　本次先在余额为零时发出一次请求。返回 `HTTP 402` 和 `insufficient_balance`。接口需要 1 分，当前可用 0 分。此时可继续核对订阅和密钥，收费调用需要有可用余额的账户。
 
 ![终端返回 402，required_cents 为 1，available_cents 为 0](images/guide/5-15-denied.png)
 
-## 5.6　赠送 1 元试用额度 { #grant }
+## 5.6　确认可用余额 { #grant }
 
-用 `admin` 打开[账户与额度](http://localhost:18090/#/accounts?q=user_c)，找到 `user_c`，点 **管理额度 → 赠送额度**。输入 `1`，点击 **赠送额度**。
-
-![① 确认目标用户，② 选择赠送额度，③ 填写金额，④ 提交](images/guide/5-16-grant.png)
-
-[确认框](images/guide/5-16-confirm.png)显示账户标识和 **¥0.00 → ¥1.00**。核对后点「确定」。若出现「待核查」，保留流水号并等待查询结果，避免重复提交。
-
-开发者刷新「我的账户」，确认[可用额度已变为 ¥1.00](images/guide/5-16-balance.png)。本次操作增加试用额度，没有微信支付或真实收款。
+开发者打开[个人费用中心](http://localhost:18090/sso/billing)，确认「可用余额」至少为 ¥0.01。当前未开放微信充值或自助赠额。若新账户余额为零，可在本机改用 `user_c` 和其名下已订阅的 **YQ First Call** 应用完成后续步骤，密钥也要使用该应用的订阅密钥。
 
 ## 5.7　发起一次成功调用 { #call }
 
@@ -122,7 +118,7 @@
 
 ![真实终端响应，① HTTP 200，② 交易编号，③ 数量、单价、费用及币种](images/guide/5-17-success.png)
 
-接口返回原始输入 `hello-yq`。复制 `run_id` 以便查账。响应中的 `units = 1`、`cost_cents = 1`、`currency = CNY` 表示一次调用共扣人民币 1 分。
+接口返回原始输入 `hello-yq`。复制 `run_id` 以便查账。响应中的 `units = 1`、`cost_cents = 1`、`currency = CNY` 表示本次预估费用为人民币 1 分。实际扣款见钱包交易。
 
 ### 复现请求
 
@@ -144,7 +140,7 @@ curl -sS http://localhost:18082/v1/echo \
 
 开发者在[我的账户](http://localhost:18090/#/account)点「刷新」。本次可用额度从 ¥1.00 降到 **¥0.99**，冻结额度为 ¥0.00。「最近调用」显示 `YQ First Call` 在 09:50:25 调用 `/v1/echo` 成功。
 
-运营人员进入 **账户与额度 → user_c → 管理额度 → 额度流水**。页面按时间倒序排列，按图中编号从下向上读。
+运营人员进入 **账户与额度 → user_c → 查看账户 → 额度流水**。页面按时间倒序排列，按图中编号从下向上读。
 
 ![① 赠额增加 1 元，② 预留扣去 1 分，③ 结算使用已预留金额](images/guide/5-18-ledger.png)
 
@@ -154,9 +150,13 @@ curl -sS http://localhost:18082/v1/echo \
 | ② | 预留 | −¥0.01 | ¥0.99 |
 | ③ | 结算 | ¥0.00 | ¥0.99 |
 
+图中「管理员赠额」为首次演示的期初资金。核对新调用时，运营人员在「查看账户 → Blnk 钱包交易」查看实际扣款。
+
 **为什么结算行是 ¥0.00？** 「余额变动」只显示可用额度的变化。平台已在预留时扣减可用额度，成功后用冻结的 1 分结算。两条流水去掉 `reserve-` 和 `settle-` 后，编号都等于本次 `run_id`。
 
 ## 5.9　按交易编号核对 Lago 计量
+
+> 这笔演示交易按历史指标 `api_cost_cents` 保存。复现时请在「Lago 事件值」核对 `yq_echo` 的 1 次用量，再到 Lago 的 Usage 查看账期金额。平台每次仍扣 ¥0.01。 [查阅指标表](billing.md)
 
 用 `admin` 打开[调用记录](http://localhost:18090/#/runs)，按交易编号搜索，点[对应行的「详情」](images/guide/5-18-runs.png)。
 
@@ -164,7 +164,7 @@ curl -sS http://localhost:18082/v1/echo \
 34610f7d6699ce47d209bb2cf28662bb
 ```
 
-确认 HTTP 状态为 200、实际结算为 ¥0.01、Lago 显示「已投递」。点 **查看 Lago 对账**。
+确认 HTTP 状态为 200、预估费用为 ¥0.01、Lago 显示「已投递」。点 **查看 Lago 对账**。
 
 ![① 核对 run_id，② 实际结算，③ 进入 Lago 对账](images/guide/5-18-detail.png)
 
@@ -172,7 +172,7 @@ curl -sS http://localhost:18082/v1/echo \
 
 ![① 交易编号与响应相同，② 平台与 Lago 金额一致](images/guide/5-18-audit.png)
 
-## 5.10　在 Lago 核对当期用量和赠额
+## 5.10　在 Lago 核对当期用量
 
 1. 用独立的计费管理员账号登录 [Lago](http://localhost:8091/login)。在 **Customers** 搜索第 5.2 节的[个人账户标识](images/guide/5-19-search.png)，点 `user_c`。
 2. 在 **Overview → Subscriptions** 打开[状态为 Active 的人民币订阅](images/guide/5-20-sub.png)。确认套餐代码为 `api-cny-v1`，**Subscription external_id** 与个人账户标识一致。
@@ -184,11 +184,7 @@ curl -sS http://localhost:18082/v1/echo \
 
 这里的 **1 个单位表示人民币 1 分**。本次只有一笔成功调用，所以当期累计费用与单笔结算金额相同。页面上方的 **Unlock Progressive billing** 是功能展示区，核对费用时只读当期用量表。
 
-返回客户详情，打开 [Wallets → 人民币余额](images/guide/5-24-wallet.png)，点 **Transactions**。本次可查到一笔 **Credit offered**，金额为 **+1 credit**。
-
-![① 钱包余额为 1 个积分，② 赠送交易为 1 个积分](images/guide/5-25-credit.png)
-
-**为什么钱包仍有 ¥1.00？** YQ Dev 在调用时实时扣减可用额度。Lago 此时已收到 ¥0.01 用量，钱包按账期出账抵扣。本次核对截至计量入账，尚未验证月末出账。
+查看当前账期的实扣和余额，请按[用量与资金对账](billing.md)核对 Blnk 交易。
 
 ## 5.11　重试会重复扣费吗
 

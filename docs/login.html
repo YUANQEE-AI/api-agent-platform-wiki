@@ -659,6 +659,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#developer-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      开发者从哪里进入
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       登录名与显示名
@@ -752,7 +761,7 @@
   
   
   <span class="md-ellipsis">
-    04 · Lago 用量与对账
+    04 · 用量与资金对账
     
   </span>
   
@@ -776,6 +785,29 @@
   
   <span class="md-ellipsis">
     05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
     
   </span>
   
@@ -818,6 +850,15 @@
       目录
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#developer-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      开发者从哪里进入
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
@@ -863,7 +904,13 @@
 
 
 <h1 id="01">01　登录账号与权限<a class="headerlink" href="#01" title="Permanent link">¶</a></h1>
-<p>第一次体验请用 <strong><code>user_c</code></strong> 登录<a href="http://localhost:18090/#/account">我的账户</a>。打开「最近调用」，可以找到应用 <strong>YQ First Call</strong> 已完成的 HTTP 请求。想从创建用户开始，请阅读<a href="first-call.html">完整实操</a>。</p>
+<h2 id="developer-entry">开发者从哪里进入<a class="headerlink" href="#developer-entry" title="Permanent link">¶</a></h2>
+<ol>
+<li>打开 <a href="http://localhost:18085/user/login">Gravitee 开发者门户</a>，选择 <strong>Keycloak</strong>。用 <code>user_c</code> 登录，在 <strong>Applications</strong> 查看应用和订阅。</li>
+<li>同一浏览器打开<a href="http://localhost:18090/sso/billing">个人费用中心</a>。Keycloak 会话有效时，系统直接进入 YQ Dev「我的账户」。在「最近调用」搜索 <strong>YQ First Call</strong>。</li>
+<li>需要修改密码或查看登录会话时，打开 <a href="http://localhost:18091/realms/yq-dev/account/">Keycloak 账号中心</a>。</li>
+</ol>
+<p>三个入口共用一个身份。当前请使用本页链接。门户菜单和统一退出见<a href="index.html#developer-experience">界面统一决策</a>。退出单个应用后，其他会话可能仍有效。</p>
 <div class="admonition note">
 <p class="admonition-title">本机演示</p>
 <p>本页的 <code>localhost</code> 指运行演示环境的计算机。GitHub Pages 只展示文档。请向演示环境管理员获取密码。切换身份时，请为运营人员和开发者使用不同的浏览器配置文件。</p>
@@ -901,7 +948,7 @@
 <td><code>user_c</code></td>
 <td>user_c YQ</td>
 <td>开发者</td>
-<td>Default application、YQ First Call</td>
+<td>Default application、YQ First Call、YQ 内部应用验收、YQ 外部应用验收</td>
 </tr>
 </tbody>
 </table>
@@ -928,9 +975,9 @@
 <td>选择 Keycloak，用开发者账号登录</td>
 </tr>
 <tr>
-<td>查看个人余额、应用和调用明细</td>
-<td><a href="http://localhost:18090/#/account">我的账户</a></td>
-<td>运营人员和开发者均可查看本人账户</td>
+<td>查看余额、钱包交易与最近调用</td>
+<td><a href="http://localhost:18090/sso/billing">个人费用中心</a></td>
+<td>开发者和运营人员均进入本人的「我的账户」</td>
 </tr>
 <tr>
 <td>管理 API 和访问计划</td>
@@ -938,12 +985,12 @@
 <td>选 Keycloak，用 <code>admin</code> 登录</td>
 </tr>
 <tr>
-<td>核对归属、赠额和对账</td>
+<td>核对归属、额度和用量</td>
 <td><a href="http://localhost:18090/#/accounts">YQ Dev</a></td>
 <td><code>admin</code></td>
 </tr>
 <tr>
-<td>查询客户、钱包和账单</td>
+<td>管理套餐、核对用量和账单</td>
 <td><a href="http://localhost:8091/login">Lago</a></td>
 <td>独立计费管理员账号</td>
 </tr>
@@ -953,9 +1000,9 @@
 <h2 id="_3">创建用户和分配权限<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ol>
 <li>在 <strong>yq-dev → Users → Add user</strong> 填写用户名、姓名和邮箱。</li>
-<li>在 <strong>Groups → Join Groups</strong> 选择一个组。<code>yq-developers</code> 允许开发者管理自己的应用和余额，<code>yq-operators</code> 另有平台运营权限。</li>
+<li>在 <strong>Groups → Join Groups</strong> 选择一个组。<code>yq-developers</code> 允许开发者管理自己的应用、查看余额，<code>yq-operators</code> 另有平台运营权限。</li>
 <li>保存后，在 <strong>Credentials → Set password</strong> 设置密码，确认用户已启用。</li>
-<li>在<a href="http://localhost:18090/#/accounts">账户与额度</a>按登录名查询。系统自动开通个人账户和 Lago 计费资源。</li>
+<li>在<a href="http://localhost:18090/#/accounts">账户与额度</a>按登录名查询。系统自动开通个人账户、Lago 客户与订阅、Blnk 钱包。</li>
 </ol>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-03-group.png" data-desc-position="bottom"><img alt="在 Keycloak 选择开发者组并加入" src="images/guide/5-03-group.png"></a></p>
 <p>改名后，用户 ID 和余额不变。删除后重建同名用户会产生新的用户 ID 和个人账户。</p>

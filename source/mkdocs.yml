@@ -70,5 +70,6 @@ nav:
       - "01 · 登录账号与权限": login.md
       - "02 · 应用与 API 订阅": apps.md
       - "03 · 个人账户与额度": customers.md
-      - "04 · Lago 用量与对账": billing.md
+      - "04 · 用量与资金对账": billing.md
       - "05 · 从开户到首次调用": first-call.md
+      - "06 · 服务接入与权限验收": onboarding.md

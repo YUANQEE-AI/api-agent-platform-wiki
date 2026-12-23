@@ -33,3 +33,37 @@
 ## 9.4 版本策略
 
 外部路径携带主版本号，例如 `/v1/`。主版本内的变更必须保持兼容：不删除字段，不改变字段含义，不收紧取值范围。破坏性变更发布新的主版本产品。旧版本在通知期内并行提供，费用分别计量。两个版本可以同时订阅。
+
+## 9.5 内部应用统一收费接口 { #billing-v1 }
+
+适用于自行执行业务的内部应用。原有 HTTP 与 Agent API 沿用应用主所有者付费规则。接入前确认同一项服务只向用户收取一次费用。
+
+### 接入条件
+
+1. 在 Gravitee 申请「YQ Dev · 内部应用统一收费」的 API Key 订阅，由管理员人工审批。产品后端保管密钥。
+2. 为应用注册独立的 Keycloak 客户端。用户访问令牌须包含受众 `yq-billing`、布尔值 `yq_charge=true` 和对应客户端标识 `azp`。
+3. 将应用登记为内部应用。在[统一收费](http://localhost:18090/#/charging)点「关联收费项」，选择应用，填写客户端 ID、收费项代码、Lago 指标、单位和每单上限。价格来自 Lago。首期要求固定单价、无免费量。
+
+### 请求
+
+本机网关地址为 `http://localhost:18082/billing/v1`。所有请求带 `X-Gravitee-Api-Key`。POST 使用 JSON，每次操作设置独立的 `Idempotency-Key`，最长 128 个字符。报价和创建收费单还需传 `Authorization: Bearer <用户访问令牌>`。
+
+| 方法与相对路径 | JSON 请求体 | 处理结果 |
+| --- | --- | --- |
+| `POST /quotes` | `{"item":"document-page","max_units":10}` | 返回 `quote_id`、单位、单价、最高费用和 `expires_at`。最长有效 5 分钟 |
+| `POST /charges` | `{"quote_id":"<报价编号>","order_id":"job-01","confirmation_id":"ok-01","authorized_cents":20}` | 返回 `charge_id` 和 `status`。仅在 `reserved` 时启动任务 |
+| `POST /charges/{id}/complete` | `{"units":6,"result_id":"result-01"}` | 确认实际用量，进入 `settling` |
+| `POST /charges/{id}/cancel` | `{"reason":"任务未执行"}` | 确认无应计费用，进入 `cancelling` |
+| `GET /charges/{id}` | 无 | 用 `charge_id` 查询状态、用量、实扣和释放金额 |
+| `GET /charges?order_id=job-01` | 无 | 原应用凭订阅密钥按自己的业务单号查单，返回与按收费单号查询相同的对象。找不到返回 404 |
+
+金额单位为人民币分。产品页面展示单价和最高费用。用户确认后，可信产品后端保存确认记录，提交唯一的 `confirmation_id`，并将 `authorized_cents` 设为报价的 `max_cents`。平台核验应用与用户身份及报价，依赖产品后端留存确认依据。应用不能指定付款账户或实扣金额。
+
+### 结果与重试
+
+- `authorizing`、`settling` 和 `cancelling` 表示处理中。收到 HTTP 202 后查询原单。实扣未确认时 `charged_cents` 为 `null`。
+- `settled` 或 `cancelled` 表示资金处理完成。用 `charged_cents` 和 `released_cents` 展示结果。完成与取消互斥。
+- 余额不足返回 402。报价过期返回 409 和 `requote_required`，重新报价并取得用户确认。申请的用量不得超过收费项上限。
+- 响应丢失时使用原幂等键和原请求体重试。每个应用内业务订单号与确认编号均须唯一。重复提交相同结果不会重复扣款，冲突返回 409。其他应用查单返回 404。
+- 产品后端在首次建单前持久保存业务订单号。若建单响应丢失且用户会话已结束，可按业务订单号查询。返回 `reserved` 后，先核对本地任务是否已启动。若查询返回 404 且原请求仍在途中，继续查询或按原参数和原授权重试，避免另建一单。
+- 自创建起 15 分钟内未确认业务结果，或回报用量超过预留上限，订单进入 `review_required`。保留冻结，交由[运营人员核实](billing.md#charging-trial)。

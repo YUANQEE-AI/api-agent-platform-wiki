@@ -5,6 +5,8 @@ flowchart LR
     Service -->|HTTP| Direct[HTTP 后端]
     Service -->|A2A| Agent[kagent 助手]
     Agent -->|MCP| Tools[模型与授权工具]
-    Service --> Ledger[(额度账本)]
-    Ledger -. 后台投递 .-> Lago[Lago 计费]
+    Service --> Ledger[(调用记录与待发事件)]
+    Ledger -. 原始用量 .-> Lago[Lago 套餐、计量与账单]
+    Lago -. 单价与当期费用 .-> Service
+    Service -->|冻结、扣款、释放| Funds[Blnk 资金账本]
     style Service fill:#dbf5ec,stroke:#00796b,stroke-width:2px

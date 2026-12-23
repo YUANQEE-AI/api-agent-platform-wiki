@@ -31,9 +31,13 @@ Gravitee 的 **Application** 代表调用程序。应用在某个 API 下选择 
 | `user_b` | 演示应用 · partner-b | echo |
 | `user_c` | Default application | 无 |
 | `user_c` | YQ First Call | echo |
+| `user_c` | YQ 内部应用验收 | text-length、summary |
+| `user_c` | YQ 外部应用验收 | text-length、summary |
 
 ![YQ Dev 应用绑定页按应用列出主所有者、扣费账户和 API](images/guide/3-current-owners.png)
 
-订阅确认访问权。付费调用还需要有效的个人账户和足够的可用额度。本文列出的订阅以 2026 年 12 月 22 日的演示环境为准。
+两个验收应用的订阅相同。文本长度统计仅限内部应用，外部应用调用时返回 403。[查看权限验证](onboarding.md)
+
+付费调用还需要有效的个人账户和足够的可用额度。本文列出的订阅以 2026 年 12 月 22 日的演示环境为准。
 
 [下一篇　个人账户与额度](customers.md)

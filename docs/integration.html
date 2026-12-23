@@ -761,7 +761,7 @@
   
   
   <span class="md-ellipsis">
-    04 · Lago 用量与对账
+    04 · 用量与资金对账
     
   </span>
   
@@ -785,6 +785,29 @@
   
   <span class="md-ellipsis">
     05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
     
   </span>
   
@@ -898,30 +921,30 @@
 <td>普通 HTTP API</td>
 <td>按产品约定提交 HTTP 请求</td>
 <td>按路由配置调用 HTTP 接口</td>
-<td>业务结果、调用编号、费用</td>
+<td>业务结果、调用编号、预估费用</td>
 </tr>
 <tr>
 <td>Agent API</td>
 <td>通过 HTTP 提交任务目标和可选的会话编号</td>
 <td>通过 A2A 发送 <code>SendMessage</code></td>
-<td>任务状态、产物、会话编号、调用编号、费用</td>
+<td>任务状态、产物、会话编号、调用编号、预估费用</td>
 </tr>
 </tbody>
 </table>
 <p>内部应用和外部应用分别使用自己的订阅密钥。开发者门户负责订阅管理。正式环境的应用入口采用 HTTPS。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/architecture.svg" data-desc-position="bottom"><img alt="Gravitee、业务适配服务、执行后端、账本与计费系统之间的连接" src="images/architecture.svg"></a></p>
-<p><em>图 8-1　目标架构。实线表示配置、请求或写入，虚线表示后台数据传递。</em></p>
+<p><em>图 8-1　目标架构。实线表示配置、请求或写入，虚线表示原始用量投递和套餐与当期费用同步。</em></p>
 <h2 id="http-api">8.2 普通 HTTP API 调用<a class="headerlink" href="#http-api" title="Permanent link">¶</a></h2>
 <p>应用按产品文档指定的方法、路径和请求格式调用网关。以下为同步、按次计量的目标设计。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/http-call.svg" data-desc-position="bottom"><img alt="应用经网关和业务适配服务调用独立 HTTP 后端并取得结果" src="images/http-call.svg"></a></p>
 <p><em>图 8-2　普通 HTTP API 调用时序。应用只访问网关。业务适配服务负责调用后端、结算及返回结果。</em></p>
 <ol>
 <li><strong>识别调用方。</strong> 应用提交订阅密钥 <code>X-Gravitee-Api-Key</code> 和本次请求的幂等键 <code>Idempotency-Key</code>。网关验证订阅并传递可信应用编号。</li>
-<li><strong>确定执行范围。</strong> 业务适配服务按应用编号和产品核对权限。首次请求预留额度。已结束的相同请求直接返回原结果。</li>
+<li><strong>确定执行范围。</strong> 业务适配服务按应用编号核对账户归属，按产品路径查找执行端。首次请求核对 Lago 订阅并等待 Blnk 确认冻结。已结束的相同请求直接返回原结果。</li>
 <li><strong>调用 HTTP 后端。</strong> 适配服务按配置选择后端地址和 HTTP 方法，映射路径参数、查询参数与请求体。后端使用服务端凭据校验访问范围。应用密钥只用于网关验证。</li>
-<li><strong>交付结果。</strong> 适配服务按产品契约解析 HTTP 状态码和响应体，记录执行结果与费用。网关将响应返回应用。计量事件在后台投递。</li>
+<li><strong>交付结果。</strong> 适配服务按产品契约解析 HTTP 状态码和响应体，记录执行结果与预估费用。网关将响应返回应用。计量事件在后台投递。</li>
 </ol>
-<p>本机 <code>POST /v1/echo</code> 在适配服务进程内执行回显。它验证了从应用到网关的 HTTP 调用、授权、重试和结算。图中的独立后端调用尚未在该样本中验证。</p>
+<p>本机 <code>POST /v1/echo</code> 和 <code>POST /v1/ocr</code> 都调用独立的 <code>sample-api</code> 服务。模拟 OCR 返回 <code>usage.processed_pages</code>。示例模型与 MCP 由同一独立服务提供，kagent 负责调用。</p>
 <h2 id="83">8.3 组件接口与职责<a class="headerlink" href="#83" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -935,7 +958,7 @@
 <tr>
 <td>网关 → 自研业务适配服务</td>
 <td>可信应用编号、产品路径、幂等键、请求体</td>
-<td>核对账户、权限和额度，识别重试</td>
+<td>核对账户、服务绑定和额度，识别重试</td>
 </tr>
 <tr>
 <td>业务适配服务 → 普通 HTTP 后端</td>
@@ -948,19 +971,24 @@
 <td>Agent 运行时组织模型、工具、技能、插件和子 Agent，返回任务状态和结果</td>
 </tr>
 <tr>
-<td>业务适配服务 → 账本</td>
-<td>调用编号、结算金额、结果和待发送事件</td>
-<td>原子提交，失败时回滚整笔结算</td>
+<td>YQ Dev → SQLite</td>
+<td>调用编号、结果和待发送事件</td>
+<td>在一个事务中保存成功结果和事件</td>
+</tr>
+<tr>
+<td>YQ Dev → Blnk</td>
+<td>钱包 ID、金额和交易引用</td>
+<td>冻结、扣款、释放并返回交易凭据</td>
 </tr>
 <tr>
 <td>后台任务 → Lago</td>
-<td>交易编号、计费订阅、时间、金额</td>
-<td>按客户与账期累计金额</td>
+<td>交易编号、计费订阅、时间、指标、用量</td>
+<td>按套餐计算账期费用</td>
 </tr>
 <tr>
-<td>平台账本和 Lago → YQ Dev 账务对账</td>
-<td>调用记录与计量事件</td>
-<td>按调用编号核对金额及计费归属</td>
+<td>Lago 和 Blnk → YQ Dev 账务对账</td>
+<td>计量事件、账期费用、交易流水</td>
+<td>核对用量和本期实扣</td>
 </tr>
 </tbody>
 </table>
@@ -968,7 +996,7 @@
 <p>网关识别调用应用，计费系统汇总费用。业务适配服务负责将客户归属、后端执行结果和产品价格关联到同一笔交易。这些规则取决于具体产品，不能仅以网关返回的状态码判定。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/batch.svg" data-desc-position="bottom"><img alt="批量操作的预留、实际结算、事件投递与幂等重试" src="images/batch.svg"></a></p>
 <p><em>图 8-3　批量操作结算时序。此图为设计用例，未纳入本机验收。响应箭头省略网关转发。</em></p>
-<p>按成功单元计费且采用固定单价时，预留金额为申请单元数乘以单价。结算金额为成功单元数乘以单价。平台释放预留金额与结算金额的差额。重复请求不得增加已结算单元数。</p>
+<p>按成功单元计费且采用固定单价时，预留金额为申请单元数乘以单价。预估费用为成功单元数乘以单价。Lago 汇总用量后，Blnk 按确认的增量扣款并释放余款。重复请求不得增加已结算单元数。</p>
 <table>
 <thead>
 <tr>
@@ -999,7 +1027,7 @@
 </tr>
 </tbody>
 </table>
-<p>原型的整笔处理规则见计量与事件投递。</p>
+<p>本机的整笔处理规则见<a href="adaptation.html#78-lago">用量投递与资金结算</a>。</p>
 
 
 

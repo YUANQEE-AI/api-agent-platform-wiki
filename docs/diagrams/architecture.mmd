@@ -1,8 +1,10 @@
 flowchart TB
+    Identity[Keycloak 用户与组] -->|OIDC| Portal
+    Identity -->|个人账户归属| Service
     Portal[Gravitee 门户与控制台] -->|发布路由与订阅| Gateway[Gravitee 网关]
     Internal[内部应用<br/>本企业自有] -->|HTTPS| Gateway
     External[外部应用<br/>第三方或外部客户所有] -->|HTTPS| Gateway
-    Gateway -->|HTTP 请求与应用 ID| Service[自研业务适配服务<br/>授权 · 预留 · 结算]
+    Gateway -->|HTTP 请求与应用 ID| Service[自研业务适配服务<br/>关联 · 预留 · 采集]
     Service -->|HTTP API| HTTP[资源查询与变更]
     Service -->|HTTP API| Inference[数据处理与模型推理]
     Service -->|A2A| Agent[Agent 任务 · kagent · Kubernetes]
@@ -10,9 +12,12 @@ flowchart TB
     Agent --> MCP[MCP 授权工具]
     MCP --> HTTP
     MCP --> Inference
-    Service -->|结算与事件同事务写入| Ledger[(额度账本与待发送事件)]
-    Ledger -. 投递事件 .-> Lago[Lago 计费]
-    Ledger -->|结算记录| Check[YQ Dev 账务对账]
-    Lago -->|计量事件| Check
+    Service -->|结果与事件同事务写入| Ledger[(预留记录与待发送事件)]
+    Ledger -. 原始用量 .-> Lago[Lago 套餐、计量与账单]
+    Lago -. 单价与当期费用 .-> Service
+    Service -->|冻结、扣款、释放| Funds[Blnk 资金账本]
+    Ledger -->|用量记录| Check[YQ Dev 账务对账]
+    Lago -->|事件与账单| Check
+    Funds -->|余额与流水| Check
     classDef main fill:#dbf5ec,stroke:#00796b,stroke-width:2px
     class Service,Gateway main

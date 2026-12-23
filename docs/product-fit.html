@@ -1064,7 +1064,7 @@
   
   
   <span class="md-ellipsis">
-    04 · Lago 用量与对账
+    04 · 用量与资金对账
     
   </span>
   
@@ -1088,6 +1088,29 @@
   
   <span class="md-ellipsis">
     05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
     
   </span>
   
@@ -1489,7 +1512,7 @@
 <h1 id="11-dream">11　DREAM 产品体系与当前架构适配性<a class="headerlink" href="#11-dream" title="Permanent link">¶</a></h1>
 <p>本章依据《元企科技产品体系与核心口径 V4.0》编写。评估对象包括 YQ Dev、YQ Realm、YQ Engine、YQ Arena 和 YQ Matrix。</p>
 <p>每个产品都包含两部分。第一部分是产品自己的业务后端，负责空间数据、仿真任务、设备任务或模型结果。第二部分是统一的平台能力，负责身份、组织、接口、任务、权限、计量和审计。</p>
-<p>当前架构已经具备 Gravitee、业务适配服务、kagent、MCP 和 Lago 的基本连接方式。它适合接入有明确请求和结果的服务。大文件、长任务、设备连接、空间资产和仿真资源需要增加专用后端。</p>
+<p>当前架构已经具备 Gravitee、业务适配服务、kagent、MCP、Lago 和 Blnk 的基本连接方式。它适合接入有明确请求和结果的服务。大文件、长任务、设备连接、空间资产和仿真资源需要增加专用后端。</p>
 <h2 id="111-d-yq-dev">11.1 D　YQ Dev 开放平台<a class="headerlink" href="#111-d-yq-dev" title="Permanent link">¶</a></h2>
 <h3 id="_1">产品需要的后端<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
 <ul>
@@ -1600,7 +1623,7 @@
 <li><strong>API 与 Agent</strong>。Gravitee 接收应用请求。业务适配服务调用产品 HTTP 接口，或通过 A2A 把任务交给 kagent。kagent 通过模型网关调用模型，通过 MCP 使用产品工具。</li>
 <li><strong>重建、训练与评测</strong>。长任务服务记录 Realm 和 Arena 的任务状态。产品后端把计算作业提交给 GPU 队列，并把产物和版本写入空间资产服务。Arena 可按版本读取 Realm 生成的场景，Engine 可引用同一场景进行空间分析。</li>
 <li><strong>设备与采集</strong>。Matrix 的采集文件直传对象存储，Realm 按采集批次读取。设备网关向 Engine 提供遥测和执行反馈。Engine 在产品后端完成动作审批。</li>
-<li><strong>计量与对账</strong>。任务和模型服务提供实际用量。平台账本记录结算结果，后台投递计量事件给 Lago。YQ Dev 按调用编号核对结算金额和 Lago 计量事件。</li>
+<li><strong>计量与对账</strong>。任务和模型服务提供实际用量。YQ Dev 保存调用结果和原始用量，后台投递计量事件给 Lago。YQ Dev 按调用编号核对用量和计费归属。Lago 按套餐计算账期费用，Blnk 执行资金结算。</li>
 </ul>
 <p><a href="images/dream-target.svg">查看 SVG 原图</a> · <a href="diagrams/dream-target.d2">D2 图源</a></p>
 <h3 id="yq-dev">产品团队与 YQ Dev 的接入分工<a class="headerlink" href="#yq-dev" title="Permanent link">¶</a></h3>
@@ -1635,7 +1658,7 @@
 <p>计量需要增加 GPU 时间、仿真步数、存储量、数据处理量和模型 Token。</p>
 <h3 id="_23">数据版本和计费<a class="headerlink" href="#_23" title="Permanent link">¶</a></h3>
 <p>需要统一场景、资产、数据集、模型、策略、设备、任务和报告的版本关系。每次训练、评测和部署都记录输入资产、代码、模型、参数和输出制品版本。</p>
-<p>计费需要覆盖设备订阅、场站授权、存储量、上传量、处理帧数、GPU 时间、仿真步数、模型 Token、设备在线时长和任务单元。实时额度由平台账本控制，Lago 负责账期汇总和账单。</p>
+<p>计费需要覆盖设备订阅、场站授权、存储量、上传量、处理帧数、GPU 时间、仿真步数、模型 Token、设备在线时长和任务单元。余额与冻结由 Blnk 管理，Lago 负责账期汇总和账单。</p>
 <h3 id="_24">适配层产品化<a class="headerlink" href="#_24" title="Permanent link">¶</a></h3>
 <p>当前业务适配服务已有 API Key、应用绑定、幂等、额度、Agent 和 Lago Outbox 的原型路径。</p>
 <p>平台团队按实际接入场景建设适配能力。共用的接口规则包括身份传递、输入输出、错误、超时和重试。任务状态和计量字段按产品接口约定映射。</p>

@@ -13,6 +13,8 @@
         <link rel="prev" href="billing.html">
       
       
+        <link rel="next" href="onboarding.html">
+      
       
       <link rel="icon" href="assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
@@ -681,7 +683,7 @@
   
   
   <span class="md-ellipsis">
-    04 · Lago 用量与对账
+    04 · 用量与资金对账
     
   </span>
   
@@ -796,7 +798,7 @@
         <li class="md-nav__item">
   <a href="#grant" class="md-nav__link">
     <span class="md-ellipsis">
-      5.6 赠送 1 元试用额度
+      5.6 确认可用余额
     </span>
   </a>
   
@@ -847,7 +849,7 @@
         <li class="md-nav__item">
   <a href="#510-lago" class="md-nav__link">
     <span class="md-ellipsis">
-      5.10 在 Lago 核对当期用量和赠额
+      5.10 在 Lago 核对当期用量
     </span>
   </a>
   
@@ -866,6 +868,29 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -952,7 +977,7 @@
         <li class="md-nav__item">
   <a href="#grant" class="md-nav__link">
     <span class="md-ellipsis">
-      5.6 赠送 1 元试用额度
+      5.6 确认可用余额
     </span>
   </a>
   
@@ -1003,7 +1028,7 @@
         <li class="md-nav__item">
   <a href="#510-lago" class="md-nav__link">
     <span class="md-ellipsis">
-      5.10 在 Lago 核对当期用量和赠额
+      5.10 在 Lago 核对当期用量
     </span>
   </a>
   
@@ -1036,7 +1061,8 @@
 
 <h1 id="05">05　从创建用户到首次调用与对账<a class="headerlink" href="#05" title="Permanent link">¶</a></h1>
 <p><a href="login.html">登录账号与权限</a> · <a href="http://localhost:18090/#/check?q=34610f7d6699ce47d209bb2cf28662bb">直接核对这笔交易</a></p>
-<p>2026 年 12 月 22 日，开发者 <code>user_c</code> 创建应用 <strong>YQ First Call</strong>，订阅 HTTP 回显服务。运营人员赠送 <strong>¥1.00</strong>。应用成功调用一次，扣费 <strong>¥0.01</strong>，余额 <strong>¥0.99</strong>。同一请求重试后，余额保持不变。</p>
+<p>2026 年 12 月 22 日，开发者 <code>user_c</code> 创建应用 <strong>YQ First Call</strong>，订阅 HTTP 回显服务。试用账户获得 <strong>¥1.00</strong> 赠额。应用成功调用一次，扣费 <strong>¥0.01</strong>，余额 <strong>¥0.99</strong>。同一请求重试后，余额保持不变。</p>
+<p>截图记录首次调用时的余额。当前请在<a href="http://localhost:18090/sso/billing">个人费用中心</a>核对 Blnk 余额。<a href="onboarding.html">第六篇</a>继续使用同一账户，另计 ¥0.06，验收后可用 ¥0.93。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-result.png" data-desc-position="bottom"><img alt="开发者的个人账户中，① 为调用后的可用额度，② 为应用、调用时间和费用" src="images/guide/5-18-result.png"></a></p>
 <blockquote>
 <p>文中的 <code>localhost</code> 链接仅在部署了演示环境的本机可用。其他读者可以按红框编号阅读截图。</p>
@@ -1071,7 +1097,7 @@
 <tr>
 <td>计费管理员</td>
 <td><a href="http://localhost:8091/login">Lago</a></td>
-<td>在同一客户的订阅下查到 ¥0.01 的当期费用</td>
+<td>核对套餐、用量和当期费用</td>
 </tr>
 </tbody>
 </table>
@@ -1146,7 +1172,7 @@
 <p>看到 <strong>Only one subscription</strong> 后点 <strong>Next</strong>。在确认页核对 <strong>Subscription request (1)</strong>、API 名称和 <strong>Automatic</strong>，再点 <strong>Create the app</strong>。出现 <strong>Bravo !</strong> 表示应用已创建。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-12-confirm.png" data-desc-position="bottom"><img alt="① 检查申请的 API 和自动审批方式，② 提交创建" src="images/guide/5-12-confirm.png"></a></p>
 <blockquote>
-<p>门户的服务描述仍写着「1 美分」。本次实际返回的币种是 <code>CNY</code>，每次成功调用扣人民币 1 分。核价时查看 YQ Dev 服务绑定和本次响应的 <code>usage</code>。</p>
+<p>门户的服务描述仍写着「1 美分」。本次实际返回的币种是 <code>CNY</code>，每次成功调用扣人民币 1 分。核价时查看 Lago 套餐、YQ Dev 服务绑定和本次响应的 <code>usage</code>。</p>
 </blockquote>
 <h2 id="54-api-key">5.4　取得应用的 API Key<a class="headerlink" href="#54-api-key" title="Permanent link">¶</a></h2>
 <ol>
@@ -1163,13 +1189,10 @@
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-15-bind.png" data-desc-position="bottom"><img alt="① 默认应用尚无订阅，② 新应用可调用 echo，两者共用同一账户" src="images/guide/5-15-bind.png"></a></p>
 <p>点 <strong>YQ First Call → 查看归属</strong>，核对应用 ID、个人账户和 <code>/v1/echo</code>。这里的「可调用」表示订阅和服务配置已生效。执行收费请求还需要足够的余额。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-15-ownership.png" data-desc-position="bottom"><img alt="① 应用 ID，② 个人账户，③ 有效的 HTTP 服务" src="images/guide/5-15-ownership.png"></a></p>
-<p><strong>零余额验证</strong>　本次先在余额为零时发出一次请求。返回 <code>HTTP 402</code> 和 <code>insufficient_balance</code>。接口需要 1 分，当前可用 0 分。此时应给所属账户增加额度，保留已经生效的订阅和密钥。</p>
+<p><strong>零余额验证</strong>　本次先在余额为零时发出一次请求。返回 <code>HTTP 402</code> 和 <code>insufficient_balance</code>。接口需要 1 分，当前可用 0 分。此时可继续核对订阅和密钥，收费调用需要有可用余额的账户。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-15-denied.png" data-desc-position="bottom"><img alt="终端返回 402，required_cents 为 1，available_cents 为 0" src="images/guide/5-15-denied.png"></a></p>
-<h2 id="grant">5.6　赠送 1 元试用额度<a class="headerlink" href="#grant" title="Permanent link">¶</a></h2>
-<p>用 <code>admin</code> 打开<a href="http://localhost:18090/#/accounts?q=user_c">账户与额度</a>，找到 <code>user_c</code>，点 <strong>管理额度 → 赠送额度</strong>。输入 <code>1</code>，点击 <strong>赠送额度</strong>。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-16-grant.png" data-desc-position="bottom"><img alt="① 确认目标用户，② 选择赠送额度，③ 填写金额，④ 提交" src="images/guide/5-16-grant.png"></a></p>
-<p><a href="images/guide/5-16-confirm.png">确认框</a>显示账户标识和 <strong>¥0.00 → ¥1.00</strong>。核对后点「确定」。若出现「待核查」，保留流水号并等待查询结果，避免重复提交。</p>
-<p>开发者刷新「我的账户」，确认<a href="images/guide/5-16-balance.png">可用额度已变为 ¥1.00</a>。本次操作增加试用额度，没有微信支付或真实收款。</p>
+<h2 id="grant">5.6　确认可用余额<a class="headerlink" href="#grant" title="Permanent link">¶</a></h2>
+<p>开发者打开<a href="http://localhost:18090/sso/billing">个人费用中心</a>，确认「可用余额」至少为 ¥0.01。当前未开放微信充值或自助赠额。若新账户余额为零，可在本机改用 <code>user_c</code> 和其名下已订阅的 <strong>YQ First Call</strong> 应用完成后续步骤，密钥也要使用该应用的订阅密钥。</p>
 <h2 id="call">5.7　发起一次成功调用<a class="headerlink" href="#call" title="Permanent link">¶</a></h2>
 <p>应用向 Gravitee 网关发送 <code>POST http://localhost:18082/v1/echo</code>。请求体为 <code>{"input":"hello-yq"}</code>。两个请求头分别标识订阅和这次请求。</p>
 <table>
@@ -1191,7 +1214,7 @@
 </tbody>
 </table>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-17-success.png" data-desc-position="bottom"><img alt="真实终端响应，① HTTP 200，② 交易编号，③ 数量、单价、费用及币种" src="images/guide/5-17-success.png"></a></p>
-<p>接口返回原始输入 <code>hello-yq</code>。复制 <code>run_id</code> 以便查账。响应中的 <code>units = 1</code>、<code>cost_cents = 1</code>、<code>currency = CNY</code> 表示一次调用共扣人民币 1 分。</p>
+<p>接口返回原始输入 <code>hello-yq</code>。复制 <code>run_id</code> 以便查账。响应中的 <code>units = 1</code>、<code>cost_cents = 1</code>、<code>currency = CNY</code> 表示本次预估费用为人民币 1 分。实际扣款见钱包交易。</p>
 <h3 id="_1">复现请求<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
 <p>在 macOS 的 zsh 终端执行第一行，粘贴 API Key 后按回车。输入时不会显示密钥。每次重新执行整段都会生成新的请求编号，成功后会扣费。</p>
 <div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-rs<span class="w"> </span><span class="s1">'API_KEY?API Key: '</span>
@@ -1206,7 +1229,7 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
 </code></pre></div>
 <h2 id="ledger">5.8　核对个人余额和扣费流水<a class="headerlink" href="#ledger" title="Permanent link">¶</a></h2>
 <p>开发者在<a href="http://localhost:18090/#/account">我的账户</a>点「刷新」。本次可用额度从 ¥1.00 降到 <strong>¥0.99</strong>，冻结额度为 ¥0.00。「最近调用」显示 <code>YQ First Call</code> 在 09:50:25 调用 <code>/v1/echo</code> 成功。</p>
-<p>运营人员进入 <strong>账户与额度 → user_c → 管理额度 → 额度流水</strong>。页面按时间倒序排列，按图中编号从下向上读。</p>
+<p>运营人员进入 <strong>账户与额度 → user_c → 查看账户 → 额度流水</strong>。页面按时间倒序排列，按图中编号从下向上读。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-ledger.png" data-desc-position="bottom"><img alt="① 赠额增加 1 元，② 预留扣去 1 分，③ 结算使用已预留金额" src="images/guide/5-18-ledger.png"></a></p>
 <table>
 <thead>
@@ -1238,16 +1261,20 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
 </tr>
 </tbody>
 </table>
+<p>图中「管理员赠额」为首次演示的期初资金。核对新调用时，运营人员在「查看账户 → Blnk 钱包交易」查看实际扣款。</p>
 <p><strong>为什么结算行是 ¥0.00？</strong> 「余额变动」只显示可用额度的变化。平台已在预留时扣减可用额度，成功后用冻结的 1 分结算。两条流水去掉 <code>reserve-</code> 和 <code>settle-</code> 后，编号都等于本次 <code>run_id</code>。</p>
 <h2 id="59-lago">5.9　按交易编号核对 Lago 计量<a class="headerlink" href="#59-lago" title="Permanent link">¶</a></h2>
+<blockquote>
+<p>这笔演示交易按历史指标 <code>api_cost_cents</code> 保存。复现时请在「Lago 事件值」核对 <code>yq_echo</code> 的 1 次用量，再到 Lago 的 Usage 查看账期金额。平台每次仍扣 ¥0.01。 <a href="billing.html">查阅指标表</a></p>
+</blockquote>
 <p>用 <code>admin</code> 打开<a href="http://localhost:18090/#/runs">调用记录</a>，按交易编号搜索，点<a href="images/guide/5-18-runs.png">对应行的「详情」</a>。</p>
 <div class="highlight"><pre><span></span><code>34610f7d6699ce47d209bb2cf28662bb
 </code></pre></div>
-<p>确认 HTTP 状态为 200、实际结算为 ¥0.01、Lago 显示「已投递」。点 <strong>查看 Lago 对账</strong>。</p>
+<p>确认 HTTP 状态为 200、预估费用为 ¥0.01、Lago 显示「已投递」。点 <strong>查看 Lago 对账</strong>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-detail.png" data-desc-position="bottom"><img alt="① 核对 run_id，② 实际结算，③ 进入 Lago 对账" src="images/guide/5-18-detail.png"></a></p>
 <p>在<a href="http://localhost:18090/#/check?q=34610f7d6699ce47d209bb2cf28662bb">账务对账</a>中，平台结算与 Lago 金额均为 <strong>¥0.01</strong>。点「核对」可<a href="images/guide/5-18-match.png">核实订阅标识、调用标识和金额</a>。若尚未投递，先等待计量事件送达，再刷新对账页。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-18-audit.png" data-desc-position="bottom"><img alt="① 交易编号与响应相同，② 平台与 Lago 金额一致" src="images/guide/5-18-audit.png"></a></p>
-<h2 id="510-lago">5.10　在 Lago 核对当期用量和赠额<a class="headerlink" href="#510-lago" title="Permanent link">¶</a></h2>
+<h2 id="510-lago">5.10　在 Lago 核对当期用量<a class="headerlink" href="#510-lago" title="Permanent link">¶</a></h2>
 <ol>
 <li>用独立的计费管理员账号登录 <a href="http://localhost:8091/login">Lago</a>。在 <strong>Customers</strong> 搜索第 5.2 节的<a href="images/guide/5-19-search.png">个人账户标识</a>，点 <code>user_c</code>。</li>
 <li>在 <strong>Overview → Subscriptions</strong> 打开<a href="images/guide/5-20-sub.png">状态为 Active 的人民币订阅</a>。确认套餐代码为 <code>api-cny-v1</code>，<strong>Subscription external_id</strong> 与个人账户标识一致。</li>
@@ -1256,9 +1283,7 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-21-plan.png" data-desc-position="bottom"><img alt="① 人民币套餐代码，② 订阅外部标识，③ Usage 入口" src="images/guide/5-21-plan.png"></a></p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-22-usage.png" data-desc-position="bottom"><img alt="① 当期费用 CN¥0.01，② api_cost_cents 为 1 个计量单位" src="images/guide/5-22-usage.png"></a></p>
 <p>这里的 <strong>1 个单位表示人民币 1 分</strong>。本次只有一笔成功调用，所以当期累计费用与单笔结算金额相同。页面上方的 <strong>Unlock Progressive billing</strong> 是功能展示区，核对费用时只读当期用量表。</p>
-<p>返回客户详情，打开 <a href="images/guide/5-24-wallet.png">Wallets → 人民币余额</a>，点 <strong>Transactions</strong>。本次可查到一笔 <strong>Credit offered</strong>，金额为 <strong>+1 credit</strong>。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-25-credit.png" data-desc-position="bottom"><img alt="① 钱包余额为 1 个积分，② 赠送交易为 1 个积分" src="images/guide/5-25-credit.png"></a></p>
-<p><strong>为什么钱包仍有 ¥1.00？</strong> YQ Dev 在调用时实时扣减可用额度。Lago 此时已收到 ¥0.01 用量，钱包按账期出账抵扣。本次核对截至计量入账，尚未验证月末出账。</p>
+<p>查看当前账期的实扣和余额，请按<a href="billing.html">用量与资金对账</a>核对 Blnk 交易。</p>
 <h2 id="511">5.11　重试会重复扣费吗<a class="headerlink" href="#511" title="Permanent link">¶</a></h2>
 <p>保留相同的应用、API、请求体和 <code>Idempotency-Key</code>，只重发第 5.7 节中的 <code>curl</code> 请求。不要再次执行 <code>REQUEST_ID=$(uuidgen)</code>。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-23-retry.png" data-desc-position="bottom"><img alt="① 重试沿用 REQUEST_ID，② 返回与第一次成功调用相同的交易编号" src="images/guide/5-23-retry.png"></a></p>
@@ -1299,7 +1324,7 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
       <nav class="md-footer__inner md-grid" aria-label="页脚">
         
           
-          <a href="billing.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 04 · Lago 用量与对账">
+          <a href="billing.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 04 · 用量与资金对账">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -1309,11 +1334,27 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
                 上一页
               </span>
               <div class="md-ellipsis">
-                04 · Lago 用量与对账
+                04 · 用量与资金对账
               </div>
             </div>
           </a>
         
+        
+          
+          <a href="onboarding.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 06 · 服务接入与权限验收">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                06 · 服务接入与权限验收
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
         
       </nav>
     
