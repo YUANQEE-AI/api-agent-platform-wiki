@@ -15,9 +15,9 @@
 | 字段 | 三页 OCR 示例 | 用途 |
 |----|----|----|
 | `transaction_id` | 原调用的 `run_id` | 投递重试和账务对账共用这个编号。 |
-| `external_subscription_id` | `partner-a` | 定位计费订阅。原型用客户编号创建同名订阅。 |
-| `timestamp` 与 `code` | 结算时间戳和 `api_cost_cents` | 确定账期和计量指标。 |
-| `properties` | `units=3`，`cost_cents=6`，`price_version=v1` | Lago 直接累计美分金额。页数和价格版本用于复核。 |
+| `external_subscription_id` | 账户对应的 Lago 订阅标识 | 定位计费订阅。内部和外部账户各自订阅对应套餐。 |
+| `timestamp` 与 `code` | 调用时间和 `yq_ocr` | 确定账期和计量指标。 |
+| `properties` | `units=3`，`unit=页`，`product=ocr` | Lago 按套餐价格累计原始用量。费用由套餐计算。 |
 
 ## 账本有记录，Lago 中找不到怎么办
 

@@ -354,6 +354,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      当前运行状态
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#11" class="md-nav__link">
     <span class="md-ellipsis">
       1.1 平台组成
@@ -436,7 +445,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       正式接入前的工程边界
     </span>
@@ -919,6 +928,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      当前运行状态
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#11" class="md-nav__link">
     <span class="md-ellipsis">
       1.1 平台组成
@@ -1001,7 +1019,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       正式接入前的工程边界
     </span>
@@ -1040,7 +1058,7 @@
 
 
 <h1 id="api-agent">企业 API 与 Agent 服务平台总体设计<a class="headerlink" href="#api-agent" title="Permanent link">¶</a></h1>
-<p>企业通过同一套平台向内部应用和外部应用开放 HTTP 服务与 Agent。产品团队也可以自行运行内部应用，以登录用户的个人钱包支付该应用产生的费用。两种接入方式共用身份、网关、计价与资金账本。</p>
+<p>企业通过同一套平台向内部应用和外部应用开放 HTTP 服务与 Agent。内部应用使用专用技术账户和内部套餐，外部应用使用应用所有者的外部账户。两类应用共用身份、网关、服务绑定、计量和审计链路，资金处理只用于外部预付费账户。</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/current-platform.svg" data-desc-position="bottom"><img alt="本机部署结构。调用方经 Gravitee 接入，YQ Dev 连接服务执行端、Lago 和 Blnk。" src="images/current-platform.svg"></a></p>
 <table>
 <thead>
@@ -1056,7 +1074,7 @@
 <td>调用已发布的 HTTP 服务或 Agent</td>
 <td>Gravitee 订阅密钥，<code>/v1/{product}</code></td>
 <td>YQ Dev 转发给 HTTP 后端或 kagent</td>
-<td>应用在 Gravitee 的主所有者</td>
+<td>外部应用由主所有者承担，内部应用使用内部套餐</td>
 </tr>
 <tr>
 <td>给内部产品自己的任务收费</td>
@@ -1066,8 +1084,19 @@
 </tr>
 </tbody>
 </table>
-<p><strong>本机部署。</strong> Keycloak、Gravitee、YQ Dev、Lago 和 Blnk 运行在 Docker Compose，kagent 的 Agent 运行在 Kubernetes。Gravitee 门户供开发者管理应用和订阅。YQ Dev 运营台供运营人员维护跨系统关联、处理异常，个人费用中心供用户查账。试点 A、B 是两个收费接口的测试客户端。</p>
+<p><strong>本机部署。</strong> Keycloak、Gravitee、YQ Dev、Lago 和 Blnk 运行在 Docker Compose，kagent 的 Agent 运行在 Kubernetes。Gravitee 门户供开发者管理应用和订阅。YQ Dev 运营台供运营人员维护跨系统关联、处理异常，个人费用中心供用户查账。内部调用通过 <code>internal-v1</code> 验证用量链路，外部预付费接口保留为后续能力。</p>
 <p><a href="#developer-experience">开发者入口与界面统一决策</a>　｜　<a href="login.html">操作笔记 · 登录账号与权限</a>　｜　<a href="first-call.html">完整实操 · 从创建用户到首次调用与对账</a></p>
+<h2 id="_1">当前运行状态<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>本节记录 2026 年 12 月 24 日的本机试用状态。运行数量、内存和累计用量属于该时点的快照。</p>
+<ul>
+<li>Docker Desktop 与 kind 本机环境已启动，YQ Dev、Gravitee、Keycloak、Lago 和 Blnk 入口可访问。</li>
+<li>kagent Agent、<code>yuanqee-customer-agent</code> 和 3 个 MCP Server 已就绪。</li>
+<li>已验证 API Key 鉴权、幂等重放与冲突检测、并发请求、真实 Tesseract OCR、普通 HTTP 服务以及 Agent + MCP 调用。</li>
+<li>当前内部技术账户包括 <code>robotdog-internel</code>。<code>xiaoyulong</code> 作为开发者账户保留，<code>admin</code> 用于平台运营。</li>
+<li><code>internal-v1</code> 为内部套餐。当前单价为零，调用不检查 Blnk 余额，不创建冻结和资金扣款流水，但仍保存调用记录、审计和 Lago 用量事件。</li>
+<li>Lago 短暂不可用时，内部账户在缓存有效的宽限期内可以继续调用。用量进入 outbox，Lago 恢复后自动补报。缓存超过约 10 分钟后，新调用会暂停。</li>
+</ul>
+<p>外部预付费链路、真实充值、Blnk 预扣和实扣已经保留并完成隔离验证，当前没有作为内部套餐的实际资金路径。当前部署是单机试用环境，尚未验证生产高可用、容量指标、跨实例并发和完整灾备恢复。</p>
 <h2 id="11">1.1 平台组成<a class="headerlink" href="#11" title="Permanent link">¶</a></h2>
 <p>平台通过 Keycloak 管理用户登录。应用调用、服务执行与计费由以下组件协作完成。</p>
 <table>
@@ -1094,9 +1123,9 @@
 </tr>
 <tr>
 <td>YQ Dev 业务适配服务</td>
-<td>资源关联、服务调用、收费单和跨系统对账</td>
-<td>应用编号、路由、消费授权、业务结果或实际用量</td>
-<td>业务结果或收费单状态、发往 Lago 的用量、发往 Blnk 的资金指令</td>
+<td>资源关联、服务调用、内部套餐处理、收费单和跨系统对账</td>
+<td>应用编号、路由、订阅、账户、业务结果或实际用量</td>
+<td>业务结果、调用记录、发往 Lago 的用量，以及外部套餐的 Blnk 资金指令</td>
 </tr>
 <tr>
 <td>kagent</td>
@@ -1133,18 +1162,18 @@
 <tr>
 <td><strong>内部应用</strong></td>
 <td>本企业自有的应用</td>
-<td>由企业内部团队登记，按应用授予所需权限。</td>
+<td>由企业内部团队登记，按应用授予所需权限，使用内部技术账户和内部套餐。</td>
 </tr>
 <tr>
 <td><strong>外部应用</strong></td>
 <td>第三方或外部客户自有的应用</td>
-<td>按应用订阅对该第三方或客户开放的产品。</td>
+<td>按应用订阅对该第三方或客户开放的产品，使用外部预付费账户。</td>
 </tr>
 </tbody>
 </table>
-<p>两类应用共用同一网关。当前按人扣费。YQ Dev 为每位业务用户开通一个<a href="customers.html">个人账户</a>，自动将应用关联到 Gravitee 主所有者的账户。同一用户的多个应用共用余额，各自订阅 API。应用默认归为外部应用。运营人员按应用确认内部资格。用户的管理权限不改变应用的访问范围。</p>
+<p>两类应用共用同一网关。外部应用由 YQ Dev 将应用关联到 Gravitee 主所有者的个人账户，同一用户的多个外部应用共用余额。内部应用使用专用技术账户，并订阅 <code>internal-v1</code>。应用默认归为外部应用，运营人员按应用确认内部资格。用户的管理权限不改变应用的访问范围。</p>
 <h2 id="13">1.3 服务接入<a class="headerlink" href="#13" title="Permanent link">¶</a></h2>
-<p><strong>普通 HTTP API</strong>。已有服务保留原来的运行环境。应用向网关发送 HTTP 请求，业务适配服务按产品路径调用后端。前四类操作均可直接执行。<a href="integration.html#http-api">调用时序</a></p>
+<p><strong>普通 HTTP API</strong>。已有服务保留原来的运行环境。应用向网关发送 HTTP 请求，业务适配服务按产品路径调用后端。<a href="integration.html#http-api">调用时序</a></p>
 <p><strong>Agent 接入</strong>。开发者在 kagent 中配置助手。开发者选择运行框架和模型，指定提示词、技能与工具。Kubernetes 运行助手实例。助手可以通过工具调用已授权的服务接口。平台再将助手的任务接口发布为独立产品。</p>
 <p>内部产品自行执行任务时，可仅接入<a href="scenarios.html#billing-v1">统一收费接口</a>。产品团队负责保存用户确认、业务订单和执行结果。YQ Dev 保存与收费相关的记录，通过同一收费单号核对 Lago 用量和 Blnk 交易。</p>
 <h2 id="14-http-api">1.4 普通 HTTP API 调用设计<a class="headerlink" href="#14-http-api" title="Permanent link">¶</a></h2>
@@ -1159,7 +1188,7 @@
 </code></pre></div>
 <p>业务适配服务使用独立的后端凭据调用 HTTP 后端。调用方的订阅密钥不会转发给后端。后端的 HTTP 状态码必须映射为产品契约规定的业务状态。应用只接收网关返回的统一响应。</p>
 <h2 id="15-agent-api">1.5 Agent API 调用设计<a class="headerlink" href="#15-agent-api" title="Permanent link">¶</a></h2>
-<p>Agent API 对外仍是 HTTP。业务适配服务作为 A2A 客户端，用 <code>SendMessage</code> 向 kagent 的 Agent 运行时提交任务。Agent 运行时负责组织模型推理、工具调用、技能、插件和子 Agent。工具可以通过 MCP 接入，也可以由运行时或自定义 Agent 以其他方式提供。A2A、模型调用和 MCP 是平台内部协议。本机提供两个独立示例。工具调用使用确定性测试模型，中文摘要使用本机 Qwen 推理。<a href="onboarding.html">查看两种服务的接入和验收</a></p>
+<p>Agent API 对外仍是 HTTP。业务适配服务作为 A2A 客户端，用 <code>SendMessage</code> 向 kagent 的 Agent 运行时提交任务。Agent 运行时负责组织模型推理、工具调用、技能、插件和子 Agent。工具可以通过 MCP 接入，也可以由运行时或自定义 Agent 以其他方式提供。A2A、模型调用和 MCP 是平台内部协议。本机 Agent 使用 <code>Qwen4-35B-A3B</code>，并连接三个 MCP 工具。<a href="onboarding.html">查看服务接入和验收</a></p>
 <table>
 <thead>
 <tr>
@@ -1188,11 +1217,11 @@
 <ol>
 <li><strong>发布产品。</strong> 管理员在 Gravitee 配置路由和订阅计划，在 YQ Dev 绑定执行端和 Lago 指标。试运行通过后，确认绑定并回到 Gravitee 发布 API。开发者在门户登记应用、订阅产品并取得订阅密钥。</li>
 <li><strong>核对权限。</strong> Gravitee 验证密钥与产品订阅，传递应用编号。YQ Dev 核对应用归属、服务绑定和个人账户状态。</li>
-<li><strong>执行请求。</strong> 业务适配服务识别重复请求。首次调用按产品规则预留额度，再调用对应后端。后端负责检查具体资源的访问权。</li>
+<li><strong>执行请求。</strong> 业务适配服务识别重复请求。外部套餐首次调用按产品规则预留额度，内部套餐直接执行，再调用对应后端。后端负责检查具体资源的访问权。</li>
 <li><strong>返回结果。</strong> YQ Dev 保存结果和待发送的用量事件，返回调用编号、结果和预估费用。明确失败时释放冻结。相同请求重试时返回已保存的结果。</li>
 </ol>
 <h2 id="17">1.7 计量与对账<a class="headerlink" href="#17" title="Permanent link">¶</a></h2>
-<p>YQ Dev 按用量上限请求 Blnk 冻结资金。调用成功后，YQ Dev 把原始用量发给 Lago，核对账期累计费用后通知 Blnk 扣除增量、释放余款。调用记录显示预估费用，钱包交易显示实扣金额。<a href="billing.html">查看对账步骤</a></p>
+<p>所有服务都由 YQ Dev 根据服务绑定读取原始用量，并以调用编号向 Lago 投递事件。Lago 按订阅套餐汇总用量。外部预付费套餐还会在执行前向 Blnk 申请冻结，成功后按实际用量扣款并释放余款。内部套餐跳过 Blnk 资金动作，费用为零时仍保留调用记录、审计、用量事件和补报队列。<a href="billing.html">查看对账步骤</a></p>
 <p><a href="integration.html">组件接口与时序</a> · <a href="#unified-charging">内部应用统一收费决策</a></p>
 <h2 id="developer-experience">1.8 开发者入口与界面统一<a class="headerlink" href="#developer-experience" title="Permanent link">¶</a></h2>
 <p><strong>设计决策 · 2026 年 12 月 23 日</strong>　以 Gravitee 开发者门户作为日常入口。开发者使用一个 Keycloak 身份，管理应用、查看费用和维护个人资料。各系统继续独立部署，分别校验权限。</p>
@@ -1233,11 +1262,11 @@
 <p>共用视觉规范和登录身份，可以保留各组件的升级路径，减少团队重复开发用户、订阅和账务页面的工作。优先使用主题和导航配置，确有缺口时再评估前端组件改动。</p>
 <p><strong>当前部署与后续验收</strong></p>
 <p>本机已验证单点登录。开发者在同一浏览器登录门户后，打开<a href="http://localhost:18090/sso/billing">费用中心</a>会进入 YQ Dev「我的账户」。Keycloak 会话有效时无需再次输入密码。<a href="login.html#developer-entry">本机操作步骤</a></p>
-<p>门户菜单、统一样式、示例域名和跨系统退出均待实施。验收时应能从门户进入两个个人页面并返回，切换账号后只显示新用户的数据。全局退出后，再访问任一受保护页面都应要求重新认证。微信充值单独验收，当前未开放。</p>
+<p>门户菜单和统一样式仍需后续统一。跨系统退出目前存在 Gravitee <code>id_token_hint</code> 问题。切换账号时使用不同浏览器配置文件。微信充值和外部真实支付当前未开放。</p>
 <h2 id="unified-charging">1.9 内部应用统一收费<a class="headerlink" href="#unified-charging" title="Permanent link">¶</a></h2>
 <p><strong>后端接入。</strong> 产品后端通过 <code>/billing/v1</code> 报价、创建收费单、回报用量或取消订单。同一用户在多个应用共用一个个人钱包。用户在产品内确认最高费用。若创建响应丢失，原应用可以按业务订单号查询已有收费单。当前本机验证使用演示余额。</p>
-<p><a href="billing.html#charging-trial">体验两个应用共用钱包</a> · <a href="scenarios.html#billing-v1">查看收费接口</a> · <a href="http://localhost:18090/#/charging">管理收费项和订单</a></p>
-<p><strong>谁付费</strong>　现有 HTTP 和 Agent API 继续由应用主所有者付费。新接口由登录用户授权后从本人账户扣款。每个收费项预先确定付款规则，缺少授权时拒绝扣款。接入新接口不改变原有调用方式、账户、订阅和历史交易。</p>
+<p><a href="billing.html#external-prepaid">查看外部预付费流程</a> · <a href="scenarios.html#billing-v1">查看收费接口</a> · <a href="http://localhost:18090/#/charging">管理收费项和订单</a></p>
+<p><strong>谁付费</strong>　外部 HTTP 和 Agent API 由应用主所有者的外部账户承担。内部应用使用内部套餐，不从个人账户扣款。新接口由登录用户授权后从本人账户扣款。每个收费项预先确定付款规则，缺少授权时拒绝扣款。</p>
 <p><strong>何时扣款</strong>　参考在线计费系统（OCS）的两种收费模式。YQ Dev 提供自有 REST 接口，不引入 Diameter 协议。</p>
 <table>
 <thead>
@@ -1261,9 +1290,9 @@
 </tbody>
 </table>
 <p><strong>授权范围</strong>　仅对获批的内部应用开放预留后结算。Gravitee 校验应用订阅，Keycloak 提供用户身份。用户在应用中确认最高费用，由应用后端保存确认记录。YQ Dev 核对确认编号、用户、应用、报价和金额上限。平台依赖内部应用如实记录用户意愿，未开放第三方代扣。</p>
-<p><strong>结算范围</strong>　试点支持整数用量和以人民币分表示的固定单价。Lago 汇总用量与费用，YQ Dev 核对后逐单通知 Blnk 扣款和释放余款。15 分钟内未确认业务结果的订单保留冻结，进入运营待核实列表。追加预留、退款与冲正暂未开放。</p>
+<p><strong>结算范围</strong>　外部预付费试点支持整数用量和以人民币分表示的固定单价。Lago 汇总用量与费用，YQ Dev 核对后逐单通知 Blnk 扣款和释放余款。内部套餐跳过资金动作。15 分钟内未确认外部业务结果的订单保留冻结，进入运营待核实列表。追加预留、退款与冲正暂未开放。</p>
 <p>设计依据见 <a href="https://www.rfc-editor.org/rfc/rfc8506.html#section-4">RFC 8506 第 4 节</a>。消费授权的设计参考 <a href="https://www.rfc-editor.org/rfc/rfc9396.html#section-1">RFC 9396 第 1 节</a>。</p>
-<h3 id="_1">正式接入前的工程边界<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
+<h3 id="_2">正式接入前的工程边界<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
 <ul>
 <li><strong>业务恢复。</strong> 测试客户端只保存用户确认等记录，登录会话与正在显示的订单保存在进程内。正式产品应先持久化业务单号，在 <code>reserved</code> 后启动任务，保存可核实的业务结果。进程重启后先按业务单号查单，再根据持久化结果回报。结果不明进入人工核实。</li>
 <li><strong>运行方式。</strong> 当前 FastAPI 单进程使用 SQLite 和进程内账户锁。用量投递、费用核对和目录同步由同进程的后台线程执行。单实例可以继续用于内部接入验证。部署多个写实例前，需要验证跨进程并发控制、后台任务独占领取与故障接管。</li>
@@ -1275,7 +1304,8 @@
 <li><strong>套餐由 Lago 管理。</strong> 每个账户的 Lago 订阅指向一个套餐。外部账户订阅 <code>api-cny-v1</code>，内部账户订阅 <code>internal-v1</code>。两套套餐复用同一组 <code>yq_*</code> 计量指标，内部套餐当前单价为零、无月费。</li>
 <li><strong>结算方式由 YQ Dev 按订阅判断。</strong> 适配层读取账户订阅的套餐代码。外部套餐继续执行余额检查、预留、扣款和释放；内部套餐跳过 Blnk 资金动作，仍创建调用记录、保存结果、投递 Lago 用量并保留审计。</li>
 <li><strong>不改开源框架。</strong> Lago 负责套餐、定价与用量汇总，Blnk 负责外部用户的资金账本，Gravitee 与 Keycloak 的职责不变。改动仅在 YQ Dev 适配层。</li>
-<li><strong>不做临时增额。</strong> 首期不提供管理员赠额或一次性加额入口。内部应用如需成本分摊，后续调整 <code>internal-v1</code> 的单价为内部核算价即可；如需限量，再增加配额。</li>
+<li><strong>当前核算范围。</strong> <code>internal-v1</code> 当前用于内部试用，能够统计调用次数和用量事件，费用为零。需要内部成本分摊时，再将内部套餐调整为内部核算价，并增加应用级配额和告警。</li>
+<li><strong>不做临时增额。</strong> 内部应用不依赖管理员赠额运行。外部预付费账户的真实充值和运营赠额入口仍未开放。</li>
 </ul>
 
 

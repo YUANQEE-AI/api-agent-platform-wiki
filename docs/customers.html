@@ -707,7 +707,7 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      开发者查看余额
+      外部账户
     </span>
   </a>
   
@@ -716,7 +716,7 @@
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      运营人员核对归属
+      内部技术账户
     </span>
   </a>
   
@@ -725,7 +725,7 @@
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      核对余额
+      运营人员核对应用归属
     </span>
   </a>
   
@@ -845,7 +845,7 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      开发者查看余额
+      外部账户
     </span>
   </a>
   
@@ -854,7 +854,7 @@
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      运营人员核对归属
+      内部技术账户
     </span>
   </a>
   
@@ -863,7 +863,7 @@
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      核对余额
+      运营人员核对应用归属
     </span>
   </a>
   
@@ -885,10 +885,11 @@
 
 
 
-<h1 id="03">03　个人账户与额度<a class="headerlink" href="#03" title="Permanent link">¶</a></h1>
-<p><strong>一人一个人民币扣费账户。</strong> 应用自动使用 Gravitee 主所有者的余额。每个应用单独订阅 API，同一用户的多个应用共用余额。</p>
-<h2 id="_1">开发者查看余额<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>在<a href="http://localhost:18085/user/login">开发者门户</a>选择 Keycloak 登录，再打开<a href="http://localhost:18090/sso/billing">个人费用中心</a>。YQ Dev「我的账户」按当前登录身份显示本人数据。账号资料与密码在 <a href="http://localhost:18091/realms/yq-dev/account/">Keycloak 账号中心</a>维护。</p>
+<h1 id="03">03　账户、额度与内部套餐<a class="headerlink" href="#03" title="Permanent link">¶</a></h1>
+<p>平台根据应用绑定决定费用归属。外部应用使用外部预付费账户，内部技术应用使用专用技术账户和 <code>internal-v1</code> 内部套餐。</p>
+<h2 id="_1">外部账户<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>外部账户使用 <code>api-cny-v1</code> 套餐。调用前 YQ Dev 根据 Lago 价格检查可用余额，必要时请求 Blnk 冻结资金。调用完成后按实际用量结算并释放余款。</p>
+<p>在 <a href="http://localhost:18090/sso/billing">YQ Dev 个人费用中心</a>可以查看：</p>
 <table>
 <thead>
 <tr>
@@ -907,27 +908,43 @@
 </tr>
 <tr>
 <td>Lago 本期用量费用</td>
-<td>套餐计算的本期累计用量费用</td>
+<td>当前订阅按用量汇总的费用</td>
 </tr>
 <tr>
 <td>本期 Blnk 用量实扣</td>
-<td>本期已经从 Blnk 钱包扣除的用量费用</td>
+<td>已从 Blnk 钱包扣除的用量费用</td>
 </tr>
 </tbody>
 </table>
-<p>在「最近调用」按应用名、API 路径或交易编号搜索，也可按状态筛选。每页 20 条。展开记录核对 HTTP 状态、预留金额、数量、单价和错误原因。<a href="onboarding.html">查看查询示例</a></p>
-<p>「钱包交易」显示最近 20 笔入账和扣款。调用明细中的费用是预估值。微信充值尚未开放。</p>
-<h2 id="_2">运营人员核对归属<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
-<p>打开<a href="http://localhost:18090/#/bindings">应用绑定</a>，搜索登录名，点击「查看归属」。核对应用 ID、主所有者邮箱、个人账户和有效订阅。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-15-ownership.png" data-desc-position="bottom"><img alt="应用 ID、个人账户与有效订阅" src="images/guide/5-15-ownership.png"></a></p>
+<p>当前本机未开放微信充值和自助赠额。外部账户余额为零时，收费调用返回 <code>402 insufficient_balance</code>。</p>
+<h2 id="_2">内部技术账户<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p><code>robotdog-internel</code> 是内部技术账户。它使用 <code>internal-v1</code> 订阅，当前套餐单价为零。</p>
+<p>内部调用仍然会：</p>
 <ul>
-<li>创建或转让应用后，通常等 5 至 10 秒再刷新。转让前暂停调用，确认新账户后再恢复。余额和历史费用留在原账户。</li>
-<li>在 Keycloak 停用用户或将其移出两个业务组后，同步会阻止该用户名下应用的新调用。恢复用户后，运营人员手动暂停的账户仍需手动启用。</li>
-<li>如果目录超过 30 秒未更新，服务暂停受影响的新调用。遇到归属同步提示，先核对主所有者和账号状态。</li>
+<li>经过 Gravitee API Key 鉴权；</li>
+<li>经过 YQ Dev 应用归属和服务权限检查；</li>
+<li>生成调用记录和审计记录；</li>
+<li>向 Lago 投递 <code>yq_*</code> 用量事件；</li>
+<li>在 Lago 暂时不可用时进入 outbox，恢复后自动补报。</li>
 </ul>
-<h2 id="_3">核对余额<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<p>在<a href="http://localhost:18090/#/accounts">账户与额度</a>选择用户，点「查看账户」。核对钱包 ID、冻结额度和同步时间，再打开「Blnk 钱包交易」查看资金流水。</p>
-<p>新账户余额为零。本机没有自助充值或赠额入口。试用收费 API 可使用已有余额的演示账户 <code>user_c</code>。余额不足时请求返回 <code>402 insufficient_balance</code>，无需重新申请密钥。</p>
+<p>内部调用不会：</p>
+<ul>
+<li>检查 Blnk 可用余额；</li>
+<li>创建资金冻结；</li>
+<li>产生 Blnk 扣款流水。</li>
+</ul>
+<p>当前内部套餐用于内部试用和用量留痕。需要成本分摊时，再为 <code>internal-v1</code> 配置内部核算价格，并增加应用级配额和告警。</p>
+<h2 id="_3">运营人员核对应用归属<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>打开 <a href="http://localhost:18090/#/bindings">YQ Dev 应用绑定</a>，搜索应用名称，核对：</p>
+<ul>
+<li>Gravitee Application ID；</li>
+<li>主所有者；</li>
+<li>应用类型；</li>
+<li>绑定账户；</li>
+<li>有效 API 订阅；</li>
+<li>Lago 套餐。</li>
+</ul>
+<p>创建或转让应用后等待目录同步完成。账户归属同步异常时，平台会暂停受影响应用的新调用。</p>
 <p><a href="billing.html">下一篇　用量与资金对账</a></p>
 
 

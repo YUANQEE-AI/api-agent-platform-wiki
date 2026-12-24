@@ -661,7 +661,7 @@
         <li class="md-nav__item">
   <a href="#developer-entry" class="md-nav__link">
     <span class="md-ellipsis">
-      开发者从哪里进入
+      开发者入口
     </span>
   </a>
   
@@ -670,7 +670,7 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      登录名与显示名
+      当前账号
     </span>
   </a>
   
@@ -679,7 +679,7 @@
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      选择入口
+      入口和权限
     </span>
   </a>
   
@@ -688,7 +688,7 @@
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      创建用户和分配权限
+      创建开发者账号
     </span>
   </a>
   
@@ -854,7 +854,7 @@
         <li class="md-nav__item">
   <a href="#developer-entry" class="md-nav__link">
     <span class="md-ellipsis">
-      开发者从哪里进入
+      开发者入口
     </span>
   </a>
   
@@ -863,7 +863,7 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      登录名与显示名
+      当前账号
     </span>
   </a>
   
@@ -872,7 +872,7 @@
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      选择入口
+      入口和权限
     </span>
   </a>
   
@@ -881,7 +881,7 @@
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      创建用户和分配权限
+      创建开发者账号
     </span>
   </a>
   
@@ -904,57 +904,47 @@
 
 
 <h1 id="01">01　登录账号与权限<a class="headerlink" href="#01" title="Permanent link">¶</a></h1>
-<h2 id="developer-entry">开发者从哪里进入<a class="headerlink" href="#developer-entry" title="Permanent link">¶</a></h2>
+<h2 id="developer-entry">开发者入口<a class="headerlink" href="#developer-entry" title="Permanent link">¶</a></h2>
 <ol>
-<li>打开 <a href="http://localhost:18085/user/login">Gravitee 开发者门户</a>，选择 <strong>Keycloak</strong>。用 <code>user_c</code> 登录，在 <strong>Applications</strong> 查看应用和订阅。</li>
-<li>同一浏览器打开<a href="http://localhost:18090/sso/billing">个人费用中心</a>。Keycloak 会话有效时，系统直接进入 YQ Dev「我的账户」。在「最近调用」搜索 <strong>YQ First Call</strong>。</li>
-<li>需要修改密码或查看登录会话时，打开 <a href="http://localhost:18091/realms/yq-dev/account/">Keycloak 账号中心</a>。</li>
+<li>打开 <a href="http://localhost:18085/user/login">Gravitee 开发者门户</a>，选择 <strong>Keycloak</strong> 登录。</li>
+<li>在门户中打开 <strong>Applications</strong>，查看应用、订阅和 API Key。</li>
+<li>同一浏览器打开 <a href="http://localhost:18090/sso/billing">YQ Dev 个人费用中心</a>。Keycloak 会话有效时无需再次输入密码。</li>
+<li>修改密码或管理会话时，打开 <a href="http://localhost:18091/realms/yq-dev/account/">Keycloak 账号中心</a>。</li>
 </ol>
-<p>三个入口共用一个身份。当前请使用本页链接。门户菜单和统一退出见<a href="index.html#developer-experience">界面统一决策</a>。退出单个应用后，其他会话可能仍有效。</p>
-<div class="admonition note">
-<p class="admonition-title">本机演示</p>
-<p>本页的 <code>localhost</code> 指运行演示环境的计算机。GitHub Pages 只展示文档。请向演示环境管理员获取密码。切换身份时，请为运营人员和开发者使用不同的浏览器配置文件。</p>
-</div>
-<h2 id="_1">登录名与显示名<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>本页的 <code>localhost</code> 指运行试用环境的计算机。GitHub Pages 只展示文档，不提供这些本地服务。切换 <code>admin</code> 和开发者身份时，请使用不同的浏览器配置文件。</p>
+<h2 id="_1">当前账号<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
 <th>Keycloak 登录名</th>
-<th>Gravitee 显示名</th>
-<th>身份</th>
-<th>名下应用</th>
+<th>组</th>
+<th>用途</th>
+<th>账户与计费</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>admin</code></td>
-<td>admin YQ</td>
-<td>运营人员</td>
-<td>Default application、演示应用 · admin、YQ Dev HTTP 示例</td>
+<td><code>yq-operators</code></td>
+<td>平台运营、应用归属、服务绑定和审计</td>
+<td>运营身份，不作为内部应用的长期扣费主体</td>
 </tr>
 <tr>
-<td><code>user_a</code></td>
-<td>partner-a YQ</td>
-<td>开发者</td>
-<td>Default application、演示应用 · partner-a</td>
+<td><code>robotdog-internel</code></td>
+<td><code>yq-developers</code></td>
+<td>RobotDog 内部技术账号</td>
+<td>订阅 <code>internal-v1</code>，当前零价，不需要余额</td>
 </tr>
 <tr>
-<td><code>user_b</code></td>
-<td>partner-b YQ</td>
-<td>开发者</td>
-<td>演示应用 · partner-b</td>
-</tr>
-<tr>
-<td><code>user_c</code></td>
-<td>user_c YQ</td>
-<td>开发者</td>
-<td>Default application、YQ First Call、YQ 内部应用验收、YQ 外部应用验收</td>
+<td><code>xiaoyulong</code></td>
+<td><code>yq-developers</code></td>
+<td>开发者试用账号</td>
+<td>按当前订阅使用对应账户策略</td>
 </tr>
 </tbody>
 </table>
-<p>登录时填写第一列，注意下划线。Gravitee 的 <strong>Owner</strong> 可能显示姓名或邮箱。看到 <code>partner-a YQ</code> 或 <code>partner-a@sso.api-lab.local</code> 时，用 <code>user_a</code> 登录。看到 <code>partner-b YQ</code> 时，用 <code>user_b</code> 登录。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/1-current-logins.png" data-desc-position="bottom"><img alt="Keycloak Users 页面红框内是实际登录名" src="images/guide/1-current-logins.png"></a></p>
-<h2 id="_2">选择入口<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<p><code>robotdog-internel</code> 保留现有账号名称中的 <code>internel</code> 拼写。<code>kc-admin</code> 属于 Keycloak <code>master</code> 管理域，不是 YQ Dev 业务账户。</p>
+<h2 id="_2">入口和权限<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -965,47 +955,47 @@
 </thead>
 <tbody>
 <tr>
-<td>管理用户与组</td>
+<td>管理用户、组和角色</td>
 <td><a href="http://localhost:18091/admin/master/console/#/yq-dev/users">Keycloak</a></td>
-<td><code>kc-admin</code> 登录 master，切换到 yq-dev</td>
+<td><code>kc-admin</code> 登录 <code>master</code>，切换到 <code>yq-dev</code></td>
 </tr>
 <tr>
 <td>创建应用、订阅 API、取得密钥</td>
 <td><a href="http://localhost:18085/user/login">开发者门户</a></td>
-<td>选择 Keycloak，用开发者账号登录</td>
+<td><code>robotdog-internel</code> 或 <code>xiaoyulong</code></td>
 </tr>
 <tr>
-<td>查看余额、钱包交易与最近调用</td>
-<td><a href="http://localhost:18090/sso/billing">个人费用中心</a></td>
-<td>开发者和运营人员均进入本人的「我的账户」</td>
+<td>查看个人调用和账户信息</td>
+<td><a href="http://localhost:18090/sso/billing">YQ Dev 个人费用中心</a></td>
+<td>当前开发者身份</td>
 </tr>
 <tr>
 <td>管理 API 和访问计划</td>
 <td><a href="http://localhost:18084/">Gravitee 控制台</a></td>
-<td>选 Keycloak，用 <code>admin</code> 登录</td>
+<td><code>admin</code> 通过 Keycloak 登录</td>
 </tr>
 <tr>
-<td>核对归属、额度和用量</td>
-<td><a href="http://localhost:18090/#/accounts">YQ Dev</a></td>
+<td>核对归属、服务绑定和用量</td>
+<td><a href="http://localhost:18090/#/bindings">YQ Dev 运营台</a></td>
 <td><code>admin</code></td>
 </tr>
 <tr>
-<td>管理套餐、核对用量和账单</td>
+<td>管理套餐和核对 Lago 用量</td>
 <td><a href="http://localhost:8091/login">Lago</a></td>
 <td>独立计费管理员账号</td>
 </tr>
 </tbody>
 </table>
-<p>Gravitee 控制台的本地表单只供应急管理员使用。Keycloak 身份管理员和 Gravitee 应急管理员均无业务扣费账户。</p>
-<h2 id="_3">创建用户和分配权限<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>Gravitee 的本地应急管理员只用于 Keycloak 故障时恢复管理。日常业务用户统一使用 Keycloak 登录。Gravitee 门户退出目前仍有 <code>id_token_hint</code> 问题，切换身份时使用不同浏览器配置文件。</p>
+<h2 id="_3">创建开发者账号<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ol>
-<li>在 <strong>yq-dev → Users → Add user</strong> 填写用户名、姓名和邮箱。</li>
-<li>在 <strong>Groups → Join Groups</strong> 选择一个组。<code>yq-developers</code> 允许开发者管理自己的应用、查看余额，<code>yq-operators</code> 另有平台运营权限。</li>
-<li>保存后，在 <strong>Credentials → Set password</strong> 设置密码，确认用户已启用。</li>
-<li>在<a href="http://localhost:18090/#/accounts">账户与额度</a>按登录名查询。系统自动开通个人账户、Lago 客户与订阅、Blnk 钱包。</li>
+<li>用 <code>kc-admin</code> 登录 Keycloak，切换到 <code>yq-dev</code>。</li>
+<li>进入 <strong>Users → Add user</strong>，填写用户名、姓名和邮箱。</li>
+<li>在 <strong>Groups → Join Groups</strong> 中加入 <code>yq-developers</code>。需要运营权限时加入 <code>yq-operators</code>。</li>
+<li>在 <strong>Credentials → Set password</strong> 设置密码并关闭 <strong>Temporary</strong>。</li>
+<li>用 <code>admin</code> 打开 <a href="http://localhost:18090/#/accounts">YQ Dev 账户与额度</a>，确认账号已经同步。</li>
 </ol>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/5-03-group.png" data-desc-position="bottom"><img alt="在 Keycloak 选择开发者组并加入" src="images/guide/5-03-group.png"></a></p>
-<p>改名后，用户 ID 和余额不变。删除后重建同名用户会产生新的用户 ID 和个人账户。</p>
+<p>系统按 Keycloak 用户 ID 自动建立 YQ Dev 账户、Lago 客户和订阅。删除后重建同名用户会产生新的用户 ID 和账户。</p>
 <p><a href="apps.html">下一篇　应用与 API 订阅</a></p>
 
 

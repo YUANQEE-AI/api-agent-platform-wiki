@@ -73,7 +73,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#06-http-agent" class="md-skip">
+        <a href="#06" class="md-skip">
           跳转至
         </a>
       
@@ -772,9 +772,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      已发布服务
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#61" class="md-nav__link">
     <span class="md-ellipsis">
-      6.1 准备执行端和入口
+      6.1 服务绑定的配置
     </span>
   </a>
   
@@ -783,7 +792,7 @@
         <li class="md-nav__item">
   <a href="#62" class="md-nav__link">
     <span class="md-ellipsis">
-      6.2 绑定执行目标和计量指标
+      6.2 运行检查
     </span>
   </a>
   
@@ -792,7 +801,7 @@
         <li class="md-nav__item">
   <a href="#63" class="md-nav__link">
     <span class="md-ellipsis">
-      6.3 试运行，再发布
+      6.3 内部应用验收
     </span>
   </a>
   
@@ -801,16 +810,16 @@
         <li class="md-nav__item">
   <a href="#64" class="md-nav__link">
     <span class="md-ellipsis">
-      6.4 用同一用户的两个应用验证权限
+      6.4 外部应用验收
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#65" class="md-nav__link">
+  <a href="#65-agent-mcp" class="md-nav__link">
     <span class="md-ellipsis">
-      6.5 核对网关返回和用量
+      6.5 Agent 和 MCP 验收
     </span>
   </a>
   
@@ -859,9 +868,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      已发布服务
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#61" class="md-nav__link">
     <span class="md-ellipsis">
-      6.1 准备执行端和入口
+      6.1 服务绑定的配置
     </span>
   </a>
   
@@ -870,7 +888,7 @@
         <li class="md-nav__item">
   <a href="#62" class="md-nav__link">
     <span class="md-ellipsis">
-      6.2 绑定执行目标和计量指标
+      6.2 运行检查
     </span>
   </a>
   
@@ -879,7 +897,7 @@
         <li class="md-nav__item">
   <a href="#63" class="md-nav__link">
     <span class="md-ellipsis">
-      6.3 试运行，再发布
+      6.3 内部应用验收
     </span>
   </a>
   
@@ -888,16 +906,16 @@
         <li class="md-nav__item">
   <a href="#64" class="md-nav__link">
     <span class="md-ellipsis">
-      6.4 用同一用户的两个应用验证权限
+      6.4 外部应用验收
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#65" class="md-nav__link">
+  <a href="#65-agent-mcp" class="md-nav__link">
     <span class="md-ellipsis">
-      6.5 核对网关返回和用量
+      6.5 Agent 和 MCP 验收
     </span>
   </a>
   
@@ -919,170 +937,120 @@
 
 
 
-<h1 id="06-http-agent">06　接入 HTTP 服务和 Agent，验证访问权限与计费<a class="headerlink" href="#06-http-agent" title="Permanent link">¶</a></h1>
-<p>本机已经发布两项服务。<strong>只查看结果</strong>时，用 <code>user_c</code> 打开<a href="http://localhost:18090/#/account">我的账户</a>，搜索 <code>summary</code>，展开成功记录。用 <code>admin</code> 打开<a href="http://localhost:18090/#/bindings">应用绑定</a>，搜索「验收」，查看两个应用的归属。</p>
+<h1 id="06">06　服务接入与权限验收<a class="headerlink" href="#06" title="Permanent link">¶</a></h1>
+<p>当前本机已发布普通 HTTP、OCR 和 Agent 服务。所有服务都通过 Gravitee 暴露，YQ Dev 根据服务绑定选择执行端并关联 Lago 用量指标。</p>
+<h2 id="_1">已发布服务<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
 <th>服务</th>
-<th>实际执行端</th>
-<th>允许调用的应用</th>
-<th>Lago 计价</th>
+<th>执行端</th>
+<th>计量指标</th>
+<th>内部应用</th>
+<th>外部应用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>POST /v1/text-length</code></td>
-<td>HTTP 服务统计文本长度</td>
-<td>已订阅的内部应用</td>
-<td><code>yq_query</code>，¥0.01 / 次</td>
+<td><code>POST /v1/echo</code></td>
+<td>HTTP 示例服务</td>
+<td><code>yq_echo</code>，按次</td>
+<td>可调用</td>
+<td>按订阅和余额</td>
 </tr>
 <tr>
-<td><code>POST /v1/summary</code></td>
-<td>kagent 调用本机 Qwen2.5 1.5B</td>
-<td>所有有效订阅应用</td>
-<td><code>yq_agent</code>，¥0.05 / 次</td>
+<td>OCR 服务</td>
+<td>Tesseract OCR</td>
+<td><code>yq_ocr</code>，按处理页数</td>
+<td>可调用</td>
+<td>按订阅和余额</td>
+</tr>
+<tr>
+<td>Agent 服务</td>
+<td>kagent + <code>Qwen4-35B-A3B</code></td>
+<td><code>yq_agent</code>，按任务次数</td>
+<td>可调用</td>
+<td>按订阅和余额</td>
 </tr>
 </tbody>
 </table>
-<h2 id="61">6.1　准备执行端和入口<a class="headerlink" href="#61" title="Permanent link">¶</a></h2>
-<ol>
-<li>产品团队部署 HTTP 服务，或在 kagent 创建 Agent 并等待就绪。计费管理员在 <a href="http://localhost:8091/login">Lago</a> 的 <code>api-cny-v1</code> 套餐核对计量指标和标准单价。</li>
-<li>管理员在 <a href="http://localhost:18084/">Gravitee</a> 创建 HTTP 代理。入口填 <code>/v1/{标识}</code>，后端填 <code>http://bridge:8100/v1/{标识}</code>，启用 <strong>Strip context path</strong>。配置请求头策略，由网关写入 <code>X-Lab-Application</code>，移除外部凭据和伪造的身份头。</li>
-<li>发布 API Key 计划，暂不启动和发布 API。进入 <a href="http://localhost:18090/#/services">YQ Dev → 服务绑定</a>，点「新增服务绑定」，选择对应的 Gravitee API。查看现有示例时，直接点「编辑」。</li>
-</ol>
-<h2 id="62">6.2　绑定执行目标和计量指标<a class="headerlink" href="#62" title="Permanent link">¶</a></h2>
+<p>Agent 当前连接三个 MCP 工具：<code>list_products</code>、<code>get_product</code> 和 <code>search_yuanqee</code>。Agent 任务由 kagent 组织模型推理和工具调用，调用方仍然通过普通 HTTP API 访问。</p>
+<h2 id="61">6.1 服务绑定的配置<a class="headerlink" href="#61" title="Permanent link">¶</a></h2>
+<p>管理员在 <a href="http://localhost:18090/#/services">YQ Dev 服务绑定</a>中维护以下内容：</p>
 <table>
 <thead>
 <tr>
-<th>表单项</th>
-<th>文本长度统计</th>
-<th>中文摘要</th>
+<th>配置项</th>
+<th>作用</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Gravitee API</td>
+<td>选择应用调用的网关产品</td>
+</tr>
+<tr>
 <td>执行目标</td>
-<td>受信服务地址 <code>http://yq-service-text:8090</code></td>
-<td>已就绪的 <code>kagent/yq-summary</code></td>
+<td>指定 HTTP 后端或 kagent Agent</td>
 </tr>
 <tr>
-<td>后端请求</td>
-<td><code>POST /measure</code>，凭据引用 <code>measure</code></td>
-<td>A2A SendMessage</td>
-</tr>
-<tr>
-<td>请求字段</td>
-<td><code>input → text</code></td>
-<td>保留 <code>input</code></td>
-</tr>
-<tr>
-<td>用量来源</td>
-<td>原始响应 <code>usage.requests</code>，上限 1</td>
-<td>按次，用量字段留空</td>
+<td>请求映射</td>
+<td>将公开请求字段映射为后端字段</td>
 </tr>
 <tr>
 <td>开放范围</td>
-<td>仅企业内部应用</td>
-<td>所有已订阅应用</td>
+<td>所有订阅应用或仅内部应用</td>
+</tr>
+<tr>
+<td>关联计量</td>
+<td>选择 Lago 指标和用量数量来源</td>
 </tr>
 <tr>
 <td>超时</td>
-<td>10 秒</td>
-<td>90 秒</td>
+<td>限制后端或 Agent 执行时间</td>
 </tr>
 </tbody>
 </table>
-<p>文本服务的响应映射如下。适配层先从原始响应提取用量，再把三个字段返回给应用。</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"characters"</span><span class="p">:</span><span class="w"> </span><span class="s2">"length.characters"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"bytes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"length.utf8_bytes"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"lines"</span><span class="p">:</span><span class="w"> </span><span class="s2">"length.lines"</span>
-<span class="p">}</span>
-</code></pre></div>
-<h2 id="63">6.3　试运行，再发布<a class="headerlink" href="#63" title="Permanent link">¶</a></h2>
-<p>在「检查变更」点「检查网关、执行端和单价」。这一步检查网关配置、目标连接或 Agent Card 及 Lago 单价。再使用以下样例点「试运行并验证用量」。</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"input"</span><span class="p">:</span><span class="s2">"新设备通过三轮测试，计划周三交付。"</span><span class="p">}</span>
-</code></pre></div>
-<p>试运行以独立身份访问真实执行端，会触发模型推理或后端操作。请使用测试数据。平台只记录试运行审计，不扣客户额度，也不投递 Lago 用量。</p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/6-text-length.png" data-desc-position="bottom"><img alt="HTTP 试运行返回 17 个字符、51 个 UTF-8 字节和 1 行" src="images/guide/6-text-length.png"></a></p>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/6-summary.png" data-desc-position="bottom"><img alt="中文摘要试运行的模型回答、Token 和预估单价" src="images/guide/6-summary.png"></a></p>
-<p>新绑定由同一操作人在试运行通过后 10 分钟内点「确认生效」。配置、版本或单价变化后重新试运行。回到 Gravitee 部署、启动和发布 API。图中两个 API 已上线，查看时直接关闭面板即可。</p>
-<h2 id="64">6.4　用同一用户的两个应用验证权限<a class="headerlink" href="#64" title="Permanent link">¶</a></h2>
-<p>两个应用都属于 <code>user_c</code>，都已订阅两项服务。新应用默认归为外部应用。运营人员核实归属后，在「应用绑定 → 查看归属」点「确认为内部应用」。应用转让后需重新确认。</p>
-<table>
-<thead>
-<tr>
-<th>应用</th>
-<th>文本长度统计</th>
-<th>中文摘要</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>YQ 内部应用验收</td>
-<td>可调用</td>
-<td>可调用</td>
-</tr>
-<tr>
-<td>YQ 外部应用验收</td>
-<td>拒绝执行</td>
-<td>可调用</td>
-</tr>
-</tbody>
-</table>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/6-external.png" data-desc-position="bottom"><img alt="应用持有两条有效订阅，文本长度统计仍仅限内部应用" src="images/guide/6-external.png"></a></p>
-<p>「仅内部应用」控制执行权限。示例在门户可见，外部应用也能订阅。需要在申请时筛选调用方时，在 Gravitee 配置手动审批，同时核对已有订阅。</p>
-<h2 id="65">6.5　核对网关返回和用量<a class="headerlink" href="#65" title="Permanent link">¶</a></h2>
-<p>复测时在<a href="http://localhost:18085/applications/mine">开发者门户</a>选择应用和对应订阅。从 HTTP 客户端向 <code>http://localhost:18082</code> 下的目标路径发送 POST。请求体使用第 6.3 节的 JSON，设置 <code>Content-Type: application/json</code>、<code>X-Gravitee-Api-Key</code> 和 <code>Idempotency-Key</code>。每个新请求使用独立编号，成功调用会消耗演示额度。</p>
-<table>
-<thead>
-<tr>
-<th>实测操作</th>
-<th>返回</th>
-<th style="text-align: right;">新增预估费用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>不带订阅密钥</td>
-<td>401</td>
-<td style="text-align: right;">¥0.00</td>
-</tr>
-<tr>
-<td>外部应用请求文本长度</td>
-<td>403，<code>internal_application_required</code></td>
-<td style="text-align: right;">¥0.00</td>
-</tr>
-<tr>
-<td>内部应用请求文本长度</td>
-<td>200，17 个字符、51 字节、1 行</td>
-<td style="text-align: right;">¥0.01</td>
-</tr>
-<tr>
-<td>外部应用请求摘要</td>
-<td>200，三轮测试后，新设备计划于周三交付。</td>
-<td style="text-align: right;">¥0.05</td>
-</tr>
-<tr>
-<td>两次成功请求各按原幂等键重发</td>
-<td>200，分别返回原调用编号</td>
-<td style="text-align: right;">¥0.00</td>
-</tr>
-<tr>
-<td>同一应用、路径、幂等键，改动文本</td>
-<td>409，<code>idempotency_payload_conflict</code></td>
-<td style="text-align: right;">¥0.00</td>
-</tr>
-</tbody>
-</table>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/guide/6-activity.png" data-desc-position="bottom"><img alt="展开个人调用，红框内的编号用于逐笔对账" src="images/guide/6-activity.png"></a></p>
-<p>运营人员在「账务对账」按编号核对 Lago 事件。</p>
+<p>按次服务的数量字段留空，平台自动记录 <code>units = 1</code>。OCR 等按量服务填写原始响应字段，例如 <code>usage.processed_pages</code>。</p>
+<h2 id="62">6.2 运行检查<a class="headerlink" href="#62" title="Permanent link">¶</a></h2>
+<p>在服务绑定中点击<strong>检查变更</strong>，确认：</p>
+<ol>
+<li>Gravitee API 和 Plan 已存在；</li>
+<li>HTTP 后端或 Agent Card 可以访问；</li>
+<li>请求映射字段有效；</li>
+<li>Lago 指标存在并属于当前套餐；</li>
+<li>内部服务使用 <code>internal-v1</code>，外部服务使用 <code>api-cny-v1</code>。</li>
+</ol>
+<p>再点击<strong>试运行并验证用量</strong>。试运行只验证执行端和响应映射，不扣账户余额，也不作为正式用量事件。</p>
+<h2 id="63">6.3 内部应用验收<a class="headerlink" href="#63" title="Permanent link">¶</a></h2>
+<p>使用 <code>robotdog-internel</code> 的应用密钥调用内部服务，确认：</p>
 <ul>
-<li><a href="http://localhost:18090/#/check?q=4099fe6c6b87f96c38424a93a391d475">文本长度统计</a> · <code>4099fe6c6b87f96c38424a93a391d475</code>，查询 1 次。</li>
-<li><a href="http://localhost:18090/#/check?q=da1df4bc82b171157651bb9d16fcfaae">中文摘要</a> · <code>da1df4bc82b171157651bb9d16fcfaae</code>，Agent 1 次。模型输入 85、输出 13，合计 98 Token。本服务按次收费。</li>
+<li>API Key 和订阅有效；</li>
+<li>内部应用标记生效；</li>
+<li>余额为零仍可调用；</li>
+<li>YQ Dev 记录 <code>billing_mode = internal</code>；</li>
+<li>Lago 收到 <code>yq_*</code> 用量事件；</li>
+<li>Blnk 没有冻结和扣款流水。</li>
 </ul>
-<p>2026 年 12 月 22 日核对时，首次回显 ¥0.01，加上这两笔 ¥0.06，Lago 当期费用为 <strong>¥0.07</strong>。迁入 Blnk 的期初余额为 <strong>¥0.93</strong>，冻结 ¥0.00。三笔记录均已核对一致。</p>
+<h2 id="64">6.4 外部应用验收<a class="headerlink" href="#64" title="Permanent link">¶</a></h2>
+<p>使用外部应用的有效 API Key 调用同一服务，确认：</p>
+<ul>
+<li>有效订阅可以进入 YQ Dev；</li>
+<li>余额不足时返回 <code>402 insufficient_balance</code>；</li>
+<li>余额充足时进入外部预付费链路；</li>
+<li>调用成功后产生 Lago 用量并进入 Blnk 结算。</li>
+</ul>
+<h2 id="65-agent-mcp">6.5 Agent 和 MCP 验收<a class="headerlink" href="#65-agent-mcp" title="Permanent link">¶</a></h2>
+<p>在 <a href="http://localhost:8082/">kagent</a> 中确认 Agent 和 MCP Server 状态为 Ready，再通过 Agent API 调用任务。核对：</p>
+<ul>
+<li>Agent 返回任务状态和结果；</li>
+<li>Agent 产生工具调用记录；</li>
+<li>MCP Server 返回结构化工具结果；</li>
+<li>YQ Dev 的 <code>run_id</code> 与 Lago 用量事件关联；</li>
+<li>同一个会话可以继续多轮调用。</li>
+</ul>
+<p>当前已经验证 YQ Dev 和网关重启后的会话关系恢复。kagent Pod 重建、模型服务故障转移和生产级长任务恢复仍需单独验收。</p>
+<p><a href="index.html">返回平台总体设计</a> · <a href="first-call.html">查看完整首次调用流程</a></p>
 
 
 

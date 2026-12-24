@@ -4,7 +4,7 @@ flowchart TB
     Portal[Gravitee 门户与控制台] -->|发布路由与订阅| Gateway[Gravitee 网关]
     Internal[内部应用<br/>本企业自有] -->|HTTPS| Gateway
     External[外部应用<br/>第三方或外部客户所有] -->|HTTPS| Gateway
-    Gateway -->|HTTP 请求与应用 ID| Service[自研业务适配服务<br/>关联 · 预留 · 采集]
+    Gateway -->|HTTP 请求与应用 ID| Service[自研业务适配服务<br/>关联 · 计量 · 结算策略]
     Service -->|HTTP API| HTTP[资源查询与变更]
     Service -->|HTTP API| Inference[数据处理与模型推理]
     Service -->|A2A| Agent[Agent 任务 · kagent · Kubernetes]
@@ -12,10 +12,11 @@ flowchart TB
     Agent --> MCP[MCP 授权工具]
     MCP --> HTTP
     MCP --> Inference
-    Service -->|结果与事件同事务写入| Ledger[(预留记录与待发送事件)]
-    Ledger -. 原始用量 .-> Lago[Lago 套餐、计量与账单]
+    Service -->|结果与事件同事务写入| Ledger[(调用记录与待发送事件)]
+    Ledger -. 内部与外部原始用量 .-> Lago[Lago 套餐、计量与账单]
     Lago -. 单价与当期费用 .-> Service
-    Service -->|冻结、扣款、释放| Funds[Blnk 资金账本]
+    Service -->|仅外部套餐：冻结、扣款、释放| Funds[Blnk 资金账本]
+    Service -. 内部套餐跳过资金动作 .-> InternalLedger[(内部用量与审计)]
     Ledger -->|用量记录| Check[YQ Dev 账务对账]
     Lago -->|事件与账单| Check
     Funds -->|余额与流水| Check

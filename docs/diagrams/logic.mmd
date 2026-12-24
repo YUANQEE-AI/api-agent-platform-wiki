@@ -6,9 +6,10 @@ flowchart TB
     Rules --> Tasks[资源查询与变更]
     Rules --> Model[数据处理与模型推理]
     Rules --> Assistant[Agent 任务]
-    Tasks & Model & Assistant --> Record[记录原始用量与预留变化]
-    Record -. 原始用量 .-> Billing[Lago 计算费用]
-    Rules -->|冻结| Wallet[Blnk 资金账本]
+    Tasks & Model & Assistant --> Record[记录原始用量与结算模式]
+    Record -. 内部与外部原始用量 .-> Billing[Lago 计算费用]
+    Rules -->|外部套餐冻结| Wallet[Blnk 资金账本]
+    Rules -. 内部套餐跳过资金动作 .-> InternalLedger[内部用量与审计]
     Billing -. 累计费用 .-> Settlement[YQ Dev 核对用量]
     Settlement -. 扣款与释放 .-> Wallet
     classDef primary fill:#dbf5ec,stroke:#00796b
