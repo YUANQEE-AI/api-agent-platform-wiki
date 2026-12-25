@@ -25,6 +25,8 @@
 
 ## 关系
 
+![领域对象关系图](images/domain-model.svg)
+
 ```text
 principal → account_membership → customer_account
 principal + tenant → membership

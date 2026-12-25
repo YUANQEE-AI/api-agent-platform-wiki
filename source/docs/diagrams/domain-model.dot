@@ -1,0 +1,61 @@
+digraph domain_model {
+  graph [
+    rankdir=LR,
+    bgcolor="transparent",
+    pad="0.2",
+    nodesep="0.45",
+    ranksep="0.8",
+    splines=polyline,
+    fontname="Arial"
+  ];
+
+  node [
+    shape=box,
+    style="rounded,filled",
+    color="#0f766e",
+    fillcolor="#ecfdf5",
+    fontname="Arial",
+    fontsize=12,
+    margin="0.16,0.10"
+  ];
+
+  edge [
+    color="#64748b",
+    penwidth=1.2,
+    arrowsize=0.7,
+    fontname="Arial",
+    fontsize=10,
+    fontcolor="#475569"
+  ];
+
+  principal [label="principal\n身份主体", fillcolor="#e0f2fe", color="#0369a1"];
+  account_membership [label="account_membership\n账户成员关系"];
+  customer_account [label="customer_account\n客户账户", fillcolor="#fef3c7", color="#b45309"];
+  tenant [label="tenant\n租户", fillcolor="#e0f2fe", color="#0369a1"];
+  membership [label="membership\n租户成员关系"];
+  application [label="application\n应用", fillcolor="#ede9fe", color="#6d28d9"];
+  subscription [label="subscription\n订阅"];
+  product [label="product\n产品能力", fillcolor="#fef3c7", color="#b45309"];
+  request [label="request\n请求上下文", fillcolor="#f8fafc", color="#64748b"];
+  run [label="run\n逻辑调用", fillcolor="#ede9fe", color="#6d28d9"];
+  entitlement [label="entitlement\n能力授权"];
+  usage_event [label="usage_event\n用量事件", fillcolor="#fef3c7", color="#b45309"];
+  quote [label="quote\n报价", fillcolor="#fef3c7", color="#b45309"];
+  charge [label="charge\n收费单", fillcolor="#fef3c7", color="#b45309"];
+
+  principal -> account_membership [label="加入"];
+  account_membership -> customer_account [label="归属"];
+  principal -> membership [label="参与"];
+  tenant -> membership [label="范围"];
+  customer_account -> application [label="拥有"];
+  application -> subscription [label="订阅"];
+  subscription -> product [label="授权产品"];
+  application -> run [label="调用"];
+  tenant -> run [label="隔离"];
+  request -> run [label="形成"];
+  application -> entitlement [label="授予"];
+  principal -> entitlement [label="使用者"];
+  run -> usage_event [label="产生"];
+  run -> quote [label="报价"];
+  run -> charge [label="收费"];
+}
