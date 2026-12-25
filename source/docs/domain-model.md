@@ -12,7 +12,7 @@
 | `account_membership` | `account_membership_id` | 主体加入客户账户的所有者、管理员或成员关系 |
 | `membership` | `membership_id` | 主体加入租户的角色、状态和生效范围 |
 | `application` | `application_id` | 调用程序、API Key 和订阅的归属 |
-| `product` | `product_id`、主版本 | 可订阅的产品能力，执行语义为 HTTP 或 Agent；OCR 与模型推理按 HTTP 产品发布 |
+| `product` | `product_id`、主版本 | 可订阅的产品能力，执行语义为 HTTP 或 Agent |
 | `subscription` | `subscription_id` | 应用对产品和 Plan 的授权关系 |
 | `entitlement` | `entitlement_id` | 应用或租户实际拥有的能力范围 |
 | `run` | `run_id` | 一次逻辑调用的执行记录 |
