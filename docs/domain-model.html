@@ -963,6 +963,11 @@
 <td>渠道资金换取平台余额的充值单，金额在创建时固定</td>
 </tr>
 <tr>
+<td><code>channel_trade</code></td>
+<td><code>channel + transaction_id</code></td>
+<td>渠道交易事实的只读副本，是入账和对账的输入</td>
+</tr>
+<tr>
 <td><code>refund</code></td>
 <td><code>refund_id</code></td>
 <td>针对充值单的原路退回，支持部分退款</td>
@@ -1006,7 +1011,7 @@ run → usage_event
 run → quote / charge
 customer_account → topup_order → refund
 topup_order → channel_trade
-charge → invoice_line → invoice
+charge → invoice
 topup_order + charge → reconciliation_report
 </code></pre></div>
 <p>一个 <code>principal</code> 可以加入多个 <code>customer_account</code> 和 <code>tenant</code>。一个 <code>customer_account</code> 可以有多个主体成员，也可以拥有多个应用。<code>account_membership</code> 保存主体与客户账户的所有者、管理员或成员关系，<code>membership</code> 保存主体与租户的角色和状态，二者都不能用邮箱或用户名替代。个人账户通常由 <code>ensure</code> 幂等创建，组织账户由受控管理流程创建并邀请成员加入。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。<code>entitlement</code> 记录实际授权范围，不能由订阅名称或客户端字段推断。</p>

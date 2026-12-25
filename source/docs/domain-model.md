@@ -20,6 +20,7 @@
 | `quote` | `quote_id` | 某个收费项和用量上限的报价 |
 | `charge` | `charge_id` | 预留、结算、释放或取消状态机 |
 | `topup_order` | `topup_id` | 渠道资金换取平台余额的充值单，金额在创建时固定 |
+| `channel_trade` | `channel + transaction_id` | 渠道交易事实的只读副本，是入账和对账的输入 |
 | `refund` | `refund_id` | 针对充值单的原路退回，支持部分退款 |
 | `invoice` | `invoice_id` | 一个账户在一个账期的开票申请与税务档案 |
 | `reconciliation_report` | `reconciliation_report_id` | 渠道、充值单、资金流水和消费的核对结果 |
@@ -42,7 +43,7 @@ run → usage_event
 run → quote / charge
 customer_account → topup_order → refund
 topup_order → channel_trade
-charge → invoice_line → invoice
+charge → invoice
 topup_order + charge → reconciliation_report
 ```
 
