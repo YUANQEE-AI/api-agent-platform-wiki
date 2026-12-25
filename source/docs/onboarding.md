@@ -7,7 +7,7 @@
 | 服务 | 执行端 | 计量指标 | 内部应用 | 外部应用 |
 | --- | --- | --- | --- | --- |
 | `POST /v1/echo` | HTTP 示例服务 | `yq_echo`，按次 | 可调用 | 按订阅和余额 |
-| OCR 服务 | Tesseract OCR | `yq_ocr`，按处理页数 | 可调用 | 按订阅和余额 |
+| OCR 服务 | RapidOCR PP-OCRv6 | `yq_ocr`，按处理页数 | 可调用 | 按订阅和余额 |
 | Agent 服务 | kagent + `Qwen4-35B-A3B` | `yq_agent`，按任务次数 | 可调用 | 按订阅和余额 |
 
 Agent 当前连接三个 MCP 工具：`list_products`、`get_product` 和 `search_yuanqee`。Agent 任务由 kagent 组织模型推理和工具调用，调用方仍然通过普通 HTTP API 访问。
@@ -56,7 +56,7 @@ Agent 当前连接三个 MCP 工具：`list_products`、`get_product` 和 `searc
 
 - 有效订阅可以进入 YQ Dev；
 - 余额不足时返回 `402 insufficient_balance`；
-- 余额充足时进入外部预付费链路；
+- 余额充足时进入预付费链路；
 - 调用成功后产生 Lago 用量并进入 Blnk 结算。
 
 ## 6.5 Agent 和 MCP 验收

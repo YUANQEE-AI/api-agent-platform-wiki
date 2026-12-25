@@ -1,0 +1,66 @@
+# 用量与收费契约
+
+用量是不可变事实，价格是 Lago 的配置，资金是 Blnk 的账本。YQ Dev 负责把三者按 `run_id` 和固定引用编排起来。
+
+## 用量事件
+
+```json
+{
+  "usage_event_id": "evt-123",
+  "transaction_id": "run-123",
+  "external_subscription_id": "lago-sub-123",
+  "code": "yq_ocr",
+  "timestamp": "2026-12-24T10:00:00Z",
+  "properties": {
+    "units": 3,
+    "unit": "page",
+    "product": "ocr",
+    "application_id": "app-123",
+    "tenant_id": "tenant-123"
+  }
+}
+```
+
+同一 `transaction_id` 和指标只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。
+
+## 计量来源
+
+| 产品 | 默认单位 | 可信来源 |
+| --- | --- | --- |
+| 按次 HTTP | 次 | 明确成功的外层 `run` |
+| OCR | 页或图像数 | OCR 响应的 `usage.processed_pages` |
+| Agent | 次、Token 或任务单位 | Agent 终态和受信用量字段 |
+| 批处理 | 成功单元数 | 产品定义的逐项结果 |
+
+产品必须声明取整、上限、失败是否计量和部分成功规则。内部模型调用和工具调用可以记录成本，但不能在未声明时重复向客户计费。
+
+## 资金状态机
+
+启用预付费的收费单使用：
+
+```text
+quoted → reserved → settling → settled
+                    └→ cancelling → cancelled
+                    └→ review_required
+```
+
+零价套餐直接执行并产生 `settled` 的零金额结果，跳过 Blnk 冻结和扣款。它仍必须保存收费单、用量事件和审计记录。
+
+## 统一收费接口
+
+内部应用通过 `/billing/v1` 使用以下操作：
+
+| 方法 | 路径 | 语义 |
+| --- | --- | --- |
+| `POST` | `/quotes` | 根据收费项和最大用量创建报价 |
+| `POST` | `/charges` | 绑定报价、业务订单和用户确认，建立收费单 |
+| `GET` | `/charges/{charge_id}` | 查询收费状态和金额 |
+| `GET` | `/charges?order_id=...` | 按原业务订单恢复收费单 |
+| `POST` | `/charges/{charge_id}/complete` | 提交实际用量和结果 |
+| `POST` | `/charges/{charge_id}/cancel` | 取消任务并释放预留 |
+
+写操作必须带 `Idempotency-Key`。报价、建单和用户确认绑定应用、用户、收费项、版本和上限。应用不能在请求中指定付款账户、单价或最终实扣金额。
+
+## 对账
+
+平台按 `run_id` 核对四类记录：平台 Run、usage event、Lago 用量和 Blnk 交易。缺少任一记录时保留异常状态，不以重复调用补偿。Lago 多出的事件标记为孤立事件，Blnk 引用不匹配时暂停自动结算。

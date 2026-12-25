@@ -1,38 +1,32 @@
-# 06　开源组件选型与自研范围
+# 技术选型与自研范围
 
-## 6.1 选型依据
+## 选型结论
 
-选型依据包括功能覆盖、系统集成量、运行依赖和许可条件。当前结论基于本机原型的功能验证，未开展候选产品的同条件性能测试。
-
-| 需求 | 可选实现 | 选型依据与运行依赖 |
+| 领域 | 选型 | 采用原因 |
 | --- | --- | --- |
-| 产品发布与授权 | 网关加自研门户 | 采用 Gravitee APIM，共用产品、应用与订阅记录；另需维护管理库和流量索引。 |
-| 助手运行 | 每个项目自行开发运行程序 | 采用 kagent 复用部署及配置方式；引入 Kubernetes 运维依赖。 |
-| 按账期汇总 | 直接查询业务账本 | 采用 Lago 管理计量指标与计费订阅；另需同步客户和事件。 |
+| 身份 | Keycloak | OIDC、用户生命周期、组、角色和 Service Account |
+| API 管理 | Gravitee APIM | API、Plan、Subscription、API Key、Gateway Policy 和开发者门户 |
+| Agent 运行 | Kagent + Kubernetes | Agent 定义、模型、工具、Skill 和运行调度 |
+| HTTP 适配 | FastAPI | 轻量业务 API、后端适配和产品原型 |
+| 用量计费 | Lago | 指标、套餐、订阅、价格、事件和账单 |
+| 资金账本 | Blnk | 钱包、冻结、扣款、释放和流水 |
+| 平台控制层 | YQ Dev | 统一维护跨组件关系、调用状态、幂等、收费和对账 |
 
-## 6.2 组件能力与接口
+## 自研边界
 
-**[Gravitee APIM](https://documentation.gravitee.io/apim)** 是 API 管理系统。控制台接收路由与访问方案。开发者门户接收应用注册和订阅申请。网关检查调用密钥，将应用编号和请求转交业务适配服务。产品权限不替代数据权限。
+YQ Dev 自研以下平台语义：
 
-**[Kubernetes](https://kubernetes.io/zh-cn/docs/)** 负责部署和调度容器。输入包括程序镜像、资源要求和实例数量。集群提供就绪实例和稳定服务地址。本机使用单节点 K3s，不能据此认定多节点容灾能力。
+- `principal`、`tenant`、`customer_account`、`application` 和 `subscription` 的关联
+- 产品执行端绑定和资源级授权
+- Run、幂等、状态机和请求结果保存
+- Usage Event Outbox、Lago 投递和用量对账
+- 报价、收费单、Blnk 交易编排和统一收费接口
+- 运营审计、异常处理和跨系统关联
 
-**[kagent](https://kagent.dev/docs/)** 管理 Kubernetes 中的助手定义及运行配置。它接收模板、模型配置、工具引用和任务请求，输出任务状态、工具记录与回答。模型质量和工具授权由业务团队验证。
+平台不重新实现 Keycloak 登录、Gravitee 网关、Kagent 编排、Lago 计费或 Blnk 钱包。接入通过公开 API、协议和配置完成，不修改开源核心。
 
-**[Lago](https://docs.getlago.com/)** 管理计费指标、套餐单价、客户订阅和账单。它接收交易编号、时间和原始用量，按计费订阅和账期计算费用。适配服务读取套餐价格，用于实时额度控制。Gravitee 订阅决定应用的访问权限。
+## 运行限制
 
-**Blnk** 管理钱包和资金流水。它接收带唯一引用的冻结、扣款和释放请求，返回交易凭据及余额。YQ Dev 用它核对实际扣款。
+当前使用 SQLite、单进程 Worker 和本地文件卷。它们是工程阶段的实现限制，不是领域契约。升级到 PostgreSQL、消息队列、对象存储和多实例时，必须保持 `run_id`、幂等键、usage event 和收费状态机不变。
 
-**Keycloak** 负责 Gravitee 和 YQ Dev 的用户登录，通过 OIDC 提供身份与组信息。各系统根据组信息授予管理权限。应用调用仍使用 Gravitee 签发的订阅密钥。
-
-## 6.3 数据存储与自研边界
-
-| 组件 | 采用理由 | 运行限制 |
-| --- | --- | --- |
-| [SQLite](https://sqlite.org/about.html) | 本机用单个文件保存调用结果、结算进度及待发送事件 | 业务服务扩展为多个实例前须迁移共享事务库 |
-| [PostgreSQL](https://www.postgresql.org/docs/) | 分别保存 Keycloak、Lago 和 Blnk 的业务数据 | 身份、计费与资金数据独立管理和备份 |
-
-YQ Dev 提供[个人费用中心](index.md#developer-experience)。后端自研范围包括客户绑定、产品执行规则、额度预留、幂等处理、结算、事件投递和账务对账。各组件间的交接条件见[第 7 章](adaptation.md)和[第 8 章](integration.md)。
-
-## 6.4 组件许可边界
-
-对外提供服务时，组件许可范围以实际部署的发行包、插件与修改内容为准。Lago 社区代码涉及 AGPL v3 的网络使用条款。Gravitee 商业插件、MongoDB 与 Elasticsearch 的发行许可需分别核对。软件许可不涵盖模型权重、输入数据和输出数据的使用权。
+组件许可、商业插件和模型权重的使用条款需要在每次发布前单独审查。平台规范不替代法律审查。

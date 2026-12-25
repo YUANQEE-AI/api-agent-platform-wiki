@@ -40,6 +40,15 @@ exclude_docs: |
   settlement.md
   storage.md
   troubleshoot.md
+  scope.md
+  approach.md
+  assistant.md
+  logic.md
+  adaptation.md
+  integration.md
+  scenarios.md
+  extensions.md
+  product-fit.md
 plugins:
   - search:
       lang: zh
@@ -54,18 +63,16 @@ markdown_extensions:
   - toc:
       permalink: true
 nav:
-  - 平台设计说明:
-      - "01 · 平台总体设计": index.md
-      - "02 · 服务类型与职责边界": scope.md
-      - "03 · 服务发布、订阅与访问控制": approach.md
-      - "04 · Agent 服务设计": assistant.md
-      - "05 · 逻辑架构与数据一致性": logic.md
-      - "06 · 开源组件选型与自研范围": selection.md
-      - "07 · 核心关系与适配边界": adaptation.md
-      - "08 · 总体架构与组件集成": integration.md
-      - "09 · 接口契约与调用语义": scenarios.md
-      - "10 · 服务扩展与运行设计": extensions.md
-      - "11 · DREAM 产品体系与当前架构适配性": product-fit.md
+  - 平台规范:
+      - "01 · 规范总览": index.md
+      - "02 · 架构与边界": architecture-baseline.md
+      - "03 · 领域模型": domain-model.md
+      - "04 · 协议基础": protocols.md
+      - "05 · HTTP API 契约": http-contract.md
+      - "06 · Agent 与 A2A 契约": agent-contract.md
+      - "07 · 用量与收费契约": metering-billing.md
+      - "08 · 技术选型与自研范围": selection.md
+      - "09 · 演进约束": evolution.md
   - 操作笔记:
       - "01 · 登录账号与权限": login.md
       - "02 · 应用与 API 订阅": apps.md

@@ -188,7 +188,7 @@
           
   
   
-  平台设计说明
+  平台规范
 
         </a>
       </li>
@@ -279,7 +279,7 @@
   
   
   <span class="md-ellipsis">
-    平台设计说明
+    平台规范
     
   </span>
   
@@ -290,7 +290,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            平台设计说明
+            平台规范
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -306,7 +306,7 @@
   
   
   <span class="md-ellipsis">
-    01 · 平台总体设计
+    01 · 规范总览
     
   </span>
   
@@ -324,12 +324,12 @@
   
   
     <li class="md-nav__item">
-      <a href="scope.html" class="md-nav__link">
+      <a href="architecture-baseline.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    02 · 服务类型与职责边界
+    02 · 架构与边界
     
   </span>
   
@@ -347,12 +347,12 @@
   
   
     <li class="md-nav__item">
-      <a href="approach.html" class="md-nav__link">
+      <a href="domain-model.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    03 · 服务发布、订阅与访问控制
+    03 · 领域模型
     
   </span>
   
@@ -370,12 +370,12 @@
   
   
     <li class="md-nav__item">
-      <a href="assistant.html" class="md-nav__link">
+      <a href="protocols.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    04 · Agent 服务设计
+    04 · 协议基础
     
   </span>
   
@@ -393,12 +393,58 @@
   
   
     <li class="md-nav__item">
-      <a href="logic.html" class="md-nav__link">
+      <a href="http-contract.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    05 · 逻辑架构与数据一致性
+    05 · HTTP API 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · Agent 与 A2A 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metering-billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 · 用量与收费契约
     
   </span>
   
@@ -421,7 +467,7 @@
   
   
   <span class="md-ellipsis">
-    06 · 开源组件选型与自研范围
+    08 · 技术选型与自研范围
     
   </span>
   
@@ -439,104 +485,12 @@
   
   
     <li class="md-nav__item">
-      <a href="adaptation.html" class="md-nav__link">
+      <a href="evolution.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    07 · 核心关系与适配边界
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="integration.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    08 · 总体架构与组件集成
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="scenarios.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    09 · 接口契约与调用语义
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="extensions.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    10 · 服务扩展与运行设计
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="product-fit.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    11 · DREAM 产品体系与当前架构适配性
+    09 · 演进约束
     
   </span>
   
@@ -684,7 +638,7 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      创建内部应用
+      创建开发者应用
     </span>
   </a>
   
@@ -854,7 +808,7 @@
         <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      创建内部应用
+      创建开发者应用
     </span>
   </a>
   
@@ -904,8 +858,8 @@
 
 
 <h1 id="02-api">02　应用与 API 订阅<a class="headerlink" href="#02-api" title="Permanent link">¶</a></h1>
-<p>Gravitee 的 <strong>Application</strong> 代表调用程序。应用在 API 下订阅一个 <strong>Plan</strong>，订阅生效后取得 API Key。YQ Dev 再把应用关联到内部技术账户或外部账户。</p>
-<h2 id="_1">创建内部应用<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>Gravitee 的 <strong>Application</strong> 代表调用程序。应用在 API 下订阅一个 <strong>Plan</strong>，订阅生效后取得 API Key。YQ Dev 再把应用关联到客户账户。内部技术账户可以作为特殊客户使用零价套餐，业务应用后端可以使用 Service Account 代客户调用。</p>
+<h2 id="_1">创建开发者应用<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <p>当前试用使用 <code>robotdog-internel</code> 登录开发者门户。</p>
 <ol>
 <li>打开 <a href="http://localhost:18085/applications/mine">Applications → My applications</a>，点击 <strong>Create an app</strong>。</li>

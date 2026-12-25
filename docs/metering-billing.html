@@ -7,13 +7,13 @@
       
       
       
-        <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/scope.html">
+        <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/metering-billing.html">
       
       
-        <link rel="prev" href="index.html">
+        <link rel="prev" href="agent-contract.html">
       
       
-        <link rel="next" href="approach.html">
+        <link rel="next" href="selection.html">
       
       
       <link rel="icon" href="assets/images/favicon.png">
@@ -21,7 +21,7 @@
     
     
       
-        <title>02 · 服务类型与职责边界 - 企业 API 与 Agent 服务平台</title>
+        <title>07 · 用量与收费契约 - 企业 API 与 Agent 服务平台</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#02" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              02 · 服务类型与职责边界
+              07 · 用量与收费契约
             
           </span>
         </div>
@@ -190,7 +190,7 @@
           
   
   
-  平台设计说明
+  平台规范
 
         </a>
       </li>
@@ -284,7 +284,7 @@
   
   
   <span class="md-ellipsis">
-    平台设计说明
+    平台规范
     
   </span>
   
@@ -295,7 +295,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            平台设计说明
+            平台规范
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -311,7 +311,122 @@
   
   
   <span class="md-ellipsis">
-    01 · 平台总体设计
+    01 · 规范总览
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture-baseline.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 架构与边界
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="domain-model.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 领域模型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="protocols.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · 协议基础
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="http-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · HTTP API 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · Agent 与 A2A 契约
     
   </span>
   
@@ -343,7 +458,7 @@
   
   
   <span class="md-ellipsis">
-    02 · 服务类型与职责边界
+    07 · 用量与收费契约
     
   </span>
   
@@ -351,12 +466,12 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="scope.html" class="md-nav__link md-nav__link--active">
+      <a href="metering-billing.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
-    02 · 服务类型与职责边界
+    07 · 用量与收费契约
     
   </span>
   
@@ -379,36 +494,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#21" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 分类依据
+      用量事件
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#22" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2 操作类型
+      计量来源
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#23" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      2.3 应用归属与操作类型
+      资金状态机
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#24" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
-      2.4 管理对象与职责
+      统一收费接口
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      对账
     </span>
   </a>
   
@@ -430,81 +554,12 @@
   
   
     <li class="md-nav__item">
-      <a href="approach.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    03 · 服务发布、订阅与访问控制
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="assistant.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    04 · Agent 服务设计
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="logic.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    05 · 逻辑架构与数据一致性
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="selection.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    06 · 开源组件选型与自研范围
+    08 · 技术选型与自研范围
     
   </span>
   
@@ -522,104 +577,12 @@
   
   
     <li class="md-nav__item">
-      <a href="adaptation.html" class="md-nav__link">
+      <a href="evolution.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    07 · 核心关系与适配边界
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="integration.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    08 · 总体架构与组件集成
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="scenarios.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    09 · 接口契约与调用语义
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="extensions.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    10 · 服务扩展与运行设计
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="product-fit.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    11 · DREAM 产品体系与当前架构适配性
+    09 · 演进约束
     
   </span>
   
@@ -852,36 +815,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#21" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 分类依据
+      用量事件
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#22" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2 操作类型
+      计量来源
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#23" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      2.3 应用归属与操作类型
+      资金状态机
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#24" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
-      2.4 管理对象与职责
+      统一收费接口
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      对账
     </span>
   </a>
   
@@ -903,90 +875,111 @@
 
 
 
-<h1 id="02">02　服务类型与职责边界<a class="headerlink" href="#02" title="Permanent link">¶</a></h1>
-<h2 id="21">2.1 分类依据<a class="headerlink" href="#21" title="Permanent link">¶</a></h2>
-<p>平台按<strong>单项操作对调用方承诺的结果</strong>定义服务类型。操作是接口中可以独立调用的功能。一个服务可以提供多类操作，一个 API 产品也可以包含多类操作。</p>
-<p>操作类型决定计量单位、契约属性和执行路由。第 9 章按类型声明契约属性。</p>
-<h2 id="22">2.2 操作类型<a class="headerlink" href="#22" title="Permanent link">¶</a></h2>
+<h1 id="_1">用量与收费契约<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p>用量是不可变事实，价格是 Lago 的配置，资金是 Blnk 的账本。YQ Dev 负责把三者按 <code>run_id</code> 和固定引用编排起来。</p>
+<h2 id="_2">用量事件<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"usage_event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evt-123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run-123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"external_subscription_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lago-sub-123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yq_ocr"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T10:00:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"units"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"page"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"product"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ocr"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"application_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"app-123"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant-123"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>同一 <code>transaction_id</code> 和指标只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。</p>
+<h2 id="_3">计量来源<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>类型</th>
-<th>判定条件</th>
-<th>输入</th>
-<th>输出</th>
+<th>产品</th>
+<th>默认单位</th>
+<th>可信来源</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>资源查询</td>
-<td>读取已有资源的状态，不要求改变该资源</td>
-<td>资源标识或筛选条件、查询范围</td>
-<td>资源内容、结果集合或未找到状态</td>
+<td>按次 HTTP</td>
+<td>次</td>
+<td>明确成功的外层 <code>run</code></td>
 </tr>
 <tr>
-<td>资源变更</td>
-<td>请求创建、修改或删除目标资源</td>
-<td>操作指令、目标范围、变更内容及前置条件</td>
-<td>变更状态；按契约返回资源标识、版本或冲突原因</td>
+<td>OCR</td>
+<td>页或图像数</td>
+<td>OCR 响应的 <code>usage.processed_pages</code></td>
 </tr>
 <tr>
-<td>数据处理</td>
-<td>按约定规则从输入生成派生结果</td>
-<td>输入数据或引用、处理参数</td>
-<td>处理结果或结果引用、处理状态</td>
+<td>Agent</td>
+<td>次、Token 或任务单位</td>
+<td>Agent 终态和受信用量字段</td>
 </tr>
 <tr>
-<td>模型推理</td>
-<td>直接请求模型执行推理，按模型接口契约交付结果</td>
-<td>模型输入、推理参数；模型由请求或产品指定</td>
-<td>推理结果；按契约返回结束原因、模型标识和用量</td>
-</tr>
-<tr>
-<td>Agent 任务</td>
-<td>提交任务目标，由运行框架组织执行步骤</td>
-<td>任务目标、执行约束、可选的会话引用</td>
-<td>任务状态、结果或产物引用；按权限提供执行记录</td>
+<td>批处理</td>
+<td>成功单元数</td>
+<td>产品定义的逐项结果</td>
 </tr>
 </tbody>
 </table>
-<p><strong>分类边界。</strong> 如果接口只承诺按指定规则处理数据，使用模型作为内部实现不改变操作类型。直接暴露模型推理契约的操作归入模型推理。Agent 在执行中调用模型或工具，不改变外层任务的类型。</p>
-<p><strong>资源副作用。</strong> 写入日志、计量事件或执行状态不构成目标资源变更。若处理数据或执行任务时还会改变目标资源，契约必须另行声明写入范围、授权要求和重试规则。</p>
-<h2 id="23">2.3 应用归属与操作类型<a class="headerlink" href="#23" title="Permanent link">¶</a></h2>
-<p>内部应用归本企业所有。外部应用归第三方或外部客户所有。应用归属描述调用方，操作类型描述服务能力。两类应用可以调用同一类操作，实际访问范围由各自的订阅和资源授权决定。</p>
-<h2 id="24">2.4 管理对象与职责<a class="headerlink" href="#24" title="Permanent link">¶</a></h2>
+<p>产品必须声明取整、上限、失败是否计量和部分成功规则。内部模型调用和工具调用可以记录成本，但不能在未声明时重复向客户计费。</p>
+<h2 id="_4">资金状态机<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>启用预付费的收费单使用：</p>
+<div class="highlight"><pre><span></span><code>quoted → reserved → settling → settled
+                    └→ cancelling → cancelled
+                    └→ review_required
+</code></pre></div>
+<p>零价套餐直接执行并产生 <code>settled</code> 的零金额结果，跳过 Blnk 冻结和扣款。它仍必须保存收费单、用量事件和审计记录。</p>
+<h2 id="_5">统一收费接口<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>内部应用通过 <code>/billing/v1</code> 使用以下操作：</p>
 <table>
 <thead>
 <tr>
-<th>对象</th>
-<th>定义</th>
-<th>责任边界</th>
+<th>方法</th>
+<th>路径</th>
+<th>语义</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>服务</td>
-<td>执行一组操作的程序</td>
-<td>提供方定义输入输出、成功条件及资源权限</td>
+<td><code>POST</code></td>
+<td><code>/quotes</code></td>
+<td>根据收费项和最大用量创建报价</td>
 </tr>
 <tr>
-<td>API 产品</td>
-<td>对外发布的一组操作及其访问规则</td>
-<td>平台管理版本、访问方案、路由与计量规则</td>
+<td><code>POST</code></td>
+<td><code>/charges</code></td>
+<td>绑定报价、业务订单和用户确认，建立收费单</td>
 </tr>
 <tr>
-<td>应用与订阅</td>
-<td>应用标识调用程序，订阅关联应用与产品</td>
-<td>网关检查订阅状态和凭据</td>
+<td><code>GET</code></td>
+<td><code>/charges/{charge_id}</code></td>
+<td>查询收费状态和金额</td>
 </tr>
 <tr>
-<td>计费主体</td>
-<td>外部应用为应用主所有者，内部应用为专用技术账户</td>
-<td>业务适配服务按应用绑定核对账户、套餐和结算模式</td>
+<td><code>GET</code></td>
+<td><code>/charges?order_id=...</code></td>
+<td>按原业务订单恢复收费单</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/charges/{charge_id}/complete</code></td>
+<td>提交实际用量和结果</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/charges/{charge_id}/cancel</code></td>
+<td>取消任务并释放预留</td>
 </tr>
 </tbody>
 </table>
-<p>产品访问权不包含对全部资源的访问权。服务端必须校验目标资源和操作范围。交互方式、状态依赖与计量单位是独立属性，定义见<a href="scenarios.html">第 9 章</a>。</p>
+<p>写操作必须带 <code>Idempotency-Key</code>。报价、建单和用户确认绑定应用、用户、收费项、版本和上限。应用不能在请求中指定付款账户、单价或最终实扣金额。</p>
+<h2 id="_6">对账<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>平台按 <code>run_id</code> 核对四类记录：平台 Run、usage event、Lago 用量和 Blnk 交易。缺少任一记录时保留异常状态，不以重复调用补偿。Lago 多出的事件标记为孤立事件，Blnk 引用不匹配时暂停自动结算。</p>
 
 
 
@@ -1022,7 +1015,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚">
         
           
-          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 01 · 平台总体设计">
+          <a href="agent-contract.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 06 · Agent 与 A2A 契约">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -1032,20 +1025,20 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                01 · 平台总体设计
+                06 · Agent 与 A2A 契约
               </div>
             </div>
           </a>
         
         
           
-          <a href="approach.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 03 · 服务发布、订阅与访问控制">
+          <a href="selection.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 08 · 技术选型与自研范围">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                03 · 服务发布、订阅与访问控制
+                08 · 技术选型与自研范围
               </div>
             </div>
             <div class="md-footer__button md-icon">

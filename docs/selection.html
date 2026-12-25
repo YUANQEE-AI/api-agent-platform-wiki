@@ -10,10 +10,10 @@
         <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/selection.html">
       
       
-        <link rel="prev" href="logic.html">
+        <link rel="prev" href="metering-billing.html">
       
       
-        <link rel="next" href="adaptation.html">
+        <link rel="next" href="evolution.html">
       
       
       <link rel="icon" href="assets/images/favicon.png">
@@ -21,7 +21,7 @@
     
     
       
-        <title>06 · 开源组件选型与自研范围 - 企业 API 与 Agent 服务平台</title>
+        <title>08 · 技术选型与自研范围 - 企业 API 与 Agent 服务平台</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#06" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              06 · 开源组件选型与自研范围
+              08 · 技术选型与自研范围
             
           </span>
         </div>
@@ -190,7 +190,7 @@
           
   
   
-  平台设计说明
+  平台规范
 
         </a>
       </li>
@@ -284,7 +284,7 @@
   
   
   <span class="md-ellipsis">
-    平台设计说明
+    平台规范
     
   </span>
   
@@ -295,7 +295,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            平台设计说明
+            平台规范
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -311,7 +311,7 @@
   
   
   <span class="md-ellipsis">
-    01 · 平台总体设计
+    01 · 规范总览
     
   </span>
   
@@ -329,12 +329,12 @@
   
   
     <li class="md-nav__item">
-      <a href="scope.html" class="md-nav__link">
+      <a href="architecture-baseline.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    02 · 服务类型与职责边界
+    02 · 架构与边界
     
   </span>
   
@@ -352,12 +352,12 @@
   
   
     <li class="md-nav__item">
-      <a href="approach.html" class="md-nav__link">
+      <a href="domain-model.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    03 · 服务发布、订阅与访问控制
+    03 · 领域模型
     
   </span>
   
@@ -375,12 +375,12 @@
   
   
     <li class="md-nav__item">
-      <a href="assistant.html" class="md-nav__link">
+      <a href="protocols.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    04 · Agent 服务设计
+    04 · 协议基础
     
   </span>
   
@@ -398,12 +398,58 @@
   
   
     <li class="md-nav__item">
-      <a href="logic.html" class="md-nav__link">
+      <a href="http-contract.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    05 · 逻辑架构与数据一致性
+    05 · HTTP API 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · Agent 与 A2A 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metering-billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 · 用量与收费契约
     
   </span>
   
@@ -435,7 +481,7 @@
   
   
   <span class="md-ellipsis">
-    06 · 开源组件选型与自研范围
+    08 · 技术选型与自研范围
     
   </span>
   
@@ -448,7 +494,7 @@
   
   
   <span class="md-ellipsis">
-    06 · 开源组件选型与自研范围
+    08 · 技术选型与自研范围
     
   </span>
   
@@ -471,36 +517,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#61" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      6.1 选型依据
+      选型结论
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#62" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      6.2 组件能力与接口
+      自研边界
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#63" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      6.3 数据存储与自研边界
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#64" class="md-nav__link">
-    <span class="md-ellipsis">
-      6.4 组件许可边界
+      运行限制
     </span>
   </a>
   
@@ -522,104 +559,12 @@
   
   
     <li class="md-nav__item">
-      <a href="adaptation.html" class="md-nav__link">
+      <a href="evolution.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    07 · 核心关系与适配边界
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="integration.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    08 · 总体架构与组件集成
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="scenarios.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    09 · 接口契约与调用语义
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="extensions.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    10 · 服务扩展与运行设计
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="product-fit.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    11 · DREAM 产品体系与当前架构适配性
+    09 · 演进约束
     
   </span>
   
@@ -852,36 +797,27 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#61" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      6.1 选型依据
+      选型结论
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#62" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      6.2 组件能力与接口
+      自研边界
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#63" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      6.3 数据存储与自研边界
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#64" class="md-nav__link">
-    <span class="md-ellipsis">
-      6.4 组件许可边界
+      运行限制
     </span>
   </a>
   
@@ -903,67 +839,68 @@
 
 
 
-<h1 id="06">06　开源组件选型与自研范围<a class="headerlink" href="#06" title="Permanent link">¶</a></h1>
-<h2 id="61">6.1 选型依据<a class="headerlink" href="#61" title="Permanent link">¶</a></h2>
-<p>选型依据包括功能覆盖、系统集成量、运行依赖和许可条件。当前结论基于本机原型的功能验证，未开展候选产品的同条件性能测试。</p>
+<h1 id="_1">技术选型与自研范围<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<h2 id="_2">选型结论<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>需求</th>
-<th>可选实现</th>
-<th>选型依据与运行依赖</th>
+<th>领域</th>
+<th>选型</th>
+<th>采用原因</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>产品发布与授权</td>
-<td>网关加自研门户</td>
-<td>采用 Gravitee APIM，共用产品、应用与订阅记录；另需维护管理库和流量索引。</td>
+<td>身份</td>
+<td>Keycloak</td>
+<td>OIDC、用户生命周期、组、角色和 Service Account</td>
 </tr>
 <tr>
-<td>助手运行</td>
-<td>每个项目自行开发运行程序</td>
-<td>采用 kagent 复用部署及配置方式；引入 Kubernetes 运维依赖。</td>
+<td>API 管理</td>
+<td>Gravitee APIM</td>
+<td>API、Plan、Subscription、API Key、Gateway Policy 和开发者门户</td>
 </tr>
 <tr>
-<td>按账期汇总</td>
-<td>直接查询业务账本</td>
-<td>采用 Lago 管理计量指标与计费订阅；另需同步客户和事件。</td>
+<td>Agent 运行</td>
+<td>Kagent + Kubernetes</td>
+<td>Agent 定义、模型、工具、Skill 和运行调度</td>
+</tr>
+<tr>
+<td>HTTP 适配</td>
+<td>FastAPI</td>
+<td>轻量业务 API、后端适配和产品原型</td>
+</tr>
+<tr>
+<td>用量计费</td>
+<td>Lago</td>
+<td>指标、套餐、订阅、价格、事件和账单</td>
+</tr>
+<tr>
+<td>资金账本</td>
+<td>Blnk</td>
+<td>钱包、冻结、扣款、释放和流水</td>
+</tr>
+<tr>
+<td>平台控制层</td>
+<td>YQ Dev</td>
+<td>统一维护跨组件关系、调用状态、幂等、收费和对账</td>
 </tr>
 </tbody>
 </table>
-<h2 id="62">6.2 组件能力与接口<a class="headerlink" href="#62" title="Permanent link">¶</a></h2>
-<p><strong><a href="https://documentation.gravitee.io/apim">Gravitee APIM</a></strong> 是 API 管理系统。控制台接收路由与访问方案。开发者门户接收应用注册和订阅申请。网关检查调用密钥，将应用编号和请求转交业务适配服务。产品权限不替代数据权限。</p>
-<p><strong><a href="https://kubernetes.io/zh-cn/docs/">Kubernetes</a></strong> 负责部署和调度容器。输入包括程序镜像、资源要求和实例数量。集群提供就绪实例和稳定服务地址。本机使用单节点 K3s，不能据此认定多节点容灾能力。</p>
-<p><strong><a href="https://kagent.dev/docs/">kagent</a></strong> 管理 Kubernetes 中的助手定义及运行配置。它接收模板、模型配置、工具引用和任务请求，输出任务状态、工具记录与回答。模型质量和工具授权由业务团队验证。</p>
-<p><strong><a href="https://docs.getlago.com/">Lago</a></strong> 管理计费指标、套餐单价、客户订阅和账单。它接收交易编号、时间和原始用量，按计费订阅和账期计算费用。适配服务读取套餐价格，用于实时额度控制。Gravitee 订阅决定应用的访问权限。</p>
-<p><strong>Blnk</strong> 管理钱包和资金流水。它接收带唯一引用的冻结、扣款和释放请求，返回交易凭据及余额。YQ Dev 用它核对实际扣款。</p>
-<p><strong>Keycloak</strong> 负责 Gravitee 和 YQ Dev 的用户登录，通过 OIDC 提供身份与组信息。各系统根据组信息授予管理权限。应用调用仍使用 Gravitee 签发的订阅密钥。</p>
-<h2 id="63">6.3 数据存储与自研边界<a class="headerlink" href="#63" title="Permanent link">¶</a></h2>
-<table>
-<thead>
-<tr>
-<th>组件</th>
-<th>采用理由</th>
-<th>运行限制</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://sqlite.org/about.html">SQLite</a></td>
-<td>本机用单个文件保存调用结果、结算进度及待发送事件</td>
-<td>业务服务扩展为多个实例前须迁移共享事务库</td>
-</tr>
-<tr>
-<td><a href="https://www.postgresql.org/docs/">PostgreSQL</a></td>
-<td>分别保存 Keycloak、Lago 和 Blnk 的业务数据</td>
-<td>身份、计费与资金数据独立管理和备份</td>
-</tr>
-</tbody>
-</table>
-<p>YQ Dev 提供<a href="index.html#developer-experience">个人费用中心</a>。后端自研范围包括客户绑定、产品执行规则、额度预留、幂等处理、结算、事件投递和账务对账。各组件间的交接条件见<a href="adaptation.html">第 7 章</a>和<a href="integration.html">第 8 章</a>。</p>
-<h2 id="64">6.4 组件许可边界<a class="headerlink" href="#64" title="Permanent link">¶</a></h2>
-<p>对外提供服务时，组件许可范围以实际部署的发行包、插件与修改内容为准。Lago 社区代码涉及 AGPL v3 的网络使用条款。Gravitee 商业插件、MongoDB 与 Elasticsearch 的发行许可需分别核对。软件许可不涵盖模型权重、输入数据和输出数据的使用权。</p>
+<h2 id="_3">自研边界<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>YQ Dev 自研以下平台语义：</p>
+<ul>
+<li><code>principal</code>、<code>tenant</code>、<code>customer_account</code>、<code>application</code> 和 <code>subscription</code> 的关联</li>
+<li>产品执行端绑定和资源级授权</li>
+<li>Run、幂等、状态机和请求结果保存</li>
+<li>Usage Event Outbox、Lago 投递和用量对账</li>
+<li>报价、收费单、Blnk 交易编排和统一收费接口</li>
+<li>运营审计、异常处理和跨系统关联</li>
+</ul>
+<p>平台不重新实现 Keycloak 登录、Gravitee 网关、Kagent 编排、Lago 计费或 Blnk 钱包。接入通过公开 API、协议和配置完成，不修改开源核心。</p>
+<h2 id="_4">运行限制<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>当前使用 SQLite、单进程 Worker 和本地文件卷。它们是工程阶段的实现限制，不是领域契约。升级到 PostgreSQL、消息队列、对象存储和多实例时，必须保持 <code>run_id</code>、幂等键、usage event 和收费状态机不变。</p>
+<p>组件许可、商业插件和模型权重的使用条款需要在每次发布前单独审查。平台规范不替代法律审查。</p>
 
 
 
@@ -999,7 +936,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚">
         
           
-          <a href="logic.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 05 · 逻辑架构与数据一致性">
+          <a href="metering-billing.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 07 · 用量与收费契约">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -1009,20 +946,20 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                05 · 逻辑架构与数据一致性
+                07 · 用量与收费契约
               </div>
             </div>
           </a>
         
         
           
-          <a href="adaptation.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 07 · 核心关系与适配边界">
+          <a href="evolution.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 09 · 演进约束">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                07 · 核心关系与适配边界
+                09 · 演进约束
               </div>
             </div>
             <div class="md-footer__button md-icon">

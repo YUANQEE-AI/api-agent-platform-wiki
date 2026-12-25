@@ -7,13 +7,13 @@
       
       
       
-        <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/scenarios.html">
+        <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/http-contract.html">
       
       
-        <link rel="prev" href="integration.html">
+        <link rel="prev" href="protocols.html">
       
       
-        <link rel="next" href="extensions.html">
+        <link rel="next" href="agent-contract.html">
       
       
       <link rel="icon" href="assets/images/favicon.png">
@@ -21,7 +21,7 @@
     
     
       
-        <title>09 · 接口契约与调用语义 - 企业 API 与 Agent 服务平台</title>
+        <title>05 · HTTP API 契约 - 企业 API 与 Agent 服务平台</title>
       
     
     
@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#09" class="md-skip">
+        <a href="#http-api" class="md-skip">
           跳转至
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              09 · 接口契约与调用语义
+              05 · HTTP API 契约
             
           </span>
         </div>
@@ -190,7 +190,7 @@
           
   
   
-  平台设计说明
+  平台规范
 
         </a>
       </li>
@@ -284,7 +284,7 @@
   
   
   <span class="md-ellipsis">
-    平台设计说明
+    平台规范
     
   </span>
   
@@ -295,7 +295,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            平台设计说明
+            平台规范
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -311,7 +311,7 @@
   
   
   <span class="md-ellipsis">
-    01 · 平台总体设计
+    01 · 规范总览
     
   </span>
   
@@ -329,12 +329,12 @@
   
   
     <li class="md-nav__item">
-      <a href="scope.html" class="md-nav__link">
+      <a href="architecture-baseline.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    02 · 服务类型与职责边界
+    02 · 架构与边界
     
   </span>
   
@@ -352,12 +352,12 @@
   
   
     <li class="md-nav__item">
-      <a href="approach.html" class="md-nav__link">
+      <a href="domain-model.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    03 · 服务发布、订阅与访问控制
+    03 · 领域模型
     
   </span>
   
@@ -375,104 +375,12 @@
   
   
     <li class="md-nav__item">
-      <a href="assistant.html" class="md-nav__link">
+      <a href="protocols.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    04 · Agent 服务设计
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="logic.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    05 · 逻辑架构与数据一致性
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="selection.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    06 · 开源组件选型与自研范围
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="adaptation.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    07 · 核心关系与适配边界
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="integration.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    08 · 总体架构与组件集成
+    04 · 协议基础
     
   </span>
   
@@ -504,7 +412,7 @@
   
   
   <span class="md-ellipsis">
-    09 · 接口契约与调用语义
+    05 · HTTP API 契约
     
   </span>
   
@@ -512,12 +420,12 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="scenarios.html" class="md-nav__link md-nav__link--active">
+      <a href="http-contract.html" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
-    09 · 接口契约与调用语义
+    05 · HTTP API 契约
     
   </span>
   
@@ -540,80 +448,65 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#91" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.1 操作属性
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#92" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.2 请求、任务与会话标识
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#93" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.3 结果与计量
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#94" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.4 版本策略
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#billing-v1" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.5 内部应用统一收费接口
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9.5 内部应用统一收费接口">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      接入条件
+      方法语义
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
+  <a href="#url" class="md-nav__link">
+    <span class="md-ellipsis">
+      URL 与参数
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      请求
+      通用请求
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      结果与重试
+      通用成功响应
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      通用错误响应
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      幂等与重试
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      分页与条件请求
+    </span>
+  </a>
   
 </li>
       
@@ -633,12 +526,12 @@
   
   
     <li class="md-nav__item">
-      <a href="extensions.html" class="md-nav__link">
+      <a href="agent-contract.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 服务扩展与运行设计
+    06 · Agent 与 A2A 契约
     
   </span>
   
@@ -656,12 +549,58 @@
   
   
     <li class="md-nav__item">
-      <a href="product-fit.html" class="md-nav__link">
+      <a href="metering-billing.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    11 · DREAM 产品体系与当前架构适配性
+    07 · 用量与收费契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 · 技术选型与自研范围
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="evolution.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 · 演进约束
     
   </span>
   
@@ -894,80 +833,65 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#91" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.1 操作属性
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#92" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.2 请求、任务与会话标识
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#93" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.3 结果与计量
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#94" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.4 版本策略
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#billing-v1" class="md-nav__link">
-    <span class="md-ellipsis">
-      9.5 内部应用统一收费接口
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="9.5 内部应用统一收费接口">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
-      接入条件
+      方法语义
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
+  <a href="#url" class="md-nav__link">
+    <span class="md-ellipsis">
+      URL 与参数
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
-      请求
+      通用请求
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      结果与重试
+      通用成功响应
     </span>
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      通用错误响应
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      幂等与重试
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      分页与条件请求
+    </span>
+  </a>
   
 </li>
       
@@ -987,149 +911,194 @@
 
 
 
-<h1 id="09">09　接口契约与调用语义<a class="headerlink" href="#09" title="Permanent link">¶</a></h1>
-<h2 id="91">9.1 操作属性<a class="headerlink" href="#91" title="Permanent link">¶</a></h2>
-<p>接口契约规定请求格式、结果含义和异常处理方式。第 2 章定义操作类型。下列属性分别描述操作的执行和交付方式。每项属性均须单独声明。</p>
+<h1 id="http-api">HTTP API 契约<a class="headerlink" href="#http-api" title="Permanent link">¶</a></h1>
+<p>HTTP 产品必须在产品说明中声明资源、方法、路径、参数、响应、状态码、幂等和计量。平台提供以下统一方法语义。</p>
+<h2 id="_1">方法语义<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
-<th>属性</th>
-<th>类型或取值</th>
-<th>契约要求</th>
+<th>方法</th>
+<th>用途</th>
+<th>幂等性</th>
+<th>计费建议</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>完成方式</td>
-<td>同步完成、异步受理</td>
-<td>同步调用在当前请求内返回最终结果。异步调用先返回任务标识，另行约定终态查询或通知方式。</td>
+<td><code>GET</code></td>
+<td>查询资源或任务状态</td>
+<td>安全且幂等</td>
+<td>默认不计费，若产品计费必须按明确查询调用计量</td>
 </tr>
 <tr>
-<td>响应交付</td>
-<td>一次性返回、流式返回</td>
-<td>流式返回须区分中间数据、结束标记和错误。连接关闭本身不表示成功。</td>
+<td><code>HEAD</code></td>
+<td>获取 <code>GET</code> 的元数据，不返回响应体</td>
+<td>安全且幂等</td>
+<td>默认不计费</td>
 </tr>
 <tr>
-<td>输入粒度</td>
-<td>单项、批量</td>
-<td>批量操作声明结果与输入的对应关系，以及整批失败或部分成功的条件。</td>
+<td><code>OPTIONS</code></td>
+<td>查询资源支持的方法和能力</td>
+<td>安全且幂等</td>
+<td>不计费</td>
 </tr>
 <tr>
-<td>上下文依赖</td>
-<td>独立请求、会话关联</td>
-<td>会话关联请求声明会话标识、访问范围和有效期。运行实例的状态存储方式另行定义。</td>
+<td><code>POST</code></td>
+<td>创建资源、提交命令、启动处理或 Agent 任务</td>
+<td>默认非幂等。副作用操作必须带 <code>Idempotency-Key</code></td>
+<td>按产品声明计费</td>
 </tr>
 <tr>
-<td>资源副作用</td>
-<td>只读、写入</td>
-<td>写入操作声明受影响资源、前置条件及重复执行的处理规则。</td>
+<td><code>PUT</code></td>
+<td>用完整表示替换指定资源</td>
+<td>幂等</td>
+<td>写入操作必须带 <code>Idempotency-Key</code></td>
 </tr>
 <tr>
-<td>计量依据</td>
-<td>调用次数、处理单元、模型用量、执行时长</td>
-<td>明确单位、可信数据来源、取整规则和计量时点。</td>
+<td><code>PATCH</code></td>
+<td>对指定资源执行部分更新</td>
+<td>由产品声明。默认要求幂等键</td>
+<td>写入操作必须带 <code>Idempotency-Key</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td>删除、撤销或取消指定资源</td>
+<td>幂等。重复删除返回 <code>204</code> 或声明的 <code>404</code></td>
+<td>取消通常不计费，退款另有契约</td>
 </tr>
 </tbody>
 </table>
-<h2 id="92">9.2 请求、任务与会话标识<a class="headerlink" href="#92" title="Permanent link">¶</a></h2>
-<table>
-<thead>
-<tr>
-<th>标识</th>
-<th>生成方</th>
-<th>用途与有效范围</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>幂等键</td>
-<td>调用方</td>
-<td>在约定的应用和操作范围内标识同一次请求意图。契约须规定保留期。</td>
-</tr>
-<tr>
-<td>调用编号</td>
-<td>平台</td>
-<td>关联一次逻辑调用的执行结果、结算与计量事件。重放返回原编号。</td>
-</tr>
-<tr>
-<td>任务编号</td>
-<td>执行服务</td>
-<td>关联任务的受理、执行及终态。查询既有任务不创建新任务。</td>
-</tr>
-<tr>
-<td>会话编号</td>
-<td>会话管理方</td>
-<td>在授权范围内关联多次调用。新的调用有独立的幂等键。</td>
-</tr>
-</tbody>
-</table>
-<h2 id="93">9.3 结果与计量<a class="headerlink" href="#93" title="Permanent link">¶</a></h2>
-<p>通信成功表示调用方收到协议响应。任务受理表示服务接受了请求。只有达到契约规定的终态，平台才能判定任务的执行结果。执行状态与计费状态分别记录。</p>
-<p>按次计量时，平台按外层逻辑调用计数。内部模型请求和工具调用可以单独记录成本。按处理单元计量时，平台从执行结果提取符合规则的单元数量。若实际费用可能超过预留金额，产品必须定义上限或追加授权规则。</p>
-<p>本章定义设计可选项。</p>
-<h2 id="94">9.4 版本策略<a class="headerlink" href="#94" title="Permanent link">¶</a></h2>
-<p>外部路径携带主版本号，例如 <code>/v1/</code>。主版本内的变更必须保持兼容：不删除字段，不改变字段含义，不收紧取值范围。破坏性变更发布新的主版本产品。旧版本在通知期内并行提供，费用分别计量。两个版本可以同时订阅。</p>
-<h2 id="billing-v1">9.5 内部应用统一收费接口<a class="headerlink" href="#billing-v1" title="Permanent link">¶</a></h2>
-<p>适用于自行执行业务的内部应用。原有 HTTP 与 Agent API 沿用应用主所有者付费规则。接入前确认同一项服务只向用户收取一次费用。</p>
-<h3 id="_1">接入条件<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
-<ol>
-<li>在 Gravitee 申请「YQ Dev · 内部应用统一收费」的 API Key 订阅，由管理员人工审批。产品后端保管密钥。</li>
-<li>为应用注册独立的 Keycloak 客户端。用户访问令牌须包含受众 <code>yq-billing</code>、布尔值 <code>yq_charge=true</code> 和对应客户端标识 <code>azp</code>。</li>
-<li>将应用登记为内部应用。在<a href="http://localhost:18090/#/charging">统一收费</a>点「关联收费项」，选择应用，填写客户端 ID、收费项代码、Lago 指标、单位和每单上限。价格来自 Lago。首期要求固定单价、无免费量。</li>
-</ol>
-<h3 id="_2">请求<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
-<p>本机网关地址为 <code>http://localhost:18082/billing/v1</code>。所有请求带 <code>X-Gravitee-Api-Key</code>。POST 使用 JSON，每次操作设置独立的 <code>Idempotency-Key</code>，最长 128 个字符。报价和创建收费单还需传 <code>Authorization: Bearer &lt;用户访问令牌&gt;</code>。</p>
-<table>
-<thead>
-<tr>
-<th>方法与相对路径</th>
-<th>JSON 请求体</th>
-<th>处理结果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>POST /quotes</code></td>
-<td><code>{"item":"document-page","max_units":10}</code></td>
-<td>返回 <code>quote_id</code>、单位、单价、最高费用和 <code>expires_at</code>。最长有效 5 分钟</td>
-</tr>
-<tr>
-<td><code>POST /charges</code></td>
-<td><code>{"quote_id":"&lt;报价编号&gt;","order_id":"job-01","confirmation_id":"ok-01","authorized_cents":20}</code></td>
-<td>返回 <code>charge_id</code> 和 <code>status</code>。仅在 <code>reserved</code> 时启动任务</td>
-</tr>
-<tr>
-<td><code>POST /charges/{id}/complete</code></td>
-<td><code>{"units":6,"result_id":"result-01"}</code></td>
-<td>确认实际用量，进入 <code>settling</code></td>
-</tr>
-<tr>
-<td><code>POST /charges/{id}/cancel</code></td>
-<td><code>{"reason":"任务未执行"}</code></td>
-<td>确认无应计费用，进入 <code>cancelling</code></td>
-</tr>
-<tr>
-<td><code>GET /charges/{id}</code></td>
-<td>无</td>
-<td>用 <code>charge_id</code> 查询状态、用量、实扣和释放金额</td>
-</tr>
-<tr>
-<td><code>GET /charges?order_id=job-01</code></td>
-<td>无</td>
-<td>原应用凭订阅密钥按自己的业务单号查单，返回与按收费单号查询相同的对象。找不到返回 404</td>
-</tr>
-</tbody>
-</table>
-<p>金额单位为人民币分。产品页面展示单价和最高费用。用户确认后，可信产品后端保存确认记录，提交唯一的 <code>confirmation_id</code>，并将 <code>authorized_cents</code> 设为报价的 <code>max_cents</code>。平台核验应用与用户身份及报价，依赖产品后端留存确认依据。应用不能指定付款账户或实扣金额。</p>
-<h3 id="_3">结果与重试<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
+<p><code>GET</code>、<code>HEAD</code> 和 <code>OPTIONS</code> 不得修改业务资源、余额、用量或收费状态。长任务使用 <code>POST</code> 提交，再用 <code>GET</code> 查询终态。流式响应只适用于产品明确声明的 <code>GET</code> 或 <code>POST</code>，连接关闭不代表成功。</p>
+<h2 id="url">URL 与参数<a class="headerlink" href="#url" title="Permanent link">¶</a></h2>
 <ul>
-<li><code>authorizing</code>、<code>settling</code> 和 <code>cancelling</code> 表示处理中。收到 HTTP 202 后查询原单。实扣未确认时 <code>charged_cents</code> 为 <code>null</code>。</li>
-<li><code>settled</code> 或 <code>cancelled</code> 表示资金处理完成。用 <code>charged_cents</code> 和 <code>released_cents</code> 展示结果。完成与取消互斥。</li>
-<li>余额不足返回 402。报价过期返回 409 和 <code>requote_required</code>，重新报价并取得用户确认。申请的用量不得超过收费项上限。</li>
-<li>响应丢失时使用原幂等键和原请求体重试。每个应用内业务订单号与确认编号均须唯一。重复提交相同结果不会重复扣款，冲突返回 409。其他应用查单返回 404。</li>
-<li>产品后端在首次建单前持久保存业务订单号。若建单响应丢失且用户会话已结束，可按业务订单号查询。返回 <code>reserved</code> 后，先核对本地任务是否已启动。若查询返回 404 且原请求仍在途中，继续查询或按原参数和原授权重试，避免另建一单。</li>
-<li>自创建起 15 分钟内未确认业务结果，或回报用量超过预留上限，订单进入 <code>review_required</code>。保留冻结，交由运营人员在 YQ Dev 核实。</li>
+<li>路径使用名词和主版本，例如 <code>/v1/documents/{document_id}</code>。</li>
+<li>路径标识用于定位资源，查询过滤和分页使用 query 参数。</li>
+<li>query 参数必须声明类型、默认值、排序规则和最大范围。</li>
+<li>请求体只表达业务输入，不能携带平台身份、客户账户、付款账户或计量结果。</li>
+<li>JSON 字段使用稳定名称。金额统一用人民币分的整数 <code>cents</code>，时间使用 RFC 3339 UTC。</li>
 </ul>
+<h2 id="_2">通用请求<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/{product-path}</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">gateway.example</span>
+<span class="na">X-Gravitee-Api-Key</span><span class="o">:</span> <span class="l">&lt;subscription-key&gt;</span>
+<span class="na">Idempotency-Key</span><span class="o">:</span> <span class="l">&lt;caller-request-id&gt;</span>
+<span class="na">X-Request-Id</span><span class="o">:</span> <span class="l">&lt;trace-id&gt;</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+<span class="na">Accept</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"input"</span><span class="p">:</span><span class="s2">"product-defined"</span><span class="p">}</span>
+</code></pre></div>
+<h2 id="_3">通用成功响应<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>200 OK</code></td>
+<td>同步查询或处理完成</td>
+</tr>
+<tr>
+<td><code>201 Created</code></td>
+<td>资源已创建，响应必须包含资源标识和可选 <code>Location</code></td>
+</tr>
+<tr>
+<td><code>202 Accepted</code></td>
+<td>已受理但未完成，响应必须包含 <code>run_id</code> 和状态查询信息</td>
+</tr>
+<tr>
+<td><code>204 No Content</code></td>
+<td>成功但无响应体，例如删除或无内容更新</td>
+</tr>
+<tr>
+<td><code>304 Not Modified</code></td>
+<td>客户带条件请求且资源未变化</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">通用错误响应<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>400</code></td>
+<td>JSON、参数、幂等键或请求结构无效</td>
+</tr>
+<tr>
+<td><code>401</code></td>
+<td>缺少或无效的认证凭证</td>
+</tr>
+<tr>
+<td><code>402</code></td>
+<td>余额或授权额度不足</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>应用、订阅、租户或资源无权访问</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td>产品、资源、任务或收费单不存在</td>
+</tr>
+<tr>
+<td><code>409</code></td>
+<td>幂等冲突、状态冲突或资源版本冲突</td>
+</tr>
+<tr>
+<td><code>412</code></td>
+<td><code>If-Match</code> 等条件不满足</td>
+</tr>
+<tr>
+<td><code>413</code></td>
+<td>请求或文件超过大小限制</td>
+</tr>
+<tr>
+<td><code>415</code></td>
+<td>不支持的媒体类型</td>
+</tr>
+<tr>
+<td><code>422</code></td>
+<td>字段语义有效但业务无法处理</td>
+</tr>
+<tr>
+<td><code>429</code></td>
+<td>网关限流或并发上限</td>
+</tr>
+<tr>
+<td><code>500</code></td>
+<td>平台内部错误</td>
+</tr>
+<tr>
+<td><code>502</code></td>
+<td>下游后端返回无效或失败响应</td>
+</tr>
+<tr>
+<td><code>503</code></td>
+<td>依赖不可用、配置或价格快照过期</td>
+</tr>
+<tr>
+<td><code>504</code></td>
+<td>超时且无法确认下游终态</td>
+</tr>
+</tbody>
+</table>
+<p>错误状态不能代替业务状态。<code>202</code>、<code>unknown</code> 和 <code>504</code> 都不能说明任务失败。调用方必须使用 <code>run_id</code> 查询终态。</p>
+<h2 id="_5">幂等与重试<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>平台以应用、产品、HTTP 方法、规范化路径和 <code>Idempotency-Key</code> 组成幂等范围，并保存请求体摘要。相同键和相同摘要返回原响应。相同键但摘要不同返回 <code>409 idempotency_conflict</code>。执行中重复请求返回 <code>409 request_in_progress</code> 或产品声明的等价状态。</p>
+<p>网络超时后只能使用原幂等键重试。若下游可能已经执行，平台必须先查询原 <code>run_id</code> 或业务订单，不能生成新键重跑。</p>
+<h2 id="_6">分页与条件请求<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>集合接口至少支持 <code>limit</code> 和 <code>cursor</code>。<code>limit</code> 必须有服务端上限。响应使用：</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"next_cursor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+</code></pre></div>
+<p>可变资源应提供 <code>ETag</code>。更新或删除可以要求 <code>If-Match</code>，版本不一致返回 <code>412</code>。产品不支持条件请求时必须在契约中明确说明。</p>
 
 
 
@@ -1165,7 +1134,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚">
         
           
-          <a href="integration.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 08 · 总体架构与组件集成">
+          <a href="protocols.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 04 · 协议基础">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -1175,20 +1144,20 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                08 · 总体架构与组件集成
+                04 · 协议基础
               </div>
             </div>
           </a>
         
         
           
-          <a href="extensions.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 10 · 服务扩展与运行设计">
+          <a href="agent-contract.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 06 · Agent 与 A2A 契约">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                10 · 服务扩展与运行设计
+                06 · Agent 与 A2A 契约
               </div>
             </div>
             <div class="md-footer__button md-icon">

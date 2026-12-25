@@ -186,7 +186,7 @@
           
   
   
-  平台设计说明
+  平台规范
 
         </a>
       </li>
@@ -277,7 +277,7 @@
   
   
   <span class="md-ellipsis">
-    平台设计说明
+    平台规范
     
   </span>
   
@@ -288,7 +288,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            平台设计说明
+            平台规范
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -304,7 +304,7 @@
   
   
   <span class="md-ellipsis">
-    01 · 平台总体设计
+    01 · 规范总览
     
   </span>
   
@@ -322,12 +322,12 @@
   
   
     <li class="md-nav__item">
-      <a href="scope.html" class="md-nav__link">
+      <a href="architecture-baseline.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    02 · 服务类型与职责边界
+    02 · 架构与边界
     
   </span>
   
@@ -345,12 +345,12 @@
   
   
     <li class="md-nav__item">
-      <a href="approach.html" class="md-nav__link">
+      <a href="domain-model.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    03 · 服务发布、订阅与访问控制
+    03 · 领域模型
     
   </span>
   
@@ -368,12 +368,12 @@
   
   
     <li class="md-nav__item">
-      <a href="assistant.html" class="md-nav__link">
+      <a href="protocols.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    04 · Agent 服务设计
+    04 · 协议基础
     
   </span>
   
@@ -391,12 +391,58 @@
   
   
     <li class="md-nav__item">
-      <a href="logic.html" class="md-nav__link">
+      <a href="http-contract.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    05 · 逻辑架构与数据一致性
+    05 · HTTP API 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · Agent 与 A2A 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metering-billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 · 用量与收费契约
     
   </span>
   
@@ -419,7 +465,7 @@
   
   
   <span class="md-ellipsis">
-    06 · 开源组件选型与自研范围
+    08 · 技术选型与自研范围
     
   </span>
   
@@ -437,104 +483,12 @@
   
   
     <li class="md-nav__item">
-      <a href="adaptation.html" class="md-nav__link">
+      <a href="evolution.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    07 · 核心关系与适配边界
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="integration.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    08 · 总体架构与组件集成
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="scenarios.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    09 · 接口契约与调用语义
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="extensions.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    10 · 服务扩展与运行设计
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="product-fit.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    11 · DREAM 产品体系与当前架构适配性
+    09 · 演进约束
     
   </span>
   
@@ -960,7 +914,7 @@
 </tr>
 <tr>
 <td>OCR 服务</td>
-<td>Tesseract OCR</td>
+<td>RapidOCR PP-OCRv6</td>
 <td><code>yq_ocr</code>，按处理页数</td>
 <td>可调用</td>
 <td>按订阅和余额</td>
@@ -1037,7 +991,7 @@
 <ul>
 <li>有效订阅可以进入 YQ Dev；</li>
 <li>余额不足时返回 <code>402 insufficient_balance</code>；</li>
-<li>余额充足时进入外部预付费链路；</li>
+<li>余额充足时进入预付费链路；</li>
 <li>调用成功后产生 Lago 用量并进入 Blnk 结算。</li>
 </ul>
 <h2 id="65-agent-mcp">6.5 Agent 和 MCP 验收<a class="headerlink" href="#65-agent-mcp" title="Permanent link">¶</a></h2>

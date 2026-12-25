@@ -1,6 +1,6 @@
-# 04　用量、内部套餐与外部结算
+# 04　用量、套餐与资金结算
 
-Gravitee 决定应用能访问哪个 API，YQ Dev 决定调用归属和用量，Lago 管理套餐与用量事件，Blnk 只处理外部预付费账户的资金动作。
+Gravitee 决定应用能访问哪个 API，YQ Dev 决定调用归属和用量，Lago 管理套餐与用量事件，Blnk 处理启用资金结算的客户账户。
 
 ## 内部应用的用量链路
 
@@ -23,7 +23,7 @@ API Key
 | --- | --- | --- | --- |
 | HTTP 回显 | HTTP 示例服务 | `yq_echo` | 1 次 |
 | 文本查询或文本处理 | HTTP 服务 | `yq_query` | 按服务绑定定义 |
-| OCR | Tesseract OCR | `yq_ocr` | 处理页数 |
+| OCR | RapidOCR PP-OCRv6 | `yq_ocr` | 处理页数 |
 | Agent | kagent + 模型 + MCP | `yq_agent` | 任务次数，附带任务级 Token 信息 |
 
 服务绑定中的“关联计量”指定指标和数量来源。按次服务的数量字段留空，平台记录 `units = 1`。按量服务从原始响应提取数量，例如 OCR 使用 `usage.processed_pages`。
@@ -43,11 +43,11 @@ API Key
 
 缓存超过约 10 分钟后，平台暂停内部账户的新调用，避免使用过期套餐执行。恢复 Lago 并完成同步后，调用自动恢复。
 
-## 外部预付费账户 { #external-prepaid }
+## 预付费账户 { #external-prepaid }
 
-外部账户使用 `api-cny-v1`。YQ Dev 在调用前按用量上限计算预留金额，并通过 Blnk 冻结余额。调用成功后按实际用量结算，释放剩余冻结金额，再向 Lago 投递用量事件。
+预付费账户使用 `api-cny-v1`。YQ Dev 在调用前按用量上限计算预留金额，并通过 Blnk 冻结余额。调用成功后按实际用量结算，释放剩余冻结金额，再向 Lago 投递用量事件。
 
-外部账户余额不足时返回 `402 insufficient_balance`。外部账户的充值、退款和真实资金收款当前未开放。本机保留 Blnk 接口和结算代码，用于后续接入真实支付。
+预付费账户余额不足时返回 `402 insufficient_balance`。充值、退款和真实资金收款当前未开放。本机保留 Blnk 接口和结算代码，用于后续接入真实支付。
 
 ## 单笔对账
 

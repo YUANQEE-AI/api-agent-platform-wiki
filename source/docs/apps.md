@@ -1,8 +1,8 @@
 # 02　应用与 API 订阅
 
-Gravitee 的 **Application** 代表调用程序。应用在 API 下订阅一个 **Plan**，订阅生效后取得 API Key。YQ Dev 再把应用关联到内部技术账户或外部账户。
+Gravitee 的 **Application** 代表调用程序。应用在 API 下订阅一个 **Plan**，订阅生效后取得 API Key。YQ Dev 再把应用关联到客户账户。内部技术账户可以作为特殊客户使用零价套餐，业务应用后端可以使用 Service Account 代客户调用。
 
-## 创建内部应用
+## 创建开发者应用
 
 当前试用使用 `robotdog-internel` 登录开发者门户。
 

@@ -4,7 +4,7 @@ Gravitee 传入可信应用 ID。YQ Dev 按应用绑定查找账户、服务和�
 
 ![本机部署图。网关调用 bridge。bridge 把内部调用标识交给 platform。platform 执行接口并记账。](images/integration.svg)
 
-*本机部署。绿色区域内有两个容器。只有 platform 读写额度账本。HTTP 回显和模拟 OCR 在该进程内执行。*
+*本机部署。绿色区域内有两个容器。只有 platform 读写额度账本。HTTP 回显调用 sample-api，OCR 调用独立的 RapidOCR PP-OCRv6 服务。*
 
 [下载 Mermaid 源文件](diagrams/integration.mmd)
 
@@ -17,7 +17,7 @@ Gravitee 传入可信应用 ID。YQ Dev 按应用绑定查找账户、服务和�
 | 业务适配服务 → 执行端 | 保留请求体，附带可信应用 ID、账户 ID 和幂等键。普通 API 使用 HTTP，Agent 使用 A2A。 | 后端不可达或响应映射失败时返回对应错误，并保留调用状态。 |
 | 兼容层 → 网关 | 回传 HTTP 状态和 JSON。保留上游提供的 `X-Request-Id` 或 `Idempotency-Replayed`。 | 连接失败、等待超时或响应解析失败返回 502。调用方用原幂等键查询同一请求的结果。 |
 
-以外部应用调用 OCR 为例：YQ Dev 按应用 ID 查到绑定，检查订阅和 OCR 服务权限，向 Tesseract 后端发送请求，并从响应中的 `usage.processed_pages` 读取页数。内部应用使用同一执行路径，但订阅 `internal-v1` 时跳过 Blnk 资金动作。
+以业务应用调用 OCR 为例：YQ Dev 按应用 ID 查到绑定，检查订阅和 OCR 服务权限，向配置的 OCR 后端发送请求，并从响应中的 `usage.processed_pages` 读取页数。本机 OCR 后端使用 RapidOCR PP-OCRv6。开发者应用、2C 应用和内部应用使用同一执行路径，订阅 `internal-v1` 时跳过 Blnk 资金动作。
 
 ## 迁移到目标设计
 

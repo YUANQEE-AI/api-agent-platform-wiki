@@ -188,7 +188,7 @@
           
   
   
-  平台设计说明
+  平台规范
 
         </a>
       </li>
@@ -279,7 +279,7 @@
   
   
   <span class="md-ellipsis">
-    平台设计说明
+    平台规范
     
   </span>
   
@@ -290,7 +290,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_1">
             <span class="md-nav__icon md-icon"></span>
-            平台设计说明
+            平台规范
           </label>
           <ul class="md-nav__list" data-md-scrollfix="">
             
@@ -306,7 +306,7 @@
   
   
   <span class="md-ellipsis">
-    01 · 平台总体设计
+    01 · 规范总览
     
   </span>
   
@@ -324,12 +324,12 @@
   
   
     <li class="md-nav__item">
-      <a href="scope.html" class="md-nav__link">
+      <a href="architecture-baseline.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    02 · 服务类型与职责边界
+    02 · 架构与边界
     
   </span>
   
@@ -347,12 +347,12 @@
   
   
     <li class="md-nav__item">
-      <a href="approach.html" class="md-nav__link">
+      <a href="domain-model.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    03 · 服务发布、订阅与访问控制
+    03 · 领域模型
     
   </span>
   
@@ -370,12 +370,12 @@
   
   
     <li class="md-nav__item">
-      <a href="assistant.html" class="md-nav__link">
+      <a href="protocols.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    04 · Agent 服务设计
+    04 · 协议基础
     
   </span>
   
@@ -393,12 +393,58 @@
   
   
     <li class="md-nav__item">
-      <a href="logic.html" class="md-nav__link">
+      <a href="http-contract.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    05 · 逻辑架构与数据一致性
+    05 · HTTP API 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · Agent 与 A2A 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metering-billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 · 用量与收费契约
     
   </span>
   
@@ -421,7 +467,7 @@
   
   
   <span class="md-ellipsis">
-    06 · 开源组件选型与自研范围
+    08 · 技术选型与自研范围
     
   </span>
   
@@ -439,104 +485,12 @@
   
   
     <li class="md-nav__item">
-      <a href="adaptation.html" class="md-nav__link">
+      <a href="evolution.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    07 · 核心关系与适配边界
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="integration.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    08 · 总体架构与组件集成
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="scenarios.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    09 · 接口契约与调用语义
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="extensions.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    10 · 服务扩展与运行设计
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="product-fit.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    11 · DREAM 产品体系与当前架构适配性
+    09 · 演进约束
     
   </span>
   
@@ -766,7 +720,7 @@
         <li class="md-nav__item">
   <a href="#external-prepaid" class="md-nav__link">
     <span class="md-ellipsis">
-      外部预付费账户
+      预付费账户
     </span>
   </a>
   
@@ -908,7 +862,7 @@
         <li class="md-nav__item">
   <a href="#external-prepaid" class="md-nav__link">
     <span class="md-ellipsis">
-      外部预付费账户
+      预付费账户
     </span>
   </a>
   
@@ -939,8 +893,8 @@
 
 
 
-<h1 id="04">04　用量、内部套餐与外部结算<a class="headerlink" href="#04" title="Permanent link">¶</a></h1>
-<p>Gravitee 决定应用能访问哪个 API，YQ Dev 决定调用归属和用量，Lago 管理套餐与用量事件，Blnk 只处理外部预付费账户的资金动作。</p>
+<h1 id="04">04　用量、套餐与资金结算<a class="headerlink" href="#04" title="Permanent link">¶</a></h1>
+<p>Gravitee 决定应用能访问哪个 API，YQ Dev 决定调用归属和用量，Lago 管理套餐与用量事件，Blnk 处理启用资金结算的客户账户。</p>
 <h2 id="_1">内部应用的用量链路<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
 <p>内部技术账户使用 <code>internal-v1</code>。当前套餐单价为零，因此内部调用不需要余额。</p>
 <div class="highlight"><pre><span></span><code>API Key
@@ -976,7 +930,7 @@
 </tr>
 <tr>
 <td>OCR</td>
-<td>Tesseract OCR</td>
+<td>RapidOCR PP-OCRv6</td>
 <td><code>yq_ocr</code></td>
 <td>处理页数</td>
 </tr>
@@ -1000,9 +954,9 @@
 <h2 id="lago">Lago 暂时不可用<a class="headerlink" href="#lago" title="Permanent link">¶</a></h2>
 <p>内部账户使用缓存中的套餐和价格。Lago 短暂不可用时，缓存仍在宽限期内可以支持调用，成功调用产生的事件进入 outbox。Lago 恢复后，后台按原交易编号补报事件。</p>
 <p>缓存超过约 10 分钟后，平台暂停内部账户的新调用，避免使用过期套餐执行。恢复 Lago 并完成同步后，调用自动恢复。</p>
-<h2 id="external-prepaid">外部预付费账户<a class="headerlink" href="#external-prepaid" title="Permanent link">¶</a></h2>
-<p>外部账户使用 <code>api-cny-v1</code>。YQ Dev 在调用前按用量上限计算预留金额，并通过 Blnk 冻结余额。调用成功后按实际用量结算，释放剩余冻结金额，再向 Lago 投递用量事件。</p>
-<p>外部账户余额不足时返回 <code>402 insufficient_balance</code>。外部账户的充值、退款和真实资金收款当前未开放。本机保留 Blnk 接口和结算代码，用于后续接入真实支付。</p>
+<h2 id="external-prepaid">预付费账户<a class="headerlink" href="#external-prepaid" title="Permanent link">¶</a></h2>
+<p>预付费账户使用 <code>api-cny-v1</code>。YQ Dev 在调用前按用量上限计算预留金额，并通过 Blnk 冻结余额。调用成功后按实际用量结算，释放剩余冻结金额，再向 Lago 投递用量事件。</p>
+<p>预付费账户余额不足时返回 <code>402 insufficient_balance</code>。充值、退款和真实资金收款当前未开放。本机保留 Blnk 接口和结算代码，用于后续接入真实支付。</p>
 <h2 id="_4">单笔对账<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ol>
 <li>从调用响应复制 <code>run_id</code>。</li>
