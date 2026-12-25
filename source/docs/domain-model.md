@@ -32,21 +32,6 @@
 
 ![领域对象关系图](images/domain-model.svg)
 
-```text
-principal → account_membership → customer_account
-principal + tenant → membership
-customer_account → application
-application → subscription → product
-application + tenant + request → run
-application + principal → entitlement
-run → usage_event
-run → quote / charge
-customer_account → topup_order → refund
-topup_order → channel_trade
-charge → invoice
-topup_order + charge → reconciliation_report
-```
-
 一个 `principal` 可以加入多个 `customer_account` 和 `tenant`。一个 `customer_account` 可以有多个主体成员，也可以拥有多个应用。`account_membership` 保存主体与客户账户的所有者、管理员或成员关系，`membership` 保存主体与租户的角色和状态，二者都不能用邮箱或用户名替代。个人账户通常由 `ensure` 幂等创建，组织账户由受控管理流程创建并邀请成员加入。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。`entitlement` 记录实际授权范围，不能由订阅名称或客户端字段推断。
 
 一个 `run` 只能属于一个应用范围。一个用量事件只能对应一个 `run`。收费单可以直接由自己的 `run` 产生事件，也可以关联子 `run`，但不能重复上报同一事实。
