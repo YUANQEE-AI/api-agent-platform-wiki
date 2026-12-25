@@ -6,9 +6,10 @@
 
 | 对象 | 稳定标识 | 语义 |
 | --- | --- | --- |
-| `principal` | `issuer + subject` | Keycloak 或其他 OIDC 身份主体 |
+| `principal` | `issuer + subject`，内部 `principal_id` 不透明 | Keycloak 或其他 OIDC 身份主体 |
 | `tenant` | `tenant_id` | 业务数据和资源的隔离边界 |
 | `customer_account` | `account_id` | 平台授权和账务归属 |
+| `account_membership` | `account_membership_id` | 主体加入客户账户的所有者、管理员或成员关系 |
 | `membership` | `membership_id` | 主体加入租户的角色、状态和生效范围 |
 | `application` | `application_id` | 调用程序、API Key 和订阅的归属 |
 | `product` | `product_id`、主版本 | 可订阅的 HTTP、OCR、模型或 Agent 能力 |
@@ -25,7 +26,7 @@
 ## 关系
 
 ```text
-principal → tenant / customer_account
+principal → account_membership → customer_account
 principal + tenant → membership
 customer_account → application
 application → subscription → product
@@ -35,7 +36,7 @@ run → usage_event
 run → quote / charge
 ```
 
-一个 `principal` 可以加入多个 `tenant`，一个 `tenant` 可以拥有多个 `customer_account` 或应用。`membership` 保存主体与租户的角色和状态，不能用邮箱或用户名替代。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。`entitlement` 记录实际授权范围，不能由订阅名称或客户端字段推断。
+一个 `principal` 可以加入多个 `customer_account` 和 `tenant`。一个 `customer_account` 可以有多个主体成员，也可以拥有多个应用。`account_membership` 保存主体与客户账户的所有者、管理员或成员关系，`membership` 保存主体与租户的角色和状态，二者都不能用邮箱或用户名替代。个人账户通常由 `ensure` 幂等创建，组织账户由受控管理流程创建并邀请成员加入。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。`entitlement` 记录实际授权范围，不能由订阅名称或客户端字段推断。
 
 一个 `run` 只能属于一个应用范围。一个用量事件只能对应一个 `run`。收费单可以直接由自己的 `run` 产生事件，也可以关联子 `run`，但不能重复上报同一事实。
 
@@ -48,6 +49,7 @@ run → quote / charge
 5. 订阅撤销后禁止新调用，历史记录仍可查询和对账。
 6. 零价套餐的金额为零，但不能省略用量和审计记录。
 7. 平台访问状态和租户成员关系独立保存。撤销一个成员关系不能删除主体，也不能改变历史账务归属。
+8. 账户成员关系和租户成员关系独立保存。移除账户成员不会删除主体，也不会自动撤销其在其他账户或租户中的关系。
 
 应用、产品和订阅都必须有显式生命周期状态。至少包括 `active`、`suspended`、`revoked` 和 `archived`。只有 `active` 的应用、产品和订阅可以创建新的 `run`，历史记录不因状态变化而删除。
 

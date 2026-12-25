@@ -29,6 +29,7 @@
 
 YQ Dev 自研以下平台语义：
 
+- 身份映射与账户开通 API，包括 `principal`、账户成员关系、租户成员关系和平台访问状态
 - `principal`、`tenant`、`customer_account`、`application` 和 `subscription` 的关联
 - 产品执行端绑定和资源级授权
 - Run、幂等、状态机和请求结果保存

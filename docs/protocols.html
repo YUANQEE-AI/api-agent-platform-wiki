@@ -440,10 +440,25 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="身份与账户协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      请求与响应示例
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       请求元数据
     </span>
@@ -452,7 +467,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      事件与回调协议
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       统一响应元数据
     </span>
@@ -461,7 +485,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       版本协议
     </span>
@@ -830,10 +854,25 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="身份与账户协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      请求与响应示例
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       请求元数据
     </span>
@@ -842,7 +881,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      事件与回调协议
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       统一响应元数据
     </span>
@@ -851,7 +899,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       版本协议
     </span>
@@ -888,6 +936,7 @@
 <th>操作</th>
 <th>方法与路径</th>
 <th>语义</th>
+<th>典型状态</th>
 </tr>
 </thead>
 <tbody>
@@ -895,38 +944,101 @@
 <td>确保主体</td>
 <td><code>POST /v1/identity/principals/ensure</code></td>
 <td>根据已验证的 OIDC 主体幂等创建或更新 <code>principal</code> 和关联的 <code>customer_account</code></td>
+<td><code>200</code>、<code>202</code></td>
 </tr>
 <tr>
 <td>查询账户</td>
 <td><code>GET /v1/identity/principals/{principal_id}/account</code></td>
 <td>返回主体的账户、状态、默认租户和平台访问状态</td>
+<td><code>200</code>、<code>404</code></td>
 </tr>
 <tr>
 <td>绑定租户</td>
 <td><code>PUT /v1/identity/principals/{principal_id}/memberships/{tenant_id}</code></td>
 <td>幂等创建或更新主体与租户的成员关系和角色</td>
+<td><code>200</code>、<code>201</code>、<code>409</code></td>
 </tr>
 <tr>
 <td>撤销租户成员关系</td>
 <td><code>DELETE /v1/identity/principals/{principal_id}/memberships/{tenant_id}</code></td>
 <td>撤销成员关系，保留历史调用和账务记录</td>
+<td><code>204</code>、<code>404</code></td>
 </tr>
 <tr>
 <td>授予或撤销平台访问</td>
 <td><code>PUT /v1/identity/principals/{principal_id}/access</code></td>
 <td>设置 <code>active</code>、<code>suspended</code> 或 <code>revoked</code>，用于平台级访问控制</td>
+<td><code>200</code>、<code>409</code></td>
 </tr>
 <tr>
 <td>查询成员关系</td>
 <td><code>GET /v1/identity/principals/{principal_id}/memberships</code></td>
 <td>返回主体所属租户、角色、状态和生效时间</td>
+<td><code>200</code>、<code>404</code></td>
 </tr>
 </tbody>
 </table>
+<p>面向已登录用户的业务应用应优先使用等价的当前主体路由，避免把可猜测的 <code>principal_id</code> 暴露给浏览器：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>方法与路径</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查询当前账户</td>
+<td><code>GET /v1/identity/me/account</code></td>
+<td>从已验证令牌解析主体并返回账户与访问状态</td>
+</tr>
+<tr>
+<td>查询当前成员关系</td>
+<td><code>GET /v1/identity/me/memberships</code></td>
+<td>返回当前主体有权查看的账户和租户成员关系</td>
+</tr>
+</tbody>
+</table>
+<p><code>/principals/{principal_id}</code> 路由用于受控后端和管理端。普通用户只能访问 <code>me</code> 路由，租户管理员只能访问自己租户范围，平台管理员才能跨租户访问。</p>
+<h3 id="_4">请求与响应示例<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
+<p><code>ensure</code> 的请求体只携带资料提示和业务默认值，主体主键从已验证的 OIDC 上下文取得：</p>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/identity/principals/ensure</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Authorization</span><span class="o">:</span> <span class="l">Bearer &lt;service-or-user-token&gt;</span>
+<span class="na">Idempotency-Key</span><span class="o">:</span> <span class="l">ensure-01J...</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"display_name"</span><span class="p">:</span><span class="s2">"Ada"</span><span class="p">,</span><span class="nt">"default_tenant_id"</span><span class="p">:</span><span class="s2">"tenant-demo"</span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"principal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"principal_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"prn_123"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"issuer"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://localhost:8080/realms/platform"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"subject"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kc-subject"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"account"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"account_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acct_123"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"account_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"person"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"active"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"provisioning_state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ready"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_123"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>首次开通允许返回 <code>202 Accepted</code>，并将 <code>provisioning_state</code> 设为 <code>pending</code>。同一幂等键必须返回同一主体和账户，不得因为重试创建第二个账户。</p>
+<p>成员关系写入的最小请求体如下：</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"role"</span><span class="p">:</span><span class="s2">"member"</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"active"</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"customer_onboarding"</span><span class="p">}</span>
+</code></pre></div>
+<p>平台访问变更的最小请求体如下：</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"suspended"</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"security_review"</span><span class="p">}</span>
+</code></pre></div>
+<p>账户访问变更至少支持 <code>active</code>、<code>suspended</code> 和 <code>revoked</code>。<code>revoked</code> 只能由平台管理员或账户所有者在受控流程中设置，恢复访问必须产生新的审计事件。</p>
 <p><code>ensure</code> 的主体标识必须来自已验证令牌的 <code>iss</code> 和 <code>sub</code>，或来自受信的内部签名上下文。服务端忽略请求体中同名的 <code>issuer</code>、<code>subject</code>、<code>account_id</code> 和 <code>tenant_id</code> 字段。邮箱、用户名和显示名称只能作为资料提示，不能改变主体归属。</p>
-<p>所有写操作都要求受控服务凭证和 <code>Idempotency-Key</code>。成员绑定、平台访问变更和撤销必须记录操作者、原因、旧状态、新状态和 <code>X-Request-Id</code>。普通用户只能确保自己的主体并读取自己的账户，租户管理员只能操作自己租户，平台管理员才能跨租户管理。任何操作都不能自行授予更高角色或绕过订阅授权。</p>
+<p>所有写操作都要求受控用户令牌或受控服务凭证，并带 <code>Idempotency-Key</code>。成员绑定、平台访问变更和撤销必须记录操作者、原因、旧状态、新状态和 <code>X-Request-Id</code>。普通用户只能确保自己的主体并读取自己的账户，租户管理员只能操作自己租户，平台管理员才能跨租户管理。任何操作都不能自行授予更高角色或绕过订阅授权。</p>
+<p>身份上下文按以下顺序解析：令牌的 <code>iss</code>、<code>sub</code> 和 <code>azp</code> 是可信来源，网关注入的应用标识用于确定 <code>application_id</code>，租户和账户必须从服务端成员关系与订阅状态推导。请求体、查询参数和客户端自定义身份头不能覆盖这些值。</p>
 <p>账户开通可以是同步完成，也可以返回 <code>202</code> 和 <code>provisioning_state=pending</code>。调用方使用主体或账户查询接口轮询，不得通过重复创建请求推进开通。开通失败返回稳定错误码，不能创建半成品账户后静默继续调用。</p>
-<h2 id="_4">请求元数据<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="_5">请求元数据<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -980,7 +1092,12 @@
 </table>
 <p>网关生成的应用标识属于可信元数据。业务适配层必须清除客户端提交的同名身份头，再使用网关签名或内部共享凭证校验来源。</p>
 <p>平台不得把客户端自定义的 <code>X-User-Id</code>、<code>X-Tenant-Id</code>、<code>X-Account-Id</code> 或等价头直接当作授权依据。需要向下游传递调用上下文时，使用内部签名的上下文或服务端查询结果。</p>
-<h2 id="_5">统一响应元数据<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h2 id="_6">事件与回调协议<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>异步产品可以通过状态查询提供结果，也可以向受控回调地址投递事件。回调不是业务成功的唯一依据，调用方仍可使用 <code>run_id</code> 查询最终状态。</p>
+<p>事件信封至少包含 <code>event_id</code>、<code>event_type</code>、<code>event_version</code>、<code>occurred_at</code>、<code>run_id</code>、<code>tenant_id</code>、<code>application_id</code> 和 <code>data</code>。事件编号全局唯一且不可复用，投递方使用签名请求头和时间戳防重放，接收方按 <code>event_id</code> 幂等处理。</p>
+<p>平台至少保留以下事件类型：<code>run.accepted</code>、<code>run.succeeded</code>、<code>run.failed</code>、<code>usage.recorded</code>、<code>charge.settled</code> 和 <code>charge.review_required</code>。投递失败按指数退避重试，超过策略上限进入死信或人工处理，不能重新执行原业务 Run。</p>
+<p>每个公开产品必须同时发布 OpenAPI 3.1 文档和可复用的 JSON Schema。文档至少覆盖路径、参数、请求与响应模型、<code>securitySchemes</code>、状态码、错误码、幂等要求、分页、异步状态查询和回调定义。示例可以使用本机地址，但不能把本机地址写进可部署的默认配置。</p>
+<h2 id="_7">统一响应元数据<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <p>成功或失败响应都应返回 <code>X-Request-Id</code>。已经创建或受理逻辑调用的响应应返回 <code>run_id</code>。异步结果必须提供查询地址或等价的状态查询字段。</p>
 <p>错误响应使用统一结构：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -994,7 +1111,7 @@
 </code></pre></div>
 <p><code>code</code> 是稳定机器可读值，<code>message</code> 可以本地化。调用方不得根据自然语言判断业务分支。</p>
 <p>错误码至少按认证、授权、参数、幂等、资源状态、额度、下游依赖和内部故障分类。新增错误码可以兼容，改变既有错误码语义属于破坏性变更。</p>
-<h2 id="_6">版本协议<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h2 id="_8">版本协议<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
 <p>外部路径使用 <code>/v1/</code> 这样的主版本。兼容变更可以增加可选字段和错误详情，不能删除字段、改变字段含义或收紧既有合法值。破坏性变更发布新的主版本和产品订阅。</p>
 <p>废弃接口必须先标记文档状态，并在响应中提供 <code>Deprecation</code> 或 <code>Sunset</code> 信息。事件和异步结果也遵循同样的版本兼容规则。</p>
 

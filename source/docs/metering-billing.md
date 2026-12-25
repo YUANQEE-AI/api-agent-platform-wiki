@@ -7,7 +7,8 @@
 ```json
 {
   "usage_event_id": "evt-123",
-  "transaction_id": "run-123",
+  "run_id": "run-123",
+  "transaction_id": "usage-run-123",
   "external_subscription_id": "lago-sub-123",
   "code": "yq_ocr",
   "timestamp": "2026-12-24T10:00:00Z",
@@ -21,7 +22,7 @@
 }
 ```
 
-同一 `transaction_id` 和指标只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。
+`run_id` 是平台内部逻辑调用编号，`transaction_id` 是投递给 Lago 或其他计量后端的稳定外部交易编号。二者都必须可回溯到同一个 Run。相同 `transaction_id`、指标编码和账期只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。
 
 用量事件必须能够回溯到产品版本、应用、租户、订阅、计量单位和 `run_id`。事件一旦写入不可修改，纠错通过冲正或更正事件完成。Lago 的外部事件编号由平台稳定生成，重复投递必须得到同一幂等结果。
 

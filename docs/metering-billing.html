@@ -880,7 +880,8 @@
 <h2 id="_2">用量事件<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"usage_event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evt-123"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run-123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run-123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"transaction_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usage-run-123"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"external_subscription_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lago-sub-123"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"yq_ocr"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-24T10:00:00Z"</span><span class="p">,</span>
@@ -893,7 +894,7 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>同一 <code>transaction_id</code> 和指标只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。</p>
+<p><code>run_id</code> 是平台内部逻辑调用编号，<code>transaction_id</code> 是投递给 Lago 或其他计量后端的稳定外部交易编号。二者都必须可回溯到同一个 Run。相同 <code>transaction_id</code>、指标编码和账期只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。</p>
 <p>用量事件必须能够回溯到产品版本、应用、租户、订阅、计量单位和 <code>run_id</code>。事件一旦写入不可修改，纠错通过冲正或更正事件完成。Lago 的外部事件编号由平台稳定生成，重复投递必须得到同一幂等结果。</p>
 <h2 id="_3">计量来源<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <table>

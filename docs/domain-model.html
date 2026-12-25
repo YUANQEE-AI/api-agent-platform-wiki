@@ -871,7 +871,7 @@
 <tbody>
 <tr>
 <td><code>principal</code></td>
-<td><code>issuer + subject</code></td>
+<td><code>issuer + subject</code>，内部 <code>principal_id</code> 不透明</td>
 <td>Keycloak 或其他 OIDC 身份主体</td>
 </tr>
 <tr>
@@ -883,6 +883,11 @@
 <td><code>customer_account</code></td>
 <td><code>account_id</code></td>
 <td>平台授权和账务归属</td>
+</tr>
+<tr>
+<td><code>account_membership</code></td>
+<td><code>account_membership_id</code></td>
+<td>主体加入客户账户的所有者、管理员或成员关系</td>
 </tr>
 <tr>
 <td><code>membership</code></td>
@@ -947,7 +952,7 @@
 </tbody>
 </table>
 <h2 id="_3">关系<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code>principal → tenant / customer_account
+<div class="highlight"><pre><span></span><code>principal → account_membership → customer_account
 principal + tenant → membership
 customer_account → application
 application → subscription → product
@@ -956,7 +961,7 @@ application + principal → entitlement
 run → usage_event
 run → quote / charge
 </code></pre></div>
-<p>一个 <code>principal</code> 可以加入多个 <code>tenant</code>，一个 <code>tenant</code> 可以拥有多个 <code>customer_account</code> 或应用。<code>membership</code> 保存主体与租户的角色和状态，不能用邮箱或用户名替代。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。<code>entitlement</code> 记录实际授权范围，不能由订阅名称或客户端字段推断。</p>
+<p>一个 <code>principal</code> 可以加入多个 <code>customer_account</code> 和 <code>tenant</code>。一个 <code>customer_account</code> 可以有多个主体成员，也可以拥有多个应用。<code>account_membership</code> 保存主体与客户账户的所有者、管理员或成员关系，<code>membership</code> 保存主体与租户的角色和状态，二者都不能用邮箱或用户名替代。个人账户通常由 <code>ensure</code> 幂等创建，组织账户由受控管理流程创建并邀请成员加入。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。<code>entitlement</code> 记录实际授权范围，不能由订阅名称或客户端字段推断。</p>
 <p>一个 <code>run</code> 只能属于一个应用范围。一个用量事件只能对应一个 <code>run</code>。收费单可以直接由自己的 <code>run</code> 产生事件，也可以关联子 <code>run</code>，但不能重复上报同一事实。</p>
 <h2 id="_4">不变量<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ol>
@@ -967,6 +972,7 @@ run → quote / charge
 <li>订阅撤销后禁止新调用，历史记录仍可查询和对账。</li>
 <li>零价套餐的金额为零，但不能省略用量和审计记录。</li>
 <li>平台访问状态和租户成员关系独立保存。撤销一个成员关系不能删除主体，也不能改变历史账务归属。</li>
+<li>账户成员关系和租户成员关系独立保存。移除账户成员不会删除主体，也不会自动撤销其在其他账户或租户中的关系。</li>
 </ol>
 <p>应用、产品和订阅都必须有显式生命周期状态。至少包括 <code>active</code>、<code>suspended</code>、<code>revoked</code> 和 <code>archived</code>。只有 <code>active</code> 的应用、产品和订阅可以创建新的 <code>run</code>，历史记录不因状态变化而删除。</p>
 <h2 id="_5">状态<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>

@@ -12,18 +12,76 @@
 
 YQ Dev 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。
 
+| 操作 | 方法与路径 | 语义 | 典型状态 |
+| --- | --- | --- | --- |
+| 确保主体 | `POST /v1/identity/principals/ensure` | 根据已验证的 OIDC 主体幂等创建或更新 `principal` 和关联的 `customer_account` | `200`、`202` |
+| 查询账户 | `GET /v1/identity/principals/{principal_id}/account` | 返回主体的账户、状态、默认租户和平台访问状态 | `200`、`404` |
+| 绑定租户 | `PUT /v1/identity/principals/{principal_id}/memberships/{tenant_id}` | 幂等创建或更新主体与租户的成员关系和角色 | `200`、`201`、`409` |
+| 撤销租户成员关系 | `DELETE /v1/identity/principals/{principal_id}/memberships/{tenant_id}` | 撤销成员关系，保留历史调用和账务记录 | `204`、`404` |
+| 授予或撤销平台访问 | `PUT /v1/identity/principals/{principal_id}/access` | 设置 `active`、`suspended` 或 `revoked`，用于平台级访问控制 | `200`、`409` |
+| 查询成员关系 | `GET /v1/identity/principals/{principal_id}/memberships` | 返回主体所属租户、角色、状态和生效时间 | `200`、`404` |
+
+面向已登录用户的业务应用应优先使用等价的当前主体路由，避免把可猜测的 `principal_id` 暴露给浏览器：
+
 | 操作 | 方法与路径 | 语义 |
 | --- | --- | --- |
-| 确保主体 | `POST /v1/identity/principals/ensure` | 根据已验证的 OIDC 主体幂等创建或更新 `principal` 和关联的 `customer_account` |
-| 查询账户 | `GET /v1/identity/principals/{principal_id}/account` | 返回主体的账户、状态、默认租户和平台访问状态 |
-| 绑定租户 | `PUT /v1/identity/principals/{principal_id}/memberships/{tenant_id}` | 幂等创建或更新主体与租户的成员关系和角色 |
-| 撤销租户成员关系 | `DELETE /v1/identity/principals/{principal_id}/memberships/{tenant_id}` | 撤销成员关系，保留历史调用和账务记录 |
-| 授予或撤销平台访问 | `PUT /v1/identity/principals/{principal_id}/access` | 设置 `active`、`suspended` 或 `revoked`，用于平台级访问控制 |
-| 查询成员关系 | `GET /v1/identity/principals/{principal_id}/memberships` | 返回主体所属租户、角色、状态和生效时间 |
+| 查询当前账户 | `GET /v1/identity/me/account` | 从已验证令牌解析主体并返回账户与访问状态 |
+| 查询当前成员关系 | `GET /v1/identity/me/memberships` | 返回当前主体有权查看的账户和租户成员关系 |
+
+`/principals/{principal_id}` 路由用于受控后端和管理端。普通用户只能访问 `me` 路由，租户管理员只能访问自己租户范围，平台管理员才能跨租户访问。
+
+### 请求与响应示例
+
+`ensure` 的请求体只携带资料提示和业务默认值，主体主键从已验证的 OIDC 上下文取得：
+
+```http
+POST /v1/identity/principals/ensure HTTP/1.1
+Authorization: Bearer <service-or-user-token>
+Idempotency-Key: ensure-01J...
+Content-Type: application/json
+
+{"display_name":"Ada","default_tenant_id":"tenant-demo"}
+```
+
+```json
+{
+  "principal": {
+    "principal_id": "prn_123",
+    "issuer": "http://localhost:8080/realms/platform",
+    "subject": "kc-subject",
+    "status": "active"
+  },
+  "account": {
+    "account_id": "acct_123",
+    "account_type": "person",
+    "status": "active"
+  },
+  "provisioning_state": "ready",
+  "request_id": "req_123"
+}
+```
+
+首次开通允许返回 `202 Accepted`，并将 `provisioning_state` 设为 `pending`。同一幂等键必须返回同一主体和账户，不得因为重试创建第二个账户。
+
+成员关系写入的最小请求体如下：
+
+```json
+{"role":"member","status":"active","reason":"customer_onboarding"}
+```
+
+平台访问变更的最小请求体如下：
+
+```json
+{"status":"suspended","reason":"security_review"}
+```
+
+账户访问变更至少支持 `active`、`suspended` 和 `revoked`。`revoked` 只能由平台管理员或账户所有者在受控流程中设置，恢复访问必须产生新的审计事件。
 
 `ensure` 的主体标识必须来自已验证令牌的 `iss` 和 `sub`，或来自受信的内部签名上下文。服务端忽略请求体中同名的 `issuer`、`subject`、`account_id` 和 `tenant_id` 字段。邮箱、用户名和显示名称只能作为资料提示，不能改变主体归属。
 
-所有写操作都要求受控服务凭证和 `Idempotency-Key`。成员绑定、平台访问变更和撤销必须记录操作者、原因、旧状态、新状态和 `X-Request-Id`。普通用户只能确保自己的主体并读取自己的账户，租户管理员只能操作自己租户，平台管理员才能跨租户管理。任何操作都不能自行授予更高角色或绕过订阅授权。
+所有写操作都要求受控用户令牌或受控服务凭证，并带 `Idempotency-Key`。成员绑定、平台访问变更和撤销必须记录操作者、原因、旧状态、新状态和 `X-Request-Id`。普通用户只能确保自己的主体并读取自己的账户，租户管理员只能操作自己租户，平台管理员才能跨租户管理。任何操作都不能自行授予更高角色或绕过订阅授权。
+
+身份上下文按以下顺序解析：令牌的 `iss`、`sub` 和 `azp` 是可信来源，网关注入的应用标识用于确定 `application_id`，租户和账户必须从服务端成员关系与订阅状态推导。请求体、查询参数和客户端自定义身份头不能覆盖这些值。
 
 账户开通可以是同步完成，也可以返回 `202` 和 `provisioning_state=pending`。调用方使用主体或账户查询接口轮询，不得通过重复创建请求推进开通。开通失败返回稳定错误码，不能创建半成品账户后静默继续调用。
 
@@ -43,6 +101,16 @@ YQ Dev 提供身份映射和平台账户开通能力，但不保存密码、不�
 网关生成的应用标识属于可信元数据。业务适配层必须清除客户端提交的同名身份头，再使用网关签名或内部共享凭证校验来源。
 
 平台不得把客户端自定义的 `X-User-Id`、`X-Tenant-Id`、`X-Account-Id` 或等价头直接当作授权依据。需要向下游传递调用上下文时，使用内部签名的上下文或服务端查询结果。
+
+## 事件与回调协议
+
+异步产品可以通过状态查询提供结果，也可以向受控回调地址投递事件。回调不是业务成功的唯一依据，调用方仍可使用 `run_id` 查询最终状态。
+
+事件信封至少包含 `event_id`、`event_type`、`event_version`、`occurred_at`、`run_id`、`tenant_id`、`application_id` 和 `data`。事件编号全局唯一且不可复用，投递方使用签名请求头和时间戳防重放，接收方按 `event_id` 幂等处理。
+
+平台至少保留以下事件类型：`run.accepted`、`run.succeeded`、`run.failed`、`usage.recorded`、`charge.settled` 和 `charge.review_required`。投递失败按指数退避重试，超过策略上限进入死信或人工处理，不能重新执行原业务 Run。
+
+每个公开产品必须同时发布 OpenAPI 3.1 文档和可复用的 JSON Schema。文档至少覆盖路径、参数、请求与响应模型、`securitySchemes`、状态码、错误码、幂等要求、分页、异步状态查询和回调定义。示例可以使用本机地址，但不能把本机地址写进可部署的默认配置。
 
 ## 统一响应元数据
 

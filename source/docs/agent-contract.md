@@ -40,7 +40,7 @@ Kagent 版本可能提供 JSON-RPC over HTTP 或 gRPC binding。采用 JSON-RPC 
 
 上例是 JSON-RPC binding 的示例。它不是外部 API 的格式要求，也不限制 Kagent 使用 gRPC 或其他兼容 binding。YQ Dev 必须把不同 binding 的结果归一到平台 `run` 状态和错误结构。
 
-平台将 A2A 结果映射为 `accepted`、`running`、`completed`、`failed`、`cancelled` 或 `unknown`，并在外部 HTTP 契约中分别对应平台 `run` 的受理、运行、成功、失败、取消和未知语义。A2A 连接断开不能直接映射为 `failed`，必须查询或保留 `unknown`。
+平台将 A2A 结果映射为平台 `run` 的 `accepted`、`running`、`succeeded`、`failed`、`cancelled` 或 `unknown`。A2A 的 `completed`、`success` 等部署方状态统一映射为 `succeeded`，外部 HTTP 契约不暴露另一套终态名称。A2A 连接断开不能直接映射为 `failed`，必须查询或保留 `unknown`。
 
 Agent 输入可以是文本、结构化 JSON 或受控文件引用。文件引用必须先通过业务应用和平台授权校验，Agent 不能根据输入字段自行扩大租户、工具或文件访问范围。异步任务的超时、取消和重试都使用原 `run_id` 与幂等键协调，不能因为重新连接就创建新的逻辑任务。
 

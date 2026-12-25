@@ -575,6 +575,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      协议验收
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -841,6 +850,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      协议验收
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -912,6 +930,15 @@
 <li>API、事件和 Agent 结果优先做向后兼容的增量变更。破坏性变更必须发布新的主版本并保留迁移窗口。</li>
 <li><code>issuer + subject</code>、<code>application_id</code>、<code>subscription_id</code>、<code>run_id</code>、<code>usage_event_id</code> 和 <code>charge_id</code> 的语义与唯一性不能改变。</li>
 <li>更换下游供应商时保留产品级字段、用量单位、错误分类和对账引用，供应商专有字段放入扩展区域。</li>
+</ul>
+<h2 id="_6">协议验收<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<p>新产品进入可用状态前至少通过以下验收：</p>
+<ul>
+<li>OpenAPI 3.1 和 JSON Schema 可生成客户端并通过结构校验。</li>
+<li>认证、租户隔离、账户归属和应用订阅矩阵有正向与越权用例。</li>
+<li>重复请求、超时重试、状态冲突和未知下游终态使用同一 <code>Idempotency-Key</code> 验证。</li>
+<li><code>run_id</code>、用量事件、Lago 记录和 Blnk 交易能够完成成功、失败、零价和人工复核对账。</li>
+<li>API、事件、审计记录和错误码都包含版本、请求标识与可追溯的关联字段。</li>
 </ul>
 
 
