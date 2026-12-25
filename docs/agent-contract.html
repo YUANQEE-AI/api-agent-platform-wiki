@@ -876,7 +876,8 @@
 </table>
 <p>任务请求至少包含 <code>input</code>、可选 <code>session_id</code>、执行约束和业务 <code>tenant_id</code> 的服务端绑定。不能由请求体指定模型、工具权限或其他租户资源，除非产品契约明确允许。</p>
 <h2 id="a2a">A2A 映射<a class="headerlink" href="#a2a" title="Permanent link">¶</a></h2>
-<p>YQ Dev 将外部请求转换为 A2A <code>SendMessage</code>。<code>run_id</code> 作为平台调用标识，A2A 的 <code>messageId</code> 作为一次内部消息标识，<code>contextId</code> 只表示 Agent 会话上下文。</p>
+<p>YQ Dev 将外部请求转换为部署版本支持的 A2A binding。外部产品始终保持统一 HTTP 契约，不能把 Kagent 的传输方式、端口或内部对象直接暴露给调用方。适配器启动或刷新 Agent 配置时，应读取 Agent Card 或等价的能力描述，确认支持的输入输出模式、流式能力、任务操作和协议版本。</p>
+<p>Kagent 版本可能提供 JSON-RPC over HTTP 或 gRPC binding。采用 JSON-RPC 时使用 <code>SendMessage</code> 等 A2A 方法，采用 gRPC 时使用对应的 A2A service。部署要求的 <code>A2A-Version</code>、认证元数据和 endpoint 必须由适配器配置或能力发现确定，不能硬编码为某一个发行版的默认值。<code>run_id</code> 作为平台调用标识，A2A 的 <code>messageId</code> 作为一次内部消息标识，<code>contextId</code> 只表示 Agent 会话上下文。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"jsonrpc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"message-123"</span><span class="p">,</span>
@@ -892,6 +893,7 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>上例是 JSON-RPC binding 的示例。它不是外部 API 的格式要求，也不限制 Kagent 使用 gRPC 或其他兼容 binding。YQ Dev 必须把不同 binding 的结果归一到平台 <code>run</code> 状态和错误结构。</p>
 <p>平台将 A2A 结果映射为 <code>accepted</code>、<code>running</code>、<code>completed</code>、<code>failed</code>、<code>cancelled</code> 或 <code>unknown</code>，并在外部 HTTP 契约中分别对应平台 <code>run</code> 的受理、运行、成功、失败、取消和未知语义。A2A 连接断开不能直接映射为 <code>failed</code>，必须查询或保留 <code>unknown</code>。</p>
 <p>Agent 输入可以是文本、结构化 JSON 或受控文件引用。文件引用必须先通过业务应用和平台授权校验，Agent 不能根据输入字段自行扩大租户、工具或文件访问范围。异步任务的超时、取消和重试都使用原 <code>run_id</code> 与幂等键协调，不能因为重新连接就创建新的逻辑任务。</p>
 <h2 id="_1">工具和模型边界<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>

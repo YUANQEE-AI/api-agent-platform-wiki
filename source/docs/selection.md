@@ -12,6 +12,19 @@
 | 资金账本 | Blnk | 钱包、冻结、扣款、释放和流水 |
 | 平台控制层 | YQ Dev | 统一维护跨组件关系、调用状态、幂等、收费和对账 |
 
+## 协议落点
+
+| 协议或能力 | 主要组件 | 结论 | 必要的自研边界 |
+| --- | --- | --- | --- |
+| OIDC、Authorization Code、PKCE、Service Account | Keycloak、业务应用 | 支持 | 应用验证令牌并把 `issuer + subject` 映射到平台主体 |
+| API Key、OAuth2、JWT、Plan、Subscription | Gravitee、Keycloak | 支持 | YQ Dev 关联应用、订阅、客户账户和产品授权 |
+| 统一 HTTP API | Gravitee、FastAPI、YQ Dev | 支持 | YQ Dev 提供 `run_id`、幂等、错误、计量和资源级授权 |
+| A2A Agent 调用 | Kagent、YQ Dev | 支持，需适配部署版本 | YQ Dev 读取 Agent Card，适配 JSON-RPC 或 gRPC binding，并归一任务状态 |
+| 用量事件与账单 | Lago、YQ Dev | 支持 | YQ Dev 负责 Outbox、事件幂等、`run_id` 关联和对账 |
+| 资金冻结、扣款、释放 | Blnk、YQ Dev | 支持 | YQ Dev 固定报价快照并编排收费状态，Blnk 保存资金事实 |
+
+这套技术选型支持 Wiki 定义的协议组合，但支持形式是“开源组件提供基础协议，YQ Dev 提供平台统一契约”。它不要求侵入 Keycloak、Gravitee、Kagent、Lago 或 Blnk 的核心实现。A2A 是当前最需要做版本兼容测试的一层，其他组件的主要工作是 API 配置、身份映射和业务适配。
+
 ## 自研边界
 
 YQ Dev 自研以下平台语义：
