@@ -431,6 +431,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="身份协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#认证上下文" class="md-nav__link">
+    <span class="md-ellipsis">
+      认证上下文
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -883,6 +898,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="身份协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#认证上下文" class="md-nav__link">
+    <span class="md-ellipsis">
+      认证上下文
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -981,6 +1011,72 @@
 <h2 id="身份协议">身份协议<a class="headerlink" href="#身份协议" title="Permanent link">¶</a></h2>
 <p>人类用户使用 OIDC Authorization Code 加 PKCE。后端验证签名、<code>iss</code>、<code>aud</code>、<code>exp</code>、<code>nbf</code>、<code>sub</code>、<code>azp</code>、客户端和角色，并按服务端映射解析租户与账户。服务间调用使用 Keycloak Service Account 或平台受控凭证。令牌过期、签名密钥轮换和撤销都由身份提供方的公开元数据与 JWKS 处理，业务应用不得把邮箱或用户名当作身份主键。</p>
 <p>平台 API Key 由 Gravitee 订阅生成，只标识调用应用。业务应用的最终客户身份由业务应用保存，并通过可信的服务端关联到 <code>tenant_id</code> 或客户账户。</p>
+<h3 id="认证上下文">认证上下文<a class="headerlink" href="#认证上下文" title="Permanent link">¶</a></h3>
+<p>网关和身份层完成认证后，平台把调用归一为内部认证上下文。这个上下文由服务端生成，客户端不能在请求体或自定义请求头中提交、覆盖或伪造。</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"application_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"app_docdesk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"client_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"svc_docdesk_worker"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"principal_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"auth_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"client_credentials"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ocr.invoke"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"access_grant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"grant_123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tenant_demo"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_123"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>字段含义如下：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>来源</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>application_id</code></td>
+<td>Gravitee 应用绑定或受信服务映射</td>
+<td>当前调用所属的应用</td>
+</tr>
+<tr>
+<td><code>client_id</code></td>
+<td>Keycloak <code>azp</code>、Service Account 或 API Key 映射</td>
+<td>实际发起请求的程序身份</td>
+</tr>
+<tr>
+<td><code>principal_id</code></td>
+<td>已验证的用户令牌和 YQ Dev 主体映射</td>
+<td>人类身份。后台任务没有人类操作者时为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>auth_method</code></td>
+<td>验证结果</td>
+<td>例如 <code>api_key</code>、<code>client_credentials</code> 或 <code>jwt</code></td>
+</tr>
+<tr>
+<td><code>scopes</code></td>
+<td>令牌和访问授权</td>
+<td>当前调用允许执行的操作</td>
+</tr>
+<tr>
+<td><code>access_grant_id</code></td>
+<td>YQ Dev 访问授权</td>
+<td>应用调用产品的授权关系</td>
+</tr>
+<tr>
+<td><code>tenant_id</code></td>
+<td>成员关系、应用绑定或业务上下文</td>
+<td>服务端解析出的租户范围</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td>请求头或平台生成</td>
+<td>链路和审计关联标识</td>
+</tr>
+</tbody>
+</table>
+<p><code>principal_id</code> 为空只表示该调用由后台服务账号发起。此时审计主体使用 <code>client_id</code>，应用、访问授权、Run、用量事件和审计事件仍然必须存在。需要记录用户行为的业务应用应同时传递经服务端验证的用户上下文，不能把客户端提交的 <code>X-User-Id</code> 当作 <code>principal_id</code>。</p>
 <h2 id="身份与账户协议">身份与账户协议<a class="headerlink" href="#身份与账户协议" title="Permanent link">¶</a></h2>
 <p>YQ Dev 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。</p>
 <table>

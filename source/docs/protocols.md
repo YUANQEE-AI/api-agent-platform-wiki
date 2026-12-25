@@ -8,6 +8,38 @@
 
 平台 API Key 由 Gravitee 订阅生成，只标识调用应用。业务应用的最终客户身份由业务应用保存，并通过可信的服务端关联到 `tenant_id` 或客户账户。
 
+### 认证上下文
+
+网关和身份层完成认证后，平台把调用归一为内部认证上下文。这个上下文由服务端生成，客户端不能在请求体或自定义请求头中提交、覆盖或伪造。
+
+```json
+{
+  "application_id": "app_docdesk",
+  "client_id": "svc_docdesk_worker",
+  "principal_id": null,
+  "auth_method": "client_credentials",
+  "scopes": ["ocr.invoke"],
+  "access_grant_id": "grant_123",
+  "tenant_id": "tenant_demo",
+  "request_id": "req_123"
+}
+```
+
+字段含义如下：
+
+| 字段 | 来源 | 说明 |
+| --- | --- | --- |
+| `application_id` | Gravitee 应用绑定或受信服务映射 | 当前调用所属的应用 |
+| `client_id` | Keycloak `azp`、Service Account 或 API Key 映射 | 实际发起请求的程序身份 |
+| `principal_id` | 已验证的用户令牌和 YQ Dev 主体映射 | 人类身份。后台任务没有人类操作者时为 `null` |
+| `auth_method` | 验证结果 | 例如 `api_key`、`client_credentials` 或 `jwt` |
+| `scopes` | 令牌和访问授权 | 当前调用允许执行的操作 |
+| `access_grant_id` | YQ Dev 访问授权 | 应用调用产品的授权关系 |
+| `tenant_id` | 成员关系、应用绑定或业务上下文 | 服务端解析出的租户范围 |
+| `request_id` | 请求头或平台生成 | 链路和审计关联标识 |
+
+`principal_id` 为空只表示该调用由后台服务账号发起。此时审计主体使用 `client_id`，应用、访问授权、Run、用量事件和审计事件仍然必须存在。需要记录用户行为的业务应用应同时传递经服务端验证的用户上下文，不能把客户端提交的 `X-User-Id` 当作 `principal_id`。
+
 ## 身份与账户协议
 
 YQ Dev 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。
