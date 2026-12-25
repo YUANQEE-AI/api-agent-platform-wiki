@@ -1,0 +1,25 @@
+digraph topup {
+  graph [rankdir=TB, bgcolor="transparent", pad="0.12", nodesep=0.35, ranksep=0.35, splines=spline, fontname="Arial"];
+  node [shape=box, style="rounded,filled", color="#0f766e", fillcolor="#ecfdf5", fontname="Arial", fontsize=12, margin="0.14,0.09"];
+  edge [color="#64748b", penwidth=1.1, arrowsize=0.65, fontname="Arial", fontsize=10, fontcolor="#475569"];
+
+  created [label="created"];
+  pending [label="channel_pending"];
+  paid [label="paid", fillcolor="#fef3c7", color="#b45309"];
+  crediting [label="crediting"];
+  credited [label="credited", fillcolor="#dcfce7", color="#15803d"];
+  closed [label="closed", fillcolor="#f1f5f9", color="#64748b"];
+  expired [label="expired", fillcolor="#f1f5f9", color="#64748b"];
+  review [label="review_required", fillcolor="#fee2e2", color="#b91c1c"];
+  created -> pending [label="签发支付参数"];
+  pending -> paid [label="渠道确认收款"];
+  paid -> crediting [label="Blnk 入账"];
+  crediting -> credited [label="交易成功"];
+  created -> closed [label="关闭"];
+  pending -> expired [label="超时"];
+  crediting -> review [label="金额或回执异常"];
+  {rank=same; created; closed;}
+  {rank=same; pending; expired;}
+  {rank=same; crediting; review;}
+}
+

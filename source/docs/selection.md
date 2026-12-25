@@ -22,6 +22,7 @@
 | A2A Agent 调用 | Kagent、YQ Dev | 支持，需适配部署版本 | YQ Dev 读取 Agent Card，适配 JSON-RPC 或 gRPC binding，并归一任务状态 |
 | 用量事件与账单 | Lago、YQ Dev | 支持 | YQ Dev 负责 Outbox、事件幂等、`run_id` 关联和对账 |
 | 资金冻结、扣款、释放 | Blnk、YQ Dev | 支持 | YQ Dev 固定报价快照并编排收费状态，Blnk 保存资金事实 |
+| 在线充值、退款、发票与对账 | 渠道适配器、Blnk、Lago、YQ Dev | 支持 | YQ Dev 自研渠道适配层、退款状态机、开票档案和四栏对账，不修改渠道 SDK 和开源核心 |
 
 这套技术选型支持 Wiki 定义的协议组合，但支持形式是“开源组件提供基础协议，YQ Dev 提供平台统一契约”。它不要求侵入 Keycloak、Gravitee、Kagent、Lago 或 Blnk 的核心实现。A2A 是当前最需要做版本兼容测试的一层，其他组件的主要工作是 API 配置、身份映射和业务适配。
 
@@ -35,6 +36,7 @@ YQ Dev 自研以下平台语义：
 - Run、幂等、状态机和请求结果保存
 - Usage Event Outbox、Lago 投递和用量对账
 - 报价、收费单、Blnk 交易编排和统一收费接口
+- 在线充值的渠道适配、退款审批与执行、税务发票档案和资金对账
 - 运营审计、异常处理和跨系统关联
 
 平台不重新实现 Keycloak 登录、Gravitee 网关、Kagent 编排、Lago 计费或 Blnk 钱包。接入通过公开 API、协议和配置完成，不修改开源核心。

@@ -22,6 +22,7 @@
 4. 业务服务负责资源级授权，产品订阅不等于资源访问权。
 5. 结果、用量和收费通过同一个 `run_id` 关联，重试不能重复执行或重复计量。
 6. 零价套餐跳过资金动作，但仍保留 Run、审计和用量事件。
+7. 充值、退款、税务发票和资金对账各有唯一事实来源。渠道只收款，Blnk 只记账，Lago 只计价，开票不改资金状态。
 
 ## 规范目录
 
@@ -31,6 +32,7 @@
 - [HTTP API 契约](http-contract.md)
 - [Agent 与 A2A 契约](agent-contract.md)
 - [用量与收费契约](metering-billing.md)
+- [充值、退款与对账契约](payment-contract.md)
 - [技术选型与自研范围](selection.md)
 - [演进约束](evolution.md)
 

@@ -1,0 +1,2326 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="服务类型、接口契约、授权、计量与运行架构">
+      
+      
+      
+        <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/payment-contract.html">
+      
+      
+        <link rel="prev" href="metering-billing.html">
+      
+      
+        <link rel="next" href="selection.html">
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>08 · 充值、退款与对账 - 企业 API 与 Agent 服务平台</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="." title="企业 API 与 Agent 服务平台" class="md-header__button md-logo" aria-label="企业 API 与 Agent 服务平台" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            企业 API 与 Agent 服务平台
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              08 · 充值、退款与对账
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+  平台规范
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="login.html" class="md-tabs__link">
+          
+  
+  
+  操作笔记
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="企业 API 与 Agent 服务平台" class="md-nav__button md-logo" aria-label="企业 API 与 Agent 服务平台" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    企业 API 与 Agent 服务平台
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    平台规范
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            平台规范
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 规范总览
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture-baseline.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 架构与边界
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="domain-model.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 领域模型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="protocols.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · 协议基础
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="http-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · HTTP API 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · Agent 与 A2A 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metering-billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 · 用量与收费契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    08 · 充值、退款与对账
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="payment-contract.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 · 充值、退款与对账
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      事实来源
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      不变量
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      对象
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      状态机
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="状态机">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      充值单
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      退款
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      税务发票
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      对账
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      渠道适配器
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP 契约
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HTTP 契约">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      充值
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      退款
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      税务发票
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      对账
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      渠道回调
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      内部管理页
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      错误码
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      认证、授权与审计
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      对账
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      安全与合规
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      与现有实现的关系
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      验收清单
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 · 技术选型与自研范围
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="evolution.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    10 · 演进约束
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    操作笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            操作笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 登录账号与权限
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 应用与 API 订阅
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="customers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 个人账户与额度
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · 用量与资金对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="first-call.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      事实来源
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      不变量
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      对象
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      状态机
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="状态机">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      充值单
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      退款
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      税务发票
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      对账
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      渠道适配器
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http" class="md-nav__link">
+    <span class="md-ellipsis">
+      HTTP 契约
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HTTP 契约">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      充值
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      退款
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      税务发票
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      对账
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      渠道回调
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      内部管理页
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      错误码
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      认证、授权与审计
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      对账
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      安全与合规
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      与现有实现的关系
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      验收清单
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">在线充值、退款、发票与对账契约<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p>本章定义“用渠道资金换取平台余额”及其后处理的平台契约：在线充值、退款、税务发票和资金对账。它同时服务自助充值的 2C 应用和需要人工审核的企业账户。</p>
+<p>渠道只负责收付款。平台余额只由 Blnk 记账。Lago 只负责服务计价与账单。税务发票由发票服务商开具，平台保存发票档案。YQ Dev 负责订单、状态机、幂等、审计和对账编排，不自行记账。</p>
+<h2 id="_2">事实来源<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>唯一事实来源</th>
+<th>禁止承担</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收款、退款</td>
+<td>微信支付、支付宝等渠道</td>
+<td>渠道回执不能直接修改平台余额</td>
+</tr>
+<tr>
+<td>余额、冻结、扣款</td>
+<td>Blnk 钱包与交易流水</td>
+<td>Blnk 不保存渠道证书和商品语义</td>
+</tr>
+<tr>
+<td>服务计价与账单</td>
+<td>Lago 指标、套餐、账单</td>
+<td>Lago 账单不是税务发票</td>
+</tr>
+<tr>
+<td>税务发票</td>
+<td>发票服务商，平台保存档案</td>
+<td>开票不改变资金状态</td>
+</tr>
+<tr>
+<td>订单、状态、审计、对账</td>
+<td>YQ Dev</td>
+<td>YQ Dev 不替代上述任一账本</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">不变量<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<ol>
+<li>订单金额在创建时固定。通知、查单和对账都不能改写它；金额不一致只能进入 <code>review_required</code>。</li>
+<li>入账只由 Blnk 交易成功表示。渠道返回支付成功，只把订单推进到 <code>paid</code>。</li>
+<li>一个渠道交易只能入账一次，唯一键为 <code>channel + transaction_id</code>。</li>
+<li>退款累计金额不得超过该充值单的已入账金额，且必须先占用余额再请求渠道；渠道失败必须释放占用。</li>
+<li>开票金额只按已结算消费汇总，不含未消费的充值余额。退款前必须完成红冲，或确认该笔消费未开票。</li>
+<li>金额一律使用人民币分整数 <code>cents</code>。时间为 RFC 3339 UTC。资金账期日切使用 <code>Asia/Shanghai</code>。</li>
+<li>浏览器不持有渠道密钥、平台 API Key 或 Blnk 凭证。支付参数由后端签发，前端只渲染二维码或跳转地址。</li>
+</ol>
+<h2 id="_4">对象<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>标识</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>topup_order</code></td>
+<td><code>topup_id</code></td>
+<td>一次充值意图，固定账户、渠道、金额、币种和幂等键</td>
+</tr>
+<tr>
+<td><code>channel_trade</code></td>
+<td><code>channel + transaction_id</code></td>
+<td>渠道侧交易事实的本地只读副本，含金额、状态和原始报文摘要</td>
+</tr>
+<tr>
+<td><code>refund</code></td>
+<td><code>refund_id</code></td>
+<td>针对某笔充值单的原路退回，支持部分退款</td>
+</tr>
+<tr>
+<td><code>invoice</code></td>
+<td><code>invoice_id</code></td>
+<td>一个账户在一个账期的开票申请与档案</td>
+</tr>
+<tr>
+<td><code>invoice_line</code></td>
+<td><code>invoice_line_id</code></td>
+<td>发票行，引用被结算的 <code>charge_id</code></td>
+</tr>
+<tr>
+<td><code>reconciliation_run</code></td>
+<td><code>reconciliation_run_id</code></td>
+<td>一次对账执行，固定渠道、账期和数据快照</td>
+</tr>
+<tr>
+<td><code>reconciliation_report</code></td>
+<td><code>reconciliation_report_id</code></td>
+<td>对账结果与四栏核对明细，关闭后不可修改</td>
+</tr>
+<tr>
+<td><code>payment_config</code></td>
+<td><code>channel</code></td>
+<td>商户号、证书序列号、有效期、开关和限额，密钥只存本地环境变量</td>
+</tr>
+</tbody>
+</table>
+<p><code>channel_trade</code> 只能由通知验签、主动查单或渠道对账单写入。三者指向同一 <code>transaction_id</code> 时必须合并为一条记录，冲突字段保留原值并产生审计事件。</p>
+<h2 id="_5">状态机<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h3 id="_6">充值单<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code>created → channel_pending → paid → crediting → credited
+   │            │                          └→ review_required
+   │            └→ expired
+   └→ closed
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+<th>允许的下一步</th>
+<th>终态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>created</code></td>
+<td>订单已落库，尚未取得支付参数</td>
+<td><code>channel_pending</code>、<code>closed</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>channel_pending</code></td>
+<td>已签发二维码或跳转地址，等待用户支付</td>
+<td><code>paid</code>、<code>expired</code>、<code>closed</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>paid</code></td>
+<td>渠道确认收款，尚未入账</td>
+<td><code>crediting</code>、<code>review_required</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>crediting</code></td>
+<td>已向 Blnk 发起入账</td>
+<td><code>credited</code>、<code>review_required</code></td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>credited</code></td>
+<td>入账成功，余额可用</td>
+<td>—</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td>用户或运营在支付前关闭</td>
+<td>—</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>expired</code></td>
+<td>超过有效期未支付</td>
+<td>—</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>review_required</code></td>
+<td>金额、商户、重复交易或入账失败需人工核实</td>
+<td><code>crediting</code>、<code>closed</code></td>
+<td>否</td>
+</tr>
+</tbody>
+</table>
+<p>同一账户同一渠道同时只允许一个未终结订单。重复创建返回 <code>409 topup_in_progress</code> 并给出原 <code>topup_id</code>。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/payment-topup.svg" data-desc-position="bottom"><img alt="充值单状态机" src="images/payment-topup.svg"></a></p>
+<h3 id="_7">退款<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code>requested → approved → executing → succeeded
+     │           │           └→ failed
+     └→ rejected └→ requested（补资料）
+任意状态 → review_required
+</code></pre></div>
+<p>退款单固定引用 <code>topup_id</code>、渠道、金额和原因。审批人与申请人不能相同。超过阈值或走人工转账渠道时，需要第二名财务复核。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/payment-refund.svg" data-desc-position="bottom"><img alt="退款状态机" src="images/payment-refund.svg"></a></p>
+<h3 id="_8">税务发票<a class="headerlink" href="#_8" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code>requested → reviewing → issuing → issued → delivered
+     │           │           └→ failed
+     └→ rejected └→ rejected
+issued → red_flushing → red_flushed
+</code></pre></div>
+<p><code>issuing</code> 超时先查询服务商结果，不重复开具。<code>red_flushed</code> 之后才能对同笔消费重新开票。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/payment-invoice.svg" data-desc-position="bottom"><img alt="发票状态机" src="images/payment-invoice.svg"></a></p>
+<h3 id="_9">对账<a class="headerlink" href="#_9" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code>run:    started → collecting → comparing → closed | failed
+report: balanced | discrepancy | review_pending → closed
+</code></pre></div>
+<p><code>closed</code> 的报告不可修改。发现差异时新增差异明细和处置记录，不重写历史报告。</p>
+<h2 id="_10">渠道适配器<a class="headerlink" href="#_10" title="Permanent link">¶</a></h2>
+<p>每个渠道实现同一组操作，由 YQ Dev 调用，不对外暴露。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>输入</th>
+<th>输出</th>
+<th>失败语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initialize(config)</code></td>
+<td>商户号、应用标识、证书序列号、回调地址</td>
+<td>就绪状态</td>
+<td>配置无效返回 <code>channel_config_invalid</code>，不落库</td>
+</tr>
+<tr>
+<td><code>create(order)</code></td>
+<td><code>out_trade_no</code>、<code>amount_cents</code>、<code>subject</code>、<code>expires_at</code></td>
+<td>二维码或跳转地址、渠道预单号</td>
+<td>渠道拒绝返回 <code>channel_rejected</code>；网络失败可用同一 <code>out_trade_no</code> 重试</td>
+</tr>
+<tr>
+<td><code>query(out_trade_no)</code></td>
+<td>商户订单号</td>
+<td>渠道状态、<code>transaction_id</code>、实收金额</td>
+<td>查不到返回 <code>not_found</code>，不能推断失败</td>
+</tr>
+<tr>
+<td><code>close(out_trade_no)</code></td>
+<td>商户订单号</td>
+<td>关闭结果</td>
+<td>已支付订单不能关闭，返回 <code>state_conflict</code></td>
+</tr>
+<tr>
+<td><code>verify_notification(headers, body)</code></td>
+<td>原始请求头和密文</td>
+<td>明文事件、签名结论</td>
+<td>验签失败返回 <code>signature_invalid</code>，不写业务表</td>
+</tr>
+<tr>
+<td><code>refund(refund)</code></td>
+<td><code>out_refund_no</code>、<code>transaction_id</code>、金额</td>
+<td>渠道退款单号、受理状态</td>
+<td>余额不足或超期返回 <code>channel_rejected</code></td>
+</tr>
+<tr>
+<td><code>query_refund(out_refund_no)</code></td>
+<td>商户退款单号</td>
+<td>退款状态和金额</td>
+<td>查不到不等于失败</td>
+</tr>
+<tr>
+<td><code>download_statement(date)</code></td>
+<td>账期</td>
+<td>渠道对账单文件及摘要</td>
+<td>账单未生成返回 <code>statement_pending</code></td>
+</tr>
+</tbody>
+</table>
+<p>统一约定：<code>out_trade_no</code> 等于 <code>topup_id</code>，<code>out_refund_no</code> 等于 <code>refund_id</code>；金额只传分；回调地址固定为 <code>/hooks/{channel}</code>；渠道返回的金额、币种、商户号和应用标识全部参与校验，任一不符进入 <code>review_required</code>。</p>
+<table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>支付方式</th>
+<th>通知校验</th>
+<th>退款期限</th>
+<th>对账单</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>微信支付</td>
+<td>Native 扫码</td>
+<td>平台公钥验签加 AES-256-GCM 解密</td>
+<td>以渠道规则为准，超期转人工</td>
+<td>交易账单、资金账单</td>
+</tr>
+<tr>
+<td>支付宝</td>
+<td>当面付或电脑网站支付</td>
+<td>RSA2 验签</td>
+<td>以渠道规则为准，超期转人工</td>
+<td>交易账单、退款账单</td>
+</tr>
+<tr>
+<td><code>mock</code></td>
+<td>本地模拟</td>
+<td>仅允许 <code>PAYMENT_MOCK=true</code> 时启用</td>
+<td>立即成功</td>
+<td>生成合成账单</td>
+</tr>
+</tbody>
+</table>
+<p><code>mock</code> 只用于本机联调和自动化测试。配置为真实渠道时不得回落到 <code>mock</code>。</p>
+<h2 id="http">HTTP 契约<a class="headerlink" href="#http" title="Permanent link">¶</a></h2>
+<p>所有路径以 <code>/payment/v1</code> 开头，经 Gravitee 调用。请求必须同时具备应用订阅凭证和用户访问令牌；账户从已验证主体与服务端成员关系推导。除平台管理员或财务协助入账外，请求体不能指定 <code>account_id</code>。</p>
+<p>写操作必须带 <code>Idempotency-Key</code>，幂等范围为应用、方法、规范化路径和键。相同键不同请求体返回 <code>409 idempotency_conflict</code>；处理中重复请求返回 <code>409 request_in_progress</code>。</p>
+<h3 id="_11">充值<a class="headerlink" href="#_11" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>权限</th>
+<th>成功</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/topups</code></td>
+<td>本人或财务</td>
+<td><code>201</code>，重放 <code>200</code></td>
+<td>创建充值单并返回支付参数</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/topups/{topup_id}</code></td>
+<td>本人、财务、运营</td>
+<td><code>200</code></td>
+<td>查询订单、渠道交易和入账结果</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/topups</code></td>
+<td>本人、财务、运营</td>
+<td><code>200</code></td>
+<td>按账户、渠道、状态和创建时间分页</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/topups/{topup_id}/close</code></td>
+<td>本人、运营</td>
+<td><code>200</code>、<code>409</code></td>
+<td>仅 <code>created</code>、<code>channel_pending</code> 可关闭</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/topups/{topup_id}/refresh</code></td>
+<td>运营、财务</td>
+<td><code>200</code></td>
+<td>主动查单，不改变已入账结果</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/topups/{topup_id}/reconcile</code></td>
+<td>财务</td>
+<td><code>202</code>、<code>409</code></td>
+<td>对单笔差异发起人工核对</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/payment/v1/topups</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Authorization</span><span class="o">:</span> <span class="l">Bearer &lt;user-token&gt;</span>
+<span class="na">X-Gravitee-Api-Key</span><span class="o">:</span> <span class="l">&lt;subscription-key&gt;</span>
+<span class="na">Idempotency-Key</span><span class="o">:</span> <span class="l">topup-01J...</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"channel"</span><span class="p">:</span><span class="s2">"wechat"</span><span class="p">,</span><span class="nt">"amount_cents"</span><span class="p">:</span><span class="mi">10000</span><span class="p">,</span><span class="nt">"subject"</span><span class="p">:</span><span class="s2">"账户充值"</span><span class="p">,</span><span class="nt">"expires_in"</span><span class="p">:</span><span class="mi">900</span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"topup_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"top_123"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"channel_pending"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wechat"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"amount_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CNY"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"expires_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-25T10:15:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"pay"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"qr_code"</span><span class="p">,</span><span class="w"> </span><span class="nt">"code_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weixin://wxpay/bizpayurl?pr=..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"expires_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-25T10:15:00Z"</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_123"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>已入账订单的查询响应必须包含 <code>credited_at</code>、<code>ledger_tx_id</code> 和 <code>channel_trade</code> 摘要。<code>ledger_tx_id</code> 是 Blnk 交易编号，人工核查以它为准。</p>
+<h3 id="_12">退款<a class="headerlink" href="#_12" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>权限</th>
+<th>成功</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/refunds</code></td>
+<td>本人、财务</td>
+<td><code>201</code></td>
+<td>发起退款申请，不立即扣款</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/refunds/{refund_id}</code></td>
+<td>本人、财务、运营</td>
+<td><code>200</code></td>
+<td>查询审批、渠道和账本结果</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/refunds</code></td>
+<td>财务、运营</td>
+<td><code>200</code></td>
+<td>按充值单、状态和日期分页</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/refunds/{refund_id}/approve</code></td>
+<td>财务</td>
+<td><code>200</code>、<code>409</code></td>
+<td>审批通过，记录审批人</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/refunds/{refund_id}/reject</code></td>
+<td>财务</td>
+<td><code>200</code>、<code>409</code></td>
+<td>拒绝并记录原因</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/refunds/{refund_id}/execute</code></td>
+<td>财务</td>
+<td><code>202</code>、<code>402</code>、<code>409</code></td>
+<td>占用余额后请求渠道</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/refunds/{refund_id}/refresh</code></td>
+<td>财务、运营</td>
+<td><code>200</code></td>
+<td>查询渠道退款结果</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"topup_id"</span><span class="p">:</span><span class="s2">"top_123"</span><span class="p">,</span><span class="nt">"amount_cents"</span><span class="p">:</span><span class="mi">5000</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"用户申请退回部分充值"</span><span class="p">}</span>
+</code></pre></div>
+<p>执行顺序固定为：校验可退余额与累计退款上限，Blnk 冻结退款额度，调用渠道退款，成功后 Blnk 记反向交易并解冻，失败则解冻并保留失败原因。余额不足返回 <code>402 refund_exceeds_available</code>。</p>
+<h3 id="_13">税务发票<a class="headerlink" href="#_13" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>权限</th>
+<th>成功</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/invoices</code></td>
+<td>本人、财务</td>
+<td><code>201</code></td>
+<td>按账期提交开票申请，返回可开金额与行数</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/invoices/{invoice_id}</code></td>
+<td>本人、财务</td>
+<td><code>200</code></td>
+<td>查询状态、金额和服务商流水</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/invoices</code></td>
+<td>财务、运营</td>
+<td><code>200</code></td>
+<td>按账户、账期和状态分页</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/invoices/{invoice_id}/approve</code></td>
+<td>财务</td>
+<td><code>200</code></td>
+<td>审核通过，锁定发票行</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/invoices/{invoice_id}/reject</code></td>
+<td>财务</td>
+<td><code>200</code></td>
+<td>拒绝并记录原因</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/invoices/{invoice_id}/issue</code></td>
+<td>财务、系统</td>
+<td><code>202</code></td>
+<td>提交服务商开具</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/invoices/{invoice_id}/red-flush</code></td>
+<td>财务</td>
+<td><code>202</code></td>
+<td>全额或按行红冲，需说明原因</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/invoices/{invoice_id}/file</code></td>
+<td>本人、财务</td>
+<td><code>200</code></td>
+<td>下载 PDF 或 OFD，短期签名地址，不缓存</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"company"</span><span class="p">,</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"示例科技有限公司"</span><span class="p">,</span><span class="nt">"tax_id"</span><span class="p">:</span><span class="s2">"91310000XXXXXXXXXX"</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"delivery"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"email"</span><span class="p">:</span><span class="s2">"finance@example.com"</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"service_consumption"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>可开金额等于该账期已 <code>settled</code> 收费单金额之和，减去已开票金额和红冲金额。账期未关闭或没有可开消费时分别返回 <code>409 invoice_period_not_closed</code> 和 <code>422 invoice_nothing_to_bill</code>。发票行必须能回溯到 <code>charge_id</code> 和 <code>run_id</code>。</p>
+<h3 id="_14">对账<a class="headerlink" href="#_14" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>权限</th>
+<th>成功</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/reconciliation/runs</code></td>
+<td>财务、系统</td>
+<td><code>202</code></td>
+<td>按渠道和账期发起对账</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reconciliation/runs/{run_id}</code></td>
+<td>财务、运营</td>
+<td><code>200</code></td>
+<td>查询执行进度</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reconciliation/reports</code></td>
+<td>财务、运营</td>
+<td><code>200</code></td>
+<td>按日期、渠道和结论分页</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reconciliation/reports/{report_id}</code></td>
+<td>财务、运营</td>
+<td><code>200</code></td>
+<td>四栏核对与差异明细</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/reconciliation/reports/{report_id}/export</code></td>
+<td>财务、运营</td>
+<td><code>200</code></td>
+<td>导出 CSV，含渠道流水号和差异原因</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/reconciliation/reports/{report_id}/close</code></td>
+<td>财务</td>
+<td><code>200</code>、<code>409</code></td>
+<td>关闭日结，存在未处置差异时拒绝</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_15">渠道回调<a class="headerlink" href="#_15" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>认证</th>
+<th>响应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/hooks/wechat</code></td>
+<td>平台公钥验签加 AEAD 解密</td>
+<td><code>200 {"code":"SUCCESS"}</code>，失败 <code>4xx</code> 触发渠道重试</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/hooks/alipay</code></td>
+<td>RSA2 验签</td>
+<td><code>200 success</code>，失败返回 <code>failure</code></td>
+</tr>
+</tbody>
+</table>
+<p>回调必须在 5 秒内应答。处理顺序为：验签，解密，按 <code>channel + transaction_id</code> 去重落库，校验商户号、应用标识、币种和金额，推进状态，应答。入账可以异步执行，但回调重放不能产生第二笔入账。同一通知重复到达返回相同结果。</p>
+<p>支付结果不能只依赖回调。未收到通知的订单由定时查单和对账兜底，查单间隔从创建起按 15 秒、30 秒、1 分钟、2 分钟、5 分钟退避，超时后由对账接管。</p>
+<h2 id="_16">内部管理页<a class="headerlink" href="#_16" title="Permanent link">¶</a></h2>
+<p>管理页属于 YQ Dev，面向平台运营和财务，不自建账号体系。页面通过 Keycloak 单点登录，按 realm 角色授权，所有操作落审计。客户侧只使用业务应用自己的前端，不直接访问管理页。</p>
+<table>
+<thead>
+<tr>
+<th>页面</th>
+<th>用途</th>
+<th>数据来源</th>
+<th>权限</th>
+<th>关键操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>充值台账</td>
+<td>按时间、账户、渠道和状态查单</td>
+<td><code>topup_order</code>、<code>channel_trade</code>、Blnk 交易</td>
+<td><code>support</code>、<code>finance</code>、<code>platform-admin</code></td>
+<td>关闭未支付单、发起查单、查看差异</td>
+</tr>
+<tr>
+<td>退款工单</td>
+<td>审批和执行退款</td>
+<td><code>refund</code>、充值单、Blnk 冻结</td>
+<td><code>finance</code>、<code>platform-admin</code></td>
+<td>通过、拒绝、执行、重试、转人工</td>
+</tr>
+<tr>
+<td>开票工作台</td>
+<td>按账期核对可开金额并开具</td>
+<td><code>invoice</code>、<code>invoice_line</code>、已结算收费单</td>
+<td><code>finance</code>、<code>platform-admin</code></td>
+<td>审核、开具、红冲、下载文件</td>
+</tr>
+<tr>
+<td>对账日报</td>
+<td>四栏核对和日结</td>
+<td><code>reconciliation_report</code>、渠道账单</td>
+<td><code>finance</code>、<code>support</code>、<code>platform-admin</code></td>
+<td>重跑、查看差异、导出 CSV、关账</td>
+</tr>
+<tr>
+<td>渠道配置</td>
+<td>查看和切换渠道状态</td>
+<td><code>payment_config</code>、环境变量摘要</td>
+<td><code>platform-admin</code></td>
+<td>启停渠道、设置单笔限额、查看证书到期</td>
+</tr>
+</tbody>
+</table>
+<p>页面只做查询和受控操作，不允许直接改余额、改订单金额或改渠道流水。列表默认按创建时间倒序，每页 50 条，筛选条件和分页写入 URL 便于复核。金额展示为元，输入和存储一律为分。</p>
+<h2 id="_17">错误码<a class="headerlink" href="#_17" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>错误码</th>
+<th>HTTP</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>principal_account_missing</code></td>
+<td><code>409</code></td>
+<td>主体尚未开通可充值账户</td>
+</tr>
+<tr>
+<td><code>topup_in_progress</code></td>
+<td><code>409</code></td>
+<td>同账户同渠道已有未终结订单</td>
+</tr>
+<tr>
+<td><code>topup_state_conflict</code></td>
+<td><code>409</code></td>
+<td>当前状态不允许该操作</td>
+</tr>
+<tr>
+<td><code>topup_expired</code></td>
+<td><code>409</code></td>
+<td>订单已过期，需要新建</td>
+</tr>
+<tr>
+<td><code>topup_already_credited</code></td>
+<td><code>409</code></td>
+<td>订单已入账，禁止重复入账</td>
+</tr>
+<tr>
+<td><code>refund_exceeds_credited</code></td>
+<td><code>422</code></td>
+<td>退款超过该充值单已入账金额</td>
+</tr>
+<tr>
+<td><code>refund_exceeds_available</code></td>
+<td><code>402</code></td>
+<td>可退余额不足</td>
+</tr>
+<tr>
+<td><code>refund_not_approved</code></td>
+<td><code>409</code></td>
+<td>未审批或审批人无效</td>
+</tr>
+<tr>
+<td><code>invoice_period_not_closed</code></td>
+<td><code>409</code></td>
+<td>账期未关闭，不能开票</td>
+</tr>
+<tr>
+<td><code>invoice_nothing_to_bill</code></td>
+<td><code>422</code></td>
+<td>无可开消费或金额为零</td>
+</tr>
+<tr>
+<td><code>invoice_already_issued</code></td>
+<td><code>409</code></td>
+<td>已开具，需红冲后重开</td>
+</tr>
+<tr>
+<td><code>invoice_red_flush_required</code></td>
+<td><code>409</code></td>
+<td>已开票消费不能直接退款</td>
+</tr>
+<tr>
+<td><code>channel_unsupported</code></td>
+<td><code>400</code></td>
+<td>渠道未启用或不在白名单</td>
+</tr>
+<tr>
+<td><code>channel_config_invalid</code></td>
+<td><code>503</code></td>
+<td>商户配置、证书或回调地址无效</td>
+</tr>
+<tr>
+<td><code>channel_unavailable</code></td>
+<td><code>503</code></td>
+<td>渠道不可用，可用原幂等键重试</td>
+</tr>
+<tr>
+<td><code>channel_rejected</code></td>
+<td><code>422</code></td>
+<td>渠道明确拒绝，需修改后重试</td>
+</tr>
+<tr>
+<td><code>channel_amount_mismatch</code></td>
+<td><code>409</code></td>
+<td>渠道金额或币种与订单不符</td>
+</tr>
+<tr>
+<td><code>signature_invalid</code></td>
+<td><code>401</code></td>
+<td>回调验签失败</td>
+</tr>
+<tr>
+<td><code>statement_pending</code></td>
+<td><code>409</code></td>
+<td>渠道对账单尚未生成</td>
+</tr>
+<tr>
+<td><code>reconciliation_open</code></td>
+<td><code>409</code></td>
+<td>存在未处置差异，不能关账</td>
+</tr>
+<tr>
+<td><code>idempotency_conflict</code></td>
+<td><code>409</code></td>
+<td>相同幂等键的请求体不同</td>
+</tr>
+<tr>
+<td><code>request_in_progress</code></td>
+<td><code>409</code></td>
+<td>原请求仍在处理</td>
+</tr>
+<tr>
+<td><code>forbidden_role</code></td>
+<td><code>403</code></td>
+<td>角色无权执行该操作</td>
+</tr>
+</tbody>
+</table>
+<p>错误响应沿用平台统一结构 <code>{"error":{"code","message","details","request_id"}}</code>。错误码是稳定契约，语义变更属于破坏性变更。</p>
+<h2 id="_18">认证、授权与审计<a class="headerlink" href="#_18" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>来源</th>
+<th>可执行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>platform-admin</code></td>
+<td>Keycloak 现有 realm 角色</td>
+<td>全部操作和跨账户查询</td>
+</tr>
+<tr>
+<td><code>finance</code></td>
+<td>新增 realm 角色</td>
+<td>退款审批与执行、开票、红冲、关账、导出</td>
+</tr>
+<tr>
+<td><code>support</code></td>
+<td>新增 realm 角色</td>
+<td>只读查询、关闭未支付订单、发起查单</td>
+</tr>
+<tr>
+<td>账户成员</td>
+<td><code>account_membership</code></td>
+<td>查询自己的订单、申请退款、申请开票</td>
+</tr>
+</tbody>
+</table>
+<p>约束：申请人与审批人不能相同；单笔退款超过 50000 分或走人工转账渠道时需要第二名财务复核；所有写操作记录操作者、原因、旧状态、新状态和 <code>X-Request-Id</code>；回调只记录渠道流水摘要，不记录完整报文中的个人敏感字段。</p>
+<p>审计事件至少包含：<code>topup.created</code>、<code>topup.paid</code>、<code>topup.credited</code>、<code>topup.closed</code>、<code>topup.review_required</code>、<code>refund.requested</code>、<code>refund.approved</code>、<code>refund.executed</code>、<code>refund.succeeded</code>、<code>refund.failed</code>、<code>invoice.requested</code>、<code>invoice.issued</code>、<code>invoice.red_flushed</code>、<code>reconciliation.closed</code>、<code>payment_config.changed</code>。审计记录与资金记录保留期限一致，不允许物理删除。</p>
+<p>对外事件沿用事件信封：<code>topup.credited</code>、<code>refund.succeeded</code>、<code>invoice.issued</code>，必须携带 <code>event_id</code>、业务单号、金额和外部交易引用。</p>
+<h2 id="_19">对账<a class="headerlink" href="#_19" title="Permanent link">¶</a></h2>
+<p>对账按渠道、账期和币种执行，四栏分别为渠道账单、平台充值单、Blnk 流水和已入账金额。日切为 <code>Asia/Shanghai</code> 00:00，T+1 上午自动执行，也支持手工重跑同一账期。</p>
+<table>
+<thead>
+<tr>
+<th>结论</th>
+<th>含义</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>matched</code></td>
+<td>四栏金额和状态一致</td>
+<td>无需动作</td>
+</tr>
+<tr>
+<td><code>missing_ledger_tx</code></td>
+<td>渠道已收款，平台未入账</td>
+<td>补入账，验证不重复</td>
+</tr>
+<tr>
+<td><code>missing_channel_trade</code></td>
+<td>平台有单，渠道无流水</td>
+<td>关闭订单或人工核实</td>
+</tr>
+<tr>
+<td><code>orphan_channel_trade</code></td>
+<td>渠道有流水，平台无单</td>
+<td>建差异记录，人工认领，不能自动建单入账</td>
+</tr>
+<tr>
+<td><code>amount_mismatch</code></td>
+<td>金额、币种或手续费不符</td>
+<td>冻结自动结算，人工核实</td>
+</tr>
+<tr>
+<td><code>duplicate_ledger_tx</code></td>
+<td>同一渠道交易对应多笔入账</td>
+<td>立即冲正多出部分并升级审计</td>
+</tr>
+<tr>
+<td><code>state_conflict</code></td>
+<td>渠道状态与平台状态矛盾</td>
+<td>以渠道查单为准，转 <code>review_required</code></td>
+</tr>
+<tr>
+<td><code>manual_review</code></td>
+<td>需要人工判断</td>
+<td>挂起并指派处理人</td>
+</tr>
+</tbody>
+</table>
+<p>退款对账核对渠道退款单、<code>refund</code> 记录和 Blnk 反向交易，结论集合相同。发票与 Lago 按金额汇总核对：账期发票总额必须等于已结算消费减去红冲金额；Lago 账单金额只用于解释差异，不作为开票依据。充值不产生 Lago 用量事件，未消费余额不入账单。</p>
+<p>差异只能通过补关联、补事件或冲正修复。禁止删除记录、重建订单或重复入账来“对齐”数字。</p>
+<h2 id="_20">安全与合规<a class="headerlink" href="#_20" title="Permanent link">¶</a></h2>
+<ol>
+<li>商户号、API v3 密钥、私钥和证书只放本机环境变量或密钥管理，不进入 git、日志和前端。</li>
+<li>回调地址在开发环境只允许 <code>localhost</code>，通过本机模拟或受控内网隧道验证；生产环境必须 HTTPS 且校验来源。</li>
+<li>只做收付款，不存卡、不做代扣、不绑卡，PCI 范围保持在渠道侧。</li>
+<li>通知处理设置 5 分钟时间窗、<code>transaction_id</code> 唯一约束和金额校验，防止重放与篡改。</li>
+<li>证书序列号和有效期纳入巡检，到期前告警；轮换期间新旧证书并行验签。</li>
+<li>日志脱敏：不记录完整姓名、手机号、证件号和银行卡号，只保留摘要和末四位。</li>
+<li>资金操作全部落审计，导出和批量操作单独记录。</li>
+</ol>
+<h2 id="_21">与现有实现的关系<a class="headerlink" href="#_21" title="Permanent link">¶</a></h2>
+<p>现有 <code>payment_checks/wechat.py</code> 已实现微信 Native 下单、验签通知、查单、关闭和 Blnk 入账雏形，表为 <code>wechat_orders</code>。本章是其上位契约，差异按下表迁移。</p>
+<table>
+<thead>
+<tr>
+<th>现有状态</th>
+<th>契约状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>creating</code></td>
+<td><code>created</code></td>
+<td>订单已建立，尚未取得支付参数</td>
+</tr>
+<tr>
+<td><code>pending</code></td>
+<td><code>channel_pending</code></td>
+<td>已有二维码，等待支付</td>
+</tr>
+<tr>
+<td><code>paid</code></td>
+<td><code>paid</code></td>
+<td>渠道确认收款</td>
+</tr>
+<tr>
+<td><code>posting</code></td>
+<td><code>crediting</code></td>
+<td>入账进行中</td>
+</tr>
+<tr>
+<td><code>credited_at</code> 非空</td>
+<td><code>credited</code></td>
+<td>以入账时间判断终态</td>
+</tr>
+<tr>
+<td><code>closed</code></td>
+<td><code>closed</code></td>
+<td>未支付关闭</td>
+</tr>
+</tbody>
+</table>
+<p>迁移要求：<code>wechat_orders</code> 增加 <code>channel</code>、<code>credited_amount</code>、<code>refunded_amount</code> 和 <code>review_reason</code>；<code>/hooks/wechat</code> 路径保留；对外接口只输出契约状态；历史订单按上表映射，不改写原始记录。退款、发票和对账目前只有设计，没有实现。</p>
+<h2 id="_22">验收清单<a class="headerlink" href="#_22" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>期望</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创建充值单</td>
+<td><code>201</code>，返回二维码和过期时间</td>
+<td>响应体、<code>topup.created</code> 审计</td>
+</tr>
+<tr>
+<td>重复创建</td>
+<td><code>409 topup_in_progress</code>，返回原单</td>
+<td>响应体</td>
+</tr>
+<tr>
+<td>伪造或过期通知</td>
+<td><code>401</code>，不写业务表</td>
+<td>日志、无新交易</td>
+</tr>
+<tr>
+<td>通知重放</td>
+<td>只入账一次，返回成功</td>
+<td>Blnk 单笔流水、唯一约束</td>
+</tr>
+<tr>
+<td>金额不一致</td>
+<td><code>review_required</code>，不入账</td>
+<td>订单状态、审计</td>
+</tr>
+<tr>
+<td>支付后未收到通知</td>
+<td>查单补入账</td>
+<td>查单记录、<code>topup.credited</code></td>
+</tr>
+<tr>
+<td>部分退款</td>
+<td>冻结、渠道受理、扣减、释放正确</td>
+<td>退款单、Blnk 双向流水</td>
+</tr>
+<tr>
+<td>退款渠道失败</td>
+<td>解冻，余额不变</td>
+<td>退款单、Blnk 流水</td>
+</tr>
+<tr>
+<td>已开票后退款</td>
+<td>先红冲再退款，否则 <code>409</code></td>
+<td>发票状态、退款状态</td>
+</tr>
+<tr>
+<td>开票金额</td>
+<td>等于已结算消费减红冲</td>
+<td>发票行与 <code>charge_id</code> 对照</td>
+</tr>
+<tr>
+<td>日结对账</td>
+<td>四栏一致，报告可关闭</td>
+<td>对账报告、导出 CSV</td>
+</tr>
+<tr>
+<td>渠道多出流水</td>
+<td><code>orphan_channel_trade</code>，不自动入账</td>
+<td>报告明细</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚">
+        
+          
+          <a href="metering-billing.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 07 · 用量与收费契约">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                07 · 用量与收费契约
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="selection.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 09 · 技术选型与自研范围">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                09 · 技术选型与自研范围
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "navigation.top", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

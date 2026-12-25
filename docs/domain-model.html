@@ -545,12 +545,35 @@
   
   
     <li class="md-nav__item">
+      <a href="payment-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 · 充值、退款与对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="selection.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    08 · 技术选型与自研范围
+    09 · 技术选型与自研范围
     
   </span>
   
@@ -573,7 +596,7 @@
   
   
   <span class="md-ellipsis">
-    09 · 演进约束
+    10 · 演进约束
     
   </span>
   
@@ -935,6 +958,26 @@
 <td>预留、结算、释放或取消状态机</td>
 </tr>
 <tr>
+<td><code>topup_order</code></td>
+<td><code>topup_id</code></td>
+<td>渠道资金换取平台余额的充值单，金额在创建时固定</td>
+</tr>
+<tr>
+<td><code>refund</code></td>
+<td><code>refund_id</code></td>
+<td>针对充值单的原路退回，支持部分退款</td>
+</tr>
+<tr>
+<td><code>invoice</code></td>
+<td><code>invoice_id</code></td>
+<td>一个账户在一个账期的开票申请与税务档案</td>
+</tr>
+<tr>
+<td><code>reconciliation_report</code></td>
+<td><code>reconciliation_report_id</code></td>
+<td>渠道、充值单、资金流水和消费的核对结果</td>
+</tr>
+<tr>
 <td><code>audit_event</code></td>
 <td><code>audit_event_id</code></td>
 <td>管理和安全审计事实</td>
@@ -961,9 +1004,14 @@ application + tenant + request → run
 application + principal → entitlement
 run → usage_event
 run → quote / charge
+customer_account → topup_order → refund
+topup_order → channel_trade
+charge → invoice_line → invoice
+topup_order + charge → reconciliation_report
 </code></pre></div>
 <p>一个 <code>principal</code> 可以加入多个 <code>customer_account</code> 和 <code>tenant</code>。一个 <code>customer_account</code> 可以有多个主体成员，也可以拥有多个应用。<code>account_membership</code> 保存主体与客户账户的所有者、管理员或成员关系，<code>membership</code> 保存主体与租户的角色和状态，二者都不能用邮箱或用户名替代。个人账户通常由 <code>ensure</code> 幂等创建，组织账户由受控管理流程创建并邀请成员加入。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。<code>entitlement</code> 记录实际授权范围，不能由订阅名称或客户端字段推断。</p>
 <p>一个 <code>run</code> 只能属于一个应用范围。一个用量事件只能对应一个 <code>run</code>。收费单可以直接由自己的 <code>run</code> 产生事件，也可以关联子 <code>run</code>，但不能重复上报同一事实。</p>
+<p><code>topup_order</code> 记录充值意图，不代表余额。余额只由 Blnk 交易表示，<code>refund</code> 只能引用原充值单。<code>invoice</code> 按账期汇总已结算收费单，不能按未消费余额开具。<code>reconciliation_report</code> 关闭后不可修改，差异通过新增明细和处置记录解决。</p>
 <h2 id="_4">不变量<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ol>
 <li>请求不能从 JSON、查询参数或客户端身份头指定 <code>application_id</code>、<code>account_id</code>、<code>tenant_id</code> 或付款账户。</li>
@@ -980,6 +1028,7 @@ run → quote / charge
 <p><code>run</code> 至少支持 <code>accepted</code>、<code>running</code>、<code>succeeded</code>、<code>failed</code>、<code>cancelled</code> 和 <code>unknown</code>。<code>unknown</code> 表示无法确认下游是否执行，不能直接重跑。</p>
 <p><code>charge</code> 至少支持 <code>quoted</code>、<code>reserved</code>、<code>settling</code>、<code>settled</code>、<code>cancelling</code>、<code>cancelled</code> 和 <code>review_required</code>。执行状态与收费状态独立保存。</p>
 <p><code>idempotency_record</code> 和 <code>outbox_event</code> 属于平台内部一致性对象。前者保证重复请求返回同一逻辑结果，后者保证业务结果提交后可以重试投递用量和账务事件，二者都不能用“重新执行一次业务”来补偿。</p>
+<p><code>topup_order</code> 至少支持 <code>created</code>、<code>channel_pending</code>、<code>paid</code>、<code>crediting</code>、<code>credited</code>、<code>closed</code>、<code>expired</code> 和 <code>review_required</code>。<code>refund</code> 至少支持 <code>requested</code>、<code>approved</code>、<code>executing</code>、<code>succeeded</code>、<code>rejected</code>、<code>failed</code> 和 <code>review_required</code>。<code>invoice</code> 至少支持 <code>requested</code>、<code>reviewing</code>、<code>issuing</code>、<code>issued</code>、<code>delivered</code>、<code>rejected</code>、<code>red_flushing</code>、<code>red_flushed</code> 和 <code>failed</code>。完整迁移与错误契约见<a href="payment-contract.html">充值、退款与对账契约</a>。</p>
 
 
 

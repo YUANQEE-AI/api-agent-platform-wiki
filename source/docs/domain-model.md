@@ -19,6 +19,10 @@
 | `usage_event` | `usage_event_id` | 不可变的用量事实 |
 | `quote` | `quote_id` | 某个收费项和用量上限的报价 |
 | `charge` | `charge_id` | 预留、结算、释放或取消状态机 |
+| `topup_order` | `topup_id` | 渠道资金换取平台余额的充值单，金额在创建时固定 |
+| `refund` | `refund_id` | 针对充值单的原路退回，支持部分退款 |
+| `invoice` | `invoice_id` | 一个账户在一个账期的开票申请与税务档案 |
+| `reconciliation_report` | `reconciliation_report_id` | 渠道、充值单、资金流水和消费的核对结果 |
 | `audit_event` | `audit_event_id` | 管理和安全审计事实 |
 | `idempotency_record` | 应用、产品、方法、路径和幂等键 | 保存请求摘要、原始 `run_id` 和可重放响应 |
 | `outbox_event` | `event_id` | 待投递的不可变平台事件和投递状态 |
@@ -36,11 +40,17 @@ application + tenant + request → run
 application + principal → entitlement
 run → usage_event
 run → quote / charge
+customer_account → topup_order → refund
+topup_order → channel_trade
+charge → invoice_line → invoice
+topup_order + charge → reconciliation_report
 ```
 
 一个 `principal` 可以加入多个 `customer_account` 和 `tenant`。一个 `customer_account` 可以有多个主体成员，也可以拥有多个应用。`account_membership` 保存主体与客户账户的所有者、管理员或成员关系，`membership` 保存主体与租户的角色和状态，二者都不能用邮箱或用户名替代。个人账户通常由 `ensure` 幂等创建，组织账户由受控管理流程创建并邀请成员加入。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。`entitlement` 记录实际授权范围，不能由订阅名称或客户端字段推断。
 
 一个 `run` 只能属于一个应用范围。一个用量事件只能对应一个 `run`。收费单可以直接由自己的 `run` 产生事件，也可以关联子 `run`，但不能重复上报同一事实。
+
+`topup_order` 记录充值意图，不代表余额。余额只由 Blnk 交易表示，`refund` 只能引用原充值单。`invoice` 按账期汇总已结算收费单，不能按未消费余额开具。`reconciliation_report` 关闭后不可修改，差异通过新增明细和处置记录解决。
 
 ## 不变量
 
@@ -62,3 +72,5 @@ run → quote / charge
 `charge` 至少支持 `quoted`、`reserved`、`settling`、`settled`、`cancelling`、`cancelled` 和 `review_required`。执行状态与收费状态独立保存。
 
 `idempotency_record` 和 `outbox_event` 属于平台内部一致性对象。前者保证重复请求返回同一逻辑结果，后者保证业务结果提交后可以重试投递用量和账务事件，二者都不能用“重新执行一次业务”来补偿。
+
+`topup_order` 至少支持 `created`、`channel_pending`、`paid`、`crediting`、`credited`、`closed`、`expired` 和 `review_required`。`refund` 至少支持 `requested`、`approved`、`executing`、`succeeded`、`rejected`、`failed` 和 `review_required`。`invoice` 至少支持 `requested`、`reviewing`、`issuing`、`issued`、`delivered`、`rejected`、`red_flushing`、`red_flushed` 和 `failed`。完整迁移与错误契约见[充值、退款与对账契约](payment-contract.md)。

@@ -1,0 +1,21 @@
+digraph invoice {
+  graph [rankdir=TB, bgcolor="transparent", pad="0.12", nodesep=0.35, ranksep=0.35, splines=spline, fontname="Arial"];
+  node [shape=box, style="rounded,filled", color="#0f766e", fillcolor="#ecfdf5", fontname="Arial", fontsize=12, margin="0.14,0.09"];
+  edge [color="#64748b", penwidth=1.1, arrowsize=0.65, fontname="Arial", fontsize=10, fontcolor="#475569"];
+
+  requested [label="requested"];
+  reviewing [label="reviewing"];
+  issuing [label="issuing"];
+  issued [label="issued"];
+  delivered [label="delivered", fillcolor="#dcfce7", color="#15803d"];
+  flushed [label="red_flushed", fillcolor="#f1f5f9", color="#64748b"];
+  failed [label="failed", fillcolor="#fee2e2", color="#b91c1c"];
+  requested -> reviewing [label="提交审核"];
+  reviewing -> issuing [label="锁定发票行"];
+  issuing -> issued [label="服务商开具"];
+  issued -> delivered [label="交付"];
+  issued -> flushed [label="红冲"];
+  issuing -> failed [label="开具失败"];
+  {rank=same; delivered; flushed;}
+}
+

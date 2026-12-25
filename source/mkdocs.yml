@@ -71,8 +71,9 @@ nav:
       - "05 · HTTP API 契约": http-contract.md
       - "06 · Agent 与 A2A 契约": agent-contract.md
       - "07 · 用量与收费契约": metering-billing.md
-      - "08 · 技术选型与自研范围": selection.md
-      - "09 · 演进约束": evolution.md
+      - "08 · 充值、退款与对账": payment-contract.md
+      - "09 · 技术选型与自研范围": selection.md
+      - "10 · 演进约束": evolution.md
   - 操作笔记:
       - "01 · 登录账号与权限": login.md
       - "02 · 应用与 API 订阅": apps.md

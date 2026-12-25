@@ -1,0 +1,19 @@
+digraph refund {
+  graph [rankdir=TB, bgcolor="transparent", pad="0.12", nodesep=0.35, ranksep=0.35, splines=spline, fontname="Arial"];
+  node [shape=box, style="rounded,filled", color="#0f766e", fillcolor="#ecfdf5", fontname="Arial", fontsize=12, margin="0.14,0.09"];
+  edge [color="#64748b", penwidth=1.1, arrowsize=0.65, fontname="Arial", fontsize=10, fontcolor="#475569"];
+
+  requested [label="requested"];
+  approved [label="approved"];
+  executing [label="executing"];
+  succeeded [label="succeeded", fillcolor="#dcfce7", color="#15803d"];
+  rejected [label="rejected", fillcolor="#f1f5f9", color="#64748b"];
+  failed [label="failed", fillcolor="#fee2e2", color="#b91c1c"];
+  requested -> approved [label="财务审批"];
+  approved -> executing [label="冻结余额"];
+  executing -> succeeded [label="渠道退款成功"];
+  executing -> failed [label="渠道拒绝或超期"];
+  requested -> rejected [label="拒绝"];
+  {rank=same; approved; rejected;}
+}
+
