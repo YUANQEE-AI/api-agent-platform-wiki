@@ -906,13 +906,13 @@
 </tr>
 <tr>
 <td>内部应用</td>
-<td>内部员工，可缺省</td>
-<td>后端凭证和平台订阅</td>
+<td>内部员工；纯服务账号的数据面调用为空</td>
+<td>后端 Service Account 和平台订阅</td>
 <td>内部技术账户或用户授权账户</td>
 </tr>
 </tbody>
 </table>
-<p>三列互相独立：人类身份决定谁被授权、记入审计，程序凭证决定这次调用被谁发起，计费归属决定账记在谁头上。人类身份对应 <code>principal</code>，只在登录会话里出现；数据面调用由程序凭证完成。纯服务账号调用时人类身份为空，不能因此把服务账号登记为人类身份。</p>
+<p>三列互相独立：人类身份决定谁获得授权并被记入审计，程序凭证决定这次调用由谁发起，计费归属决定账记在谁头上。人类身份对应 <code>principal</code>，只在登录会话里出现；数据面调用由程序凭证完成。人类身份为空时，审计主体改为 <code>client_id</code>，授权按应用订阅判定，<code>application</code>、<code>subscription</code>、<code>run</code>、<code>usage_event</code> 和 <code>audit_event</code> 都不能缺省。</p>
 <p>浏览器不持有平台 API Key，也不直接访问 YQ Dev、Kagent、Lago、Blnk 或平台数据库。</p>
 <h2 id="规范原则">规范原则<a class="headerlink" href="#规范原则" title="Permanent link">¶</a></h2>
 <ol>
