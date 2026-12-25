@@ -894,6 +894,7 @@
 <span class="p">}</span>
 </code></pre></div>
 <p>同一 <code>transaction_id</code> 和指标只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。</p>
+<p>用量事件必须能够回溯到产品版本、应用、租户、订阅、计量单位和 <code>run_id</code>。事件一旦写入不可修改，纠错通过冲正或更正事件完成。Lago 的外部事件编号由平台稳定生成，重复投递必须得到同一幂等结果。</p>
 <h2 id="_3">计量来源<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -934,6 +935,7 @@
                     └→ review_required
 </code></pre></div>
 <p>零价套餐直接执行并产生 <code>settled</code> 的零金额结果，跳过 Blnk 冻结和扣款。它仍必须保存收费单、用量事件和审计记录。</p>
+<p>报价必须保存价格版本、币种、计量单位、最大用量、有效期和计算摘要。建单时固定引用 <code>quote_id</code>，不得在完成时重新读取可能已经变化的价格。收费单必须保存预估金额、实际金额、结算币种、关联订单、<code>run_id</code> 和外部交易引用。</p>
 <h2 id="_5">统一收费接口<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <p>内部应用通过 <code>/billing/v1</code> 使用以下操作：</p>
 <table>
@@ -980,6 +982,7 @@
 <p>写操作必须带 <code>Idempotency-Key</code>。报价、建单和用户确认绑定应用、用户、收费项、版本和上限。应用不能在请求中指定付款账户、单价或最终实扣金额。</p>
 <h2 id="_6">对账<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <p>平台按 <code>run_id</code> 核对四类记录：平台 Run、usage event、Lago 用量和 Blnk 交易。缺少任一记录时保留异常状态，不以重复调用补偿。Lago 多出的事件标记为孤立事件，Blnk 引用不匹配时暂停自动结算。</p>
+<p>对账结果至少区分 <code>matched</code>、<code>pending</code>、<code>missing_usage</code>、<code>missing_invoice</code>、<code>missing_funds</code>、<code>duplicate</code>、<code>amount_mismatch</code> 和 <code>manual_review</code>。对账修复只能补发原事件、关联正确引用或生成冲正，不能创建新的业务 Run 伪造历史。</p>
 
 
 

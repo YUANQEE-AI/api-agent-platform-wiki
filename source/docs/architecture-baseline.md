@@ -18,21 +18,7 @@
 
 ## 控制层与运行层
 
-```mermaid
-flowchart TB
-    USER[客户 / 开发者 / 运营人员] --> KC[Keycloak]
-    USER --> PORTAL[Gravitee Portal]
-    APP[业务应用 / BFF] --> GW[Gravitee Gateway]
-    PORTAL --> GW
-    KC --> APP
-    SA[Service Account] --> GW
-    GW --> YQ[YQ Dev 控制与适配层]
-    YQ --> HTTP[HTTP Runtime]
-    YQ --> OCR[OCR Runtime]
-    YQ --> AGENT[Kagent Agent Runtime]
-    YQ --> LAGO[Lago]
-    YQ --> BLNK[Blnk]
-```
+![控制层与运行层](images/control-runtime.svg)
 
 控制层管理身份关联、应用、产品、订阅、授权、调用、用量和收费。运行层执行 HTTP、OCR、模型或 Agent。业务应用自己管理最终客户、业务订单、文件和业务会话。
 
@@ -46,6 +32,12 @@ flowchart TB
 
 客户通过业务应用登录。业务后端验证 OIDC 身份，再使用 Service Account 和平台 API Key 调用 Gateway。业务应用保存最终客户与 `run_id` 的关联。内部技术账户是一个特殊的平台客户，可以拥有应用、订阅和零价套餐。
 
+### 登录、注册与账户关联
+
+Keycloak 负责注册、登录、密码、会话、多因素认证和身份生命周期。用户首次通过业务应用完成认证后，YQ Dev 以 `issuer + subject` 幂等创建或更新 `principal`，再按业务应用的映射规则关联 `tenant`、`customer_account` 和授权范围。邮箱、用户名和显示名称只能作为资料字段，不能作为跨系统主键。
+
+业务应用负责最终客户的业务资料、订单、文件和会话。浏览器只持有业务应用的 OIDC 会话或令牌，平台 API Key 和 Service Account 只在后端使用。这样 2C 应用、内部应用和开发者应用都复用同一套平台调用与计量语义。
+
 ## 边界规则
 
 - `issuer + subject` 是外部身份稳定键。邮箱、用户名和显示名称不是关联键。
@@ -54,3 +46,10 @@ flowchart TB
 - 产品订阅只表示能力访问权，资源级权限由后端再次校验。
 - 用户密码不能作为服务凭证，服务端使用 Service Account。
 - 平台 API Key 只保存在后端或受控运行环境中。
+
+## 安全与数据边界
+
+- 客户端提交的身份、租户、账户、价格和用量字段都不是可信来源，必须由认证上下文、订阅和服务端状态推导。
+- 日志、审计和错误详情不得记录 API Key、访问令牌、密码、完整文件内容或完整模型提示词。
+- 文件对象使用租户范围内的对象键和短时授权访问，业务接口先校验资源归属再读取文件。
+- 删除用户、租户或业务文件时，必须分别定义业务删除、平台审计保留和下游账务留存期限。

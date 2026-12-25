@@ -510,6 +510,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      运行时响应头
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -895,6 +904,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      运行时响应头
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -976,6 +994,8 @@
 <li>query 参数必须声明类型、默认值、排序规则和最大范围。</li>
 <li>请求体只表达业务输入，不能携带平台身份、客户账户、付款账户或计量结果。</li>
 <li>JSON 字段使用稳定名称。金额统一用人民币分的整数 <code>cents</code>，时间使用 RFC 3339 UTC。</li>
+<li>除非产品明确声明扩展字段策略，否则未知 JSON 字段返回 <code>400</code>，<code>null</code> 与缺省值必须分别定义。</li>
+<li>文件输入必须声明 <code>multipart/form-data</code> 字段、最大字节数、媒体类型、文件数量、摘要算法和保留期限。文件也可以先上传为受控对象引用，再在任务请求中传递引用。</li>
 </ul>
 <h2 id="_2">通用请求<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/{product-path}</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
@@ -1099,6 +1119,9 @@
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"next_cursor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
 </code></pre></div>
 <p>可变资源应提供 <code>ETag</code>。更新或删除可以要求 <code>If-Match</code>，版本不一致返回 <code>412</code>。产品不支持条件请求时必须在契约中明确说明。</p>
+<h2 id="_7">运行时响应头<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<p>异步受理响应应返回 <code>Location</code> 或等价的状态查询地址。限流响应可以返回 <code>Retry-After</code>、<code>RateLimit-Limit</code>、<code>RateLimit-Remaining</code> 和 <code>RateLimit-Reset</code>。调用方必须把 <code>Retry-After</code> 作为建议等待时间，不能以高频轮询替代状态查询。</p>
+<p>产品声明流式响应时必须说明 <code>text/event-stream</code> 或其他媒体类型、事件格式、心跳、重连和终止语义。连接中断不代表任务取消，调用方仍需使用原 <code>run_id</code> 查询终态。</p>
 
 
 

@@ -424,15 +424,33 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      登录、注册与账户关联
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       边界规则
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      安全与数据边界
     </span>
   </a>
   
@@ -875,15 +893,33 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      登录、注册与账户关联
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       边界规则
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      安全与数据边界
     </span>
   </a>
   
@@ -956,27 +992,17 @@
 </table>
 <p>平台通过 OIDC、HTTP API、Gateway、A2A、Lago API、Blnk API 和配置适配这些组件，不修改开源组件核心。</p>
 <h2 id="_3">控制层与运行层<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
-<div class="highlight"><pre><span></span><code>flowchart TB
-    USER[客户 / 开发者 / 运营人员] --&gt; KC[Keycloak]
-    USER --&gt; PORTAL[Gravitee Portal]
-    APP[业务应用 / BFF] --&gt; GW[Gravitee Gateway]
-    PORTAL --&gt; GW
-    KC --&gt; APP
-    SA[Service Account] --&gt; GW
-    GW --&gt; YQ[YQ Dev 控制与适配层]
-    YQ --&gt; HTTP[HTTP Runtime]
-    YQ --&gt; OCR[OCR Runtime]
-    YQ --&gt; AGENT[Kagent Agent Runtime]
-    YQ --&gt; LAGO[Lago]
-    YQ --&gt; BLNK[Blnk]
-</code></pre></div>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/control-runtime.svg" data-desc-position="bottom"><img alt="控制层与运行层" src="images/control-runtime.svg"></a></p>
 <p>控制层管理身份关联、应用、产品、订阅、授权、调用、用量和收费。运行层执行 HTTP、OCR、模型或 Agent。业务应用自己管理最终客户、业务订单、文件和业务会话。</p>
 <h2 id="_4">两类调用入口<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <h3 id="_5">开发者应用<a class="headerlink" href="#_5" title="Permanent link">¶</a></h3>
 <p>开发者登录 Keycloak，在 Gravitee 创建应用并订阅产品。程序使用 API Key 调用 Gateway。API Key 代表应用，不代表人类用户。</p>
 <h3 id="2c">2C 或内部业务应用<a class="headerlink" href="#2c" title="Permanent link">¶</a></h3>
 <p>客户通过业务应用登录。业务后端验证 OIDC 身份，再使用 Service Account 和平台 API Key 调用 Gateway。业务应用保存最终客户与 <code>run_id</code> 的关联。内部技术账户是一个特殊的平台客户，可以拥有应用、订阅和零价套餐。</p>
-<h2 id="_6">边界规则<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h3 id="_6">登录、注册与账户关联<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<p>Keycloak 负责注册、登录、密码、会话、多因素认证和身份生命周期。用户首次通过业务应用完成认证后，YQ Dev 以 <code>issuer + subject</code> 幂等创建或更新 <code>principal</code>，再按业务应用的映射规则关联 <code>tenant</code>、<code>customer_account</code> 和授权范围。邮箱、用户名和显示名称只能作为资料字段，不能作为跨系统主键。</p>
+<p>业务应用负责最终客户的业务资料、订单、文件和会话。浏览器只持有业务应用的 OIDC 会话或令牌，平台 API Key 和 Service Account 只在后端使用。这样 2C 应用、内部应用和开发者应用都复用同一套平台调用与计量语义。</p>
+<h2 id="_7">边界规则<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
 <ul>
 <li><code>issuer + subject</code> 是外部身份稳定键。邮箱、用户名和显示名称不是关联键。</li>
 <li><code>application_id</code> 是 API Key、订阅和调用程序的归属键。</li>
@@ -984,6 +1010,13 @@
 <li>产品订阅只表示能力访问权，资源级权限由后端再次校验。</li>
 <li>用户密码不能作为服务凭证，服务端使用 Service Account。</li>
 <li>平台 API Key 只保存在后端或受控运行环境中。</li>
+</ul>
+<h2 id="_8">安全与数据边界<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<ul>
+<li>客户端提交的身份、租户、账户、价格和用量字段都不是可信来源，必须由认证上下文、订阅和服务端状态推导。</li>
+<li>日志、审计和错误详情不得记录 API Key、访问令牌、密码、完整文件内容或完整模型提示词。</li>
+<li>文件对象使用租户范围内的对象键和短时授权访问，业务接口先校验资源归属再读取文件。</li>
+<li>删除用户、租户或业务文件时，必须分别定义业务删除、平台审计保留和下游账务留存期限。</li>
 </ul>
 
 

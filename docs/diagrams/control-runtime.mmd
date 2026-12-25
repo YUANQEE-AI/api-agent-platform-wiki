@@ -1,0 +1,13 @@
+flowchart TB
+    USER[客户 / 开发者 / 运营人员] --> KC[Keycloak]
+    USER --> PORTAL[Gravitee Portal]
+    APP[业务应用 / BFF] --> GW[Gravitee Gateway]
+    PORTAL --> GW
+    KC --> APP
+    SA[Service Account] --> GW
+    GW --> YQ[YQ Dev 控制与适配层]
+    YQ --> HTTP[HTTP Runtime]
+    YQ --> OCR[OCR Runtime]
+    YQ --> AGENT[Kagent Agent Runtime]
+    YQ --> LAGO[Lago]
+    YQ --> BLNK[Blnk]

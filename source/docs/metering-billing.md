@@ -23,6 +23,8 @@
 
 同一 `transaction_id` 和指标只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。
 
+用量事件必须能够回溯到产品版本、应用、租户、订阅、计量单位和 `run_id`。事件一旦写入不可修改，纠错通过冲正或更正事件完成。Lago 的外部事件编号由平台稳定生成，重复投递必须得到同一幂等结果。
+
 ## 计量来源
 
 | 产品 | 默认单位 | 可信来源 |
@@ -46,6 +48,8 @@ quoted → reserved → settling → settled
 
 零价套餐直接执行并产生 `settled` 的零金额结果，跳过 Blnk 冻结和扣款。它仍必须保存收费单、用量事件和审计记录。
 
+报价必须保存价格版本、币种、计量单位、最大用量、有效期和计算摘要。建单时固定引用 `quote_id`，不得在完成时重新读取可能已经变化的价格。收费单必须保存预估金额、实际金额、结算币种、关联订单、`run_id` 和外部交易引用。
+
 ## 统一收费接口
 
 内部应用通过 `/billing/v1` 使用以下操作：
@@ -64,3 +68,5 @@ quoted → reserved → settling → settled
 ## 对账
 
 平台按 `run_id` 核对四类记录：平台 Run、usage event、Lago 用量和 Blnk 交易。缺少任一记录时保留异常状态，不以重复调用补偿。Lago 多出的事件标记为孤立事件，Blnk 引用不匹配时暂停自动结算。
+
+对账结果至少区分 `matched`、`pending`、`missing_usage`、`missing_invoice`、`missing_funds`、`duplicate`、`amount_mismatch` 和 `manual_review`。对账修复只能补发原事件、关联正确引用或生成冲正，不能创建新的业务 Run 伪造历史。

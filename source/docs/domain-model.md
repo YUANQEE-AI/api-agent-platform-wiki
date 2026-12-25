@@ -18,6 +18,8 @@
 | `quote` | `quote_id` | 某个收费项和用量上限的报价 |
 | `charge` | `charge_id` | 预留、结算、释放或取消状态机 |
 | `audit_event` | `audit_event_id` | 管理和安全审计事实 |
+| `idempotency_record` | 应用、产品、方法、路径和幂等键 | 保存请求摘要、原始 `run_id` 和可重放响应 |
+| `outbox_event` | `event_id` | 待投递的不可变平台事件和投递状态 |
 
 ## 关系
 
@@ -26,9 +28,12 @@ principal → tenant / customer_account
 customer_account → application
 application → subscription → product
 application + tenant + request → run
+application + principal → entitlement
 run → usage_event
 run → quote / charge
 ```
+
+一个 `principal` 可以加入多个 `tenant`，一个 `tenant` 可以拥有多个 `customer_account` 或应用。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。`entitlement` 记录实际授权范围，不能由订阅名称或客户端字段推断。
 
 一个 `run` 只能属于一个应用范围。一个用量事件只能对应一个 `run`。收费单可以直接由自己的 `run` 产生事件，也可以关联子 `run`，但不能重复上报同一事实。
 
@@ -41,8 +46,12 @@ run → quote / charge
 5. 订阅撤销后禁止新调用，历史记录仍可查询和对账。
 6. 零价套餐的金额为零，但不能省略用量和审计记录。
 
+应用、产品和订阅都必须有显式生命周期状态。至少包括 `active`、`suspended`、`revoked` 和 `archived`。只有 `active` 的应用、产品和订阅可以创建新的 `run`，历史记录不因状态变化而删除。
+
 ## 状态
 
 `run` 至少支持 `accepted`、`running`、`succeeded`、`failed`、`cancelled` 和 `unknown`。`unknown` 表示无法确认下游是否执行，不能直接重跑。
 
 `charge` 至少支持 `quoted`、`reserved`、`settling`、`settled`、`cancelling`、`cancelled` 和 `review_required`。执行状态与收费状态独立保存。
+
+`idempotency_record` 和 `outbox_event` 属于平台内部一致性对象。前者保证重复请求返回同一逻辑结果，后者保证业务结果提交后可以重试投递用量和账务事件，二者都不能用“重新执行一次业务”来补偿。

@@ -36,10 +36,14 @@ YQ Dev 将外部请求转换为 A2A `SendMessage`。`run_id` 作为平台调用�
 }
 ```
 
-平台将 A2A 结果映射为 `accepted`、`running`、`completed`、`failed`、`cancelled` 或 `unknown`。A2A 连接断开不能直接映射为 `failed`，必须查询或保留 `unknown`。
+平台将 A2A 结果映射为 `accepted`、`running`、`completed`、`failed`、`cancelled` 或 `unknown`，并在外部 HTTP 契约中分别对应平台 `run` 的受理、运行、成功、失败、取消和未知语义。A2A 连接断开不能直接映射为 `failed`，必须查询或保留 `unknown`。
+
+Agent 输入可以是文本、结构化 JSON 或受控文件引用。文件引用必须先通过业务应用和平台授权校验，Agent 不能根据输入字段自行扩大租户、工具或文件访问范围。异步任务的超时、取消和重试都使用原 `run_id` 与幂等键协调，不能因为重新连接就创建新的逻辑任务。
 
 ## 工具和模型边界
 
 Kagent 负责模型、Skill、工具和子 Agent 的编排。MCP 服务负责工具级资源授权。平台 API Key 不直接传给 MCP 工具，工具使用独立服务凭证或受信调用上下文。
 
 每次 Agent Run 至少审计 Agent 版本、模型标识、工具名称、参数摘要、结果状态和时间。提示词、模型响应和文件内容按业务数据保密等级保存。
+
+产品若支持流式输出，必须定义事件序号、重连位置、最终状态事件和错误事件。客户端断开只停止传输，不自动撤销已经提交的任务。模型或工具重试必须在同一个 `run_id` 下记录尝试次数和最终计量结果。
