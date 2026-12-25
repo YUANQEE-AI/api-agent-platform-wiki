@@ -952,6 +952,7 @@
 </tbody>
 </table>
 <p>产品必须声明取整、上限、失败是否计量和部分成功规则。内部模型调用和工具调用可以记录成本，但不能在未声明时重复向客户计费。</p>
+<p>是否建立 Lago 计费订阅由产品是否计价决定，与调用方是内部应用还是外部应用无关。不建计费订阅的调用仍要记录 <code>usage_event</code>，用于配额、审计和容量观察，但不投递 Lago，也不产生账单。</p>
 <h2 id="资金状态机">资金状态机<a class="headerlink" href="#资金状态机" title="Permanent link">¶</a></h2>
 <p>启用预付费的收费单使用：</p>
 <div class="highlight"><pre><span></span><code>quoted → reserved → settling → settled
