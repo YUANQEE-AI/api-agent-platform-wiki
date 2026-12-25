@@ -960,9 +960,10 @@
                     └→ review_required
 </code></pre></div>
 <p>零价套餐直接执行并产生 <code>settled</code> 的零金额结果，跳过 Blnk 冻结和扣款。它仍必须保存收费单、用量事件和审计记录。</p>
+<p>零价套餐只用于产品明确需要保留计费链路、但价格为零的场景，不是内部运营调用的默认方式。</p>
 <p>报价必须保存价格版本、币种、计量单位、最大用量、有效期和计算摘要。建单时固定引用 <code>quote_id</code>，不得在完成时重新读取可能已经变化的价格。收费单必须保存预估金额、实际金额、结算币种、关联订单、<code>run_id</code> 和外部交易引用。</p>
 <h2 id="统一收费接口">统一收费接口<a class="headerlink" href="#统一收费接口" title="Permanent link">¶</a></h2>
-<p>内部应用通过 <code>/billing/v1</code> 使用以下操作：</p>
+<p>启用商业计费的产品后端通过 <code>/billing/v1</code> 使用以下操作：</p>
 <table>
 <thead>
 <tr>

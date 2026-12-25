@@ -364,18 +364,9 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#谁在调用" class="md-nav__link">
+  <a href="#调用场景" class="md-nav__link">
     <span class="md-ellipsis">
-      谁在调用
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#账记在哪" class="md-nav__link">
-    <span class="md-ellipsis">
-      账记在哪
+      调用场景
     </span>
   </a>
   
@@ -861,18 +852,9 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#谁在调用" class="md-nav__link">
+  <a href="#调用场景" class="md-nav__link">
     <span class="md-ellipsis">
-      谁在调用
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#账记在哪" class="md-nav__link">
-    <span class="md-ellipsis">
-      账记在哪
+      调用场景
     </span>
   </a>
   
@@ -930,68 +912,50 @@
 <p>本 Wiki 是平台的规范入口。它记录概念、领域模型、协议、接口契约和技术选型。运行手册只说明如何在本机操作，不定义平台语义。</p>
 <h2 id="规范范围">规范范围<a class="headerlink" href="#规范范围" title="Permanent link">¶</a></h2>
 <p>平台向开发者应用、内部应用和普通 2C 业务应用提供统一入口。产品按执行语义只有两类：HTTP 产品和 Agent 产品。</p>
-<p>本节把 Gravitee 的 subscription 称为访问授权，把 Lago 的 subscription 称为计费订阅。前者决定能不能调，后者决定用了多少钱，不是一回事。</p>
-<h3 id="谁在调用">谁在调用<a class="headerlink" href="#谁在调用" title="Permanent link">¶</a></h3>
+<p>本节只说明三种接入场景，不定义具体接口。Gravitee 的 subscription 在本 Wiki 中称为<strong>访问授权</strong>，它决定应用能否调用产品；Lago 的 subscription 称为<strong>计费订阅</strong>，它只在产品需要商业计费时启用。</p>
+<h3 id="调用场景">调用场景<a class="headerlink" href="#调用场景" title="Permanent link">¶</a></h3>
 <table>
 <thead>
 <tr>
-<th>调用方</th>
+<th>场景</th>
 <th>人类身份</th>
-<th>程序凭证</th>
+<th>调用平台的凭证</th>
+<th>商业计费</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>开发者应用</td>
-<td>开发者本人，经 Keycloak 登录</td>
-<td>API Key</td>
+<td>开发者登录 Keycloak，管理应用和订阅</td>
+<td>Gravitee API Key</td>
+<td>产品计价时，记入应用绑定的客户账户</td>
 </tr>
 <tr>
 <td>2C 业务应用</td>
-<td>最终客户，在业务前端登录</td>
-<td>后端 Service Account 加 API Key</td>
+<td>最终客户登录业务应用</td>
+<td>后端 Service Account 和平台 API Key</td>
+<td>按接入时配置的应用、租户或客户账户计费，请求不能改变归属</td>
 </tr>
 <tr>
 <td>内部应用 · 人工操作</td>
-<td>内部员工</td>
-<td>后端凭证</td>
+<td>内部员工登录业务应用</td>
+<td>后端 Service Account 和平台 API Key；员工身份用于业务授权和审计</td>
+<td>运营能力不启用商业计费</td>
 </tr>
 <tr>
 <td>内部应用 · 后台任务</td>
-<td>无</td>
-<td>服务账号</td>
+<td>无人类操作者</td>
+<td>后台 Service Account 和平台 API Key</td>
+<td>运营能力不启用商业计费</td>
 </tr>
 </tbody>
 </table>
-<h3 id="账记在哪">账记在哪<a class="headerlink" href="#账记在哪" title="Permanent link">¶</a></h3>
-<table>
-<thead>
-<tr>
-<th>调用方</th>
-<th>计费归属</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>开发者应用</td>
-<td>应用绑定的客户账户</td>
-</tr>
-<tr>
-<td>2C 业务应用</td>
-<td>接入时绑定的那一层账户：应用、租户或单个客户；绑定确定后不能由请求更改</td>
-</tr>
-<tr>
-<td>内部应用</td>
-<td>内部技术账户，只作归属与审计，不作计费，不产生账单</td>
-</tr>
-</tbody>
-</table>
-<p>登录的人、调用平台的程序、承担费用的账户是三个独立决定。三类调用方都要经过网关，因此都需要访问授权；是否建立计费订阅只取决于产品是否计价，与调用方是否内部无关。</p>
-<p>人类身份对应 <code>principal</code>，只在登录会话里出现；后台任务没有人类身份，审计记服务账号。无论哪种情况，<code>application</code>、<code>run</code>、<code>usage_event</code> 和 <code>audit_event</code> 都不能缺省。</p>
+<p>三类场景都需要访问授权，因为平台要知道哪个应用正在调用、允许它调用哪些产品以及应套用哪套网关策略。访问授权不等于计费订阅。</p>
+<p>人类身份对应 <code>principal</code>，只在有人登录或执行人工操作时出现；后台任务没有人类身份，审计记服务账号。无论是否商业计费，平台都记录 <code>application</code>、<code>run</code>、<code>usage_event</code> 和 <code>audit_event</code>；只有启用计费的产品才建立 Lago 计费订阅、投递 Lago 账单并执行资金结算。</p>
 <p>浏览器不持有平台 API Key，也不直接访问 YQ Dev、Kagent、Lago、Blnk 或平台数据库。</p>
 <h2 id="规范原则">规范原则<a class="headerlink" href="#规范原则" title="Permanent link">¶</a></h2>
 <ol>
-<li>身份、应用、租户、客户账户、订阅和收费归属保持独立。</li>
+<li>身份、应用、租户、客户账户、访问授权和计费订阅保持独立。</li>
 <li>网关负责入口认证和流量策略，YQ Dev 负责平台业务语义。</li>
 <li>每个产品必须声明 HTTP 方法、输入输出、状态、幂等、计量和错误契约。</li>
 <li>业务服务负责资源级授权，产品订阅不等于资源访问权。</li>

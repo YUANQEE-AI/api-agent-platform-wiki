@@ -1021,7 +1021,7 @@
 <h3 id="开发者应用">开发者应用<a class="headerlink" href="#开发者应用" title="Permanent link">¶</a></h3>
 <p>开发者登录 Keycloak，在 Gravitee 创建应用并订阅产品。程序使用 API Key 调用 Gateway。API Key 代表应用，不代表人类用户。</p>
 <h3 id="2c-或内部业务应用">2C 或内部业务应用<a class="headerlink" href="#2c-或内部业务应用" title="Permanent link">¶</a></h3>
-<p>客户通过业务应用登录。业务后端验证 OIDC 身份，再使用 Service Account 和平台 API Key 调用 Gateway。业务应用保存最终客户与 <code>run_id</code> 的关联。内部技术账户是一个特殊的平台客户，可以拥有应用、订阅和零价套餐。</p>
+<p>客户通过业务应用登录。业务后端验证 OIDC 身份，再使用 Service Account 和平台 API Key 调用 Gateway。业务应用保存最终客户与 <code>run_id</code> 的关联。内部应用由平台登记应用并授予访问授权；运营能力默认不建立商业计费订阅。</p>
 <h3 id="登录注册与账户关联">登录、注册与账户关联<a class="headerlink" href="#登录注册与账户关联" title="Permanent link">¶</a></h3>
 <p>Keycloak 负责注册、登录、密码、会话、多因素认证和身份生命周期。用户首次通过业务应用完成认证后，YQ Dev 以 <code>issuer + subject</code> 幂等创建或更新 <code>principal</code>，再按业务应用的映射规则关联 <code>tenant</code>、<code>customer_account</code> 和授权范围。邮箱、用户名和显示名称只能作为资料字段，不能作为跨系统主键。</p>
 <p>业务应用负责最终客户的业务资料、订单、文件和会话。浏览器只持有业务应用的 OIDC 会话或令牌，平台 API Key 和 Service Account 只在后端使用。这样 2C 应用、内部应用和开发者应用都复用同一套平台调用与计量语义。</p>
