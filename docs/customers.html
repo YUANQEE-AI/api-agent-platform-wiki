@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#03" class="md-skip">
+        <a href="#03-账户额度与内部套餐" class="md-skip">
           跳转至
         </a>
       
@@ -682,7 +682,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#预付费账户" class="md-nav__link">
     <span class="md-ellipsis">
       预付费账户
     </span>
@@ -691,7 +691,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#内部技术账户" class="md-nav__link">
     <span class="md-ellipsis">
       内部技术账户
     </span>
@@ -700,7 +700,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#运营人员核对应用归属" class="md-nav__link">
     <span class="md-ellipsis">
       运营人员核对应用归属
     </span>
@@ -820,7 +820,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#预付费账户" class="md-nav__link">
     <span class="md-ellipsis">
       预付费账户
     </span>
@@ -829,7 +829,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#内部技术账户" class="md-nav__link">
     <span class="md-ellipsis">
       内部技术账户
     </span>
@@ -838,7 +838,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#运营人员核对应用归属" class="md-nav__link">
     <span class="md-ellipsis">
       运营人员核对应用归属
     </span>
@@ -862,9 +862,9 @@
 
 
 
-<h1 id="03">03　账户、额度与内部套餐<a class="headerlink" href="#03" title="Permanent link">¶</a></h1>
+<h1 id="03-账户额度与内部套餐">03　账户、额度与内部套餐<a class="headerlink" href="#03-账户额度与内部套餐" title="Permanent link">¶</a></h1>
 <p>平台根据应用绑定决定费用归属。客户账户可以使用预付费套餐、零价内部套餐或后续定义的其他套餐。当前本机用内部技术账户和 <code>internal-v1</code> 验证零价调用链路。</p>
-<h2 id="_1">预付费账户<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="预付费账户">预付费账户<a class="headerlink" href="#预付费账户" title="Permanent link">¶</a></h2>
 <p>预付费账户使用 <code>api-cny-v1</code> 套餐。调用前 YQ Dev 根据 Lago 价格检查可用余额，必要时请求 Blnk 冻结资金。调用完成后按实际用量结算并释放余款。</p>
 <p>在 <a href="http://localhost:18090/sso/billing">YQ Dev 个人费用中心</a>可以查看：</p>
 <table>
@@ -894,7 +894,7 @@
 </tbody>
 </table>
 <p>当前本机未开放微信充值和自助赠额。预付费账户余额为零时，收费调用返回 <code>402 insufficient_balance</code>。</p>
-<h2 id="_2">内部技术账户<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="内部技术账户">内部技术账户<a class="headerlink" href="#内部技术账户" title="Permanent link">¶</a></h2>
 <p><code>robotdog-internel</code> 是内部技术账户。它使用 <code>internal-v1</code> 订阅，当前套餐单价为零。</p>
 <p>内部调用仍然会：</p>
 <ul>
@@ -911,7 +911,7 @@
 <li>产生 Blnk 扣款流水。</li>
 </ul>
 <p>当前内部套餐用于内部试用和用量留痕。需要成本分摊时，再为 <code>internal-v1</code> 配置内部核算价格，并增加应用级配额和告警。</p>
-<h2 id="_3">运营人员核对应用归属<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="运营人员核对应用归属">运营人员核对应用归属<a class="headerlink" href="#运营人员核对应用归属" title="Permanent link">¶</a></h2>
 <p>打开 <a href="http://localhost:18090/#/bindings">YQ Dev 应用绑定</a>，搜索应用名称，核对：</p>
 <ul>
 <li>Gravitee Application ID；</li>

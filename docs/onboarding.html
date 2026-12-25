@@ -73,7 +73,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#06" class="md-skip">
+        <a href="#06-服务接入与权限验收" class="md-skip">
           跳转至
         </a>
       
@@ -749,7 +749,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#已发布服务" class="md-nav__link">
     <span class="md-ellipsis">
       已发布服务
     </span>
@@ -758,7 +758,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#61" class="md-nav__link">
+  <a href="#61-服务绑定的配置" class="md-nav__link">
     <span class="md-ellipsis">
       6.1 服务绑定的配置
     </span>
@@ -767,7 +767,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#62" class="md-nav__link">
+  <a href="#62-运行检查" class="md-nav__link">
     <span class="md-ellipsis">
       6.2 运行检查
     </span>
@@ -776,7 +776,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#63" class="md-nav__link">
+  <a href="#63-内部应用验收" class="md-nav__link">
     <span class="md-ellipsis">
       6.3 内部应用验收
     </span>
@@ -785,7 +785,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#64" class="md-nav__link">
+  <a href="#64-外部应用验收" class="md-nav__link">
     <span class="md-ellipsis">
       6.4 外部应用验收
     </span>
@@ -794,7 +794,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#65-agent-mcp" class="md-nav__link">
+  <a href="#65-agent-和-mcp-验收" class="md-nav__link">
     <span class="md-ellipsis">
       6.5 Agent 和 MCP 验收
     </span>
@@ -845,7 +845,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#已发布服务" class="md-nav__link">
     <span class="md-ellipsis">
       已发布服务
     </span>
@@ -854,7 +854,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#61" class="md-nav__link">
+  <a href="#61-服务绑定的配置" class="md-nav__link">
     <span class="md-ellipsis">
       6.1 服务绑定的配置
     </span>
@@ -863,7 +863,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#62" class="md-nav__link">
+  <a href="#62-运行检查" class="md-nav__link">
     <span class="md-ellipsis">
       6.2 运行检查
     </span>
@@ -872,7 +872,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#63" class="md-nav__link">
+  <a href="#63-内部应用验收" class="md-nav__link">
     <span class="md-ellipsis">
       6.3 内部应用验收
     </span>
@@ -881,7 +881,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#64" class="md-nav__link">
+  <a href="#64-外部应用验收" class="md-nav__link">
     <span class="md-ellipsis">
       6.4 外部应用验收
     </span>
@@ -890,7 +890,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#65-agent-mcp" class="md-nav__link">
+  <a href="#65-agent-和-mcp-验收" class="md-nav__link">
     <span class="md-ellipsis">
       6.5 Agent 和 MCP 验收
     </span>
@@ -914,9 +914,9 @@
 
 
 
-<h1 id="06">06　服务接入与权限验收<a class="headerlink" href="#06" title="Permanent link">¶</a></h1>
+<h1 id="06-服务接入与权限验收">06　服务接入与权限验收<a class="headerlink" href="#06-服务接入与权限验收" title="Permanent link">¶</a></h1>
 <p>当前本机已发布普通 HTTP、OCR 和 Agent 服务。所有服务都通过 Gravitee 暴露，YQ Dev 根据服务绑定选择执行端并关联 Lago 用量指标。</p>
-<h2 id="_1">已发布服务<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="已发布服务">已发布服务<a class="headerlink" href="#已发布服务" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -952,7 +952,7 @@
 </tbody>
 </table>
 <p>Agent 当前连接三个 MCP 工具：<code>list_products</code>、<code>get_product</code> 和 <code>search_yuanqee</code>。Agent 任务由 kagent 组织模型推理和工具调用，调用方仍然通过普通 HTTP API 访问。</p>
-<h2 id="61">6.1 服务绑定的配置<a class="headerlink" href="#61" title="Permanent link">¶</a></h2>
+<h2 id="61-服务绑定的配置">6.1 服务绑定的配置<a class="headerlink" href="#61-服务绑定的配置" title="Permanent link">¶</a></h2>
 <p>管理员在 <a href="http://localhost:18090/#/services">YQ Dev 服务绑定</a>中维护以下内容：</p>
 <table>
 <thead>
@@ -989,7 +989,7 @@
 </tbody>
 </table>
 <p>按次服务的数量字段留空，平台自动记录 <code>units = 1</code>。OCR 等按量服务填写原始响应字段，例如 <code>usage.processed_pages</code>。</p>
-<h2 id="62">6.2 运行检查<a class="headerlink" href="#62" title="Permanent link">¶</a></h2>
+<h2 id="62-运行检查">6.2 运行检查<a class="headerlink" href="#62-运行检查" title="Permanent link">¶</a></h2>
 <p>在服务绑定中点击<strong>检查变更</strong>，确认：</p>
 <ol>
 <li>Gravitee API 和 Plan 已存在；</li>
@@ -999,7 +999,7 @@
 <li>内部服务使用 <code>internal-v1</code>，外部服务使用 <code>api-cny-v1</code>。</li>
 </ol>
 <p>再点击<strong>试运行并验证用量</strong>。试运行只验证执行端和响应映射，不扣账户余额，也不作为正式用量事件。</p>
-<h2 id="63">6.3 内部应用验收<a class="headerlink" href="#63" title="Permanent link">¶</a></h2>
+<h2 id="63-内部应用验收">6.3 内部应用验收<a class="headerlink" href="#63-内部应用验收" title="Permanent link">¶</a></h2>
 <p>使用 <code>robotdog-internel</code> 的应用密钥调用内部服务，确认：</p>
 <ul>
 <li>API Key 和订阅有效；</li>
@@ -1009,7 +1009,7 @@
 <li>Lago 收到 <code>yq_*</code> 用量事件；</li>
 <li>Blnk 没有冻结和扣款流水。</li>
 </ul>
-<h2 id="64">6.4 外部应用验收<a class="headerlink" href="#64" title="Permanent link">¶</a></h2>
+<h2 id="64-外部应用验收">6.4 外部应用验收<a class="headerlink" href="#64-外部应用验收" title="Permanent link">¶</a></h2>
 <p>使用外部应用的有效 API Key 调用同一服务，确认：</p>
 <ul>
 <li>有效订阅可以进入 YQ Dev；</li>
@@ -1017,7 +1017,7 @@
 <li>余额充足时进入预付费链路；</li>
 <li>调用成功后产生 Lago 用量并进入 Blnk 结算。</li>
 </ul>
-<h2 id="65-agent-mcp">6.5 Agent 和 MCP 验收<a class="headerlink" href="#65-agent-mcp" title="Permanent link">¶</a></h2>
+<h2 id="65-agent-和-mcp-验收">6.5 Agent 和 MCP 验收<a class="headerlink" href="#65-agent-和-mcp-验收" title="Permanent link">¶</a></h2>
 <p>在 <a href="http://localhost:8082/">kagent</a> 中确认 Agent 和 MCP Server 状态为 Ready，再通过 Agent API 调用任务。核对：</p>
 <ul>
 <li>Agent 返回任务状态和结果；</li>

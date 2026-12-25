@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#技术选型与自研范围" class="md-skip">
           跳转至
         </a>
       
@@ -540,7 +540,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#选型结论" class="md-nav__link">
     <span class="md-ellipsis">
       选型结论
     </span>
@@ -549,7 +549,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#协议落点" class="md-nav__link">
     <span class="md-ellipsis">
       协议落点
     </span>
@@ -558,7 +558,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#自研边界" class="md-nav__link">
     <span class="md-ellipsis">
       自研边界
     </span>
@@ -567,7 +567,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#运行限制" class="md-nav__link">
     <span class="md-ellipsis">
       运行限制
     </span>
@@ -829,7 +829,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#选型结论" class="md-nav__link">
     <span class="md-ellipsis">
       选型结论
     </span>
@@ -838,7 +838,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#协议落点" class="md-nav__link">
     <span class="md-ellipsis">
       协议落点
     </span>
@@ -847,7 +847,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#自研边界" class="md-nav__link">
     <span class="md-ellipsis">
       自研边界
     </span>
@@ -856,7 +856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#运行限制" class="md-nav__link">
     <span class="md-ellipsis">
       运行限制
     </span>
@@ -880,8 +880,8 @@
 
 
 
-<h1 id="_1">技术选型与自研范围<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
-<h2 id="_2">选型结论<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h1 id="技术选型与自研范围">技术选型与自研范围<a class="headerlink" href="#技术选型与自研范围" title="Permanent link">¶</a></h1>
+<h2 id="选型结论">选型结论<a class="headerlink" href="#选型结论" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -928,7 +928,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_3">协议落点<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="协议落点">协议落点<a class="headerlink" href="#协议落点" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -984,7 +984,7 @@
 </tbody>
 </table>
 <p>这套技术选型支持 Wiki 定义的协议组合，但支持形式是“开源组件提供基础协议，YQ Dev 提供平台统一契约”。它不要求侵入 Keycloak、Gravitee、Kagent、Lago 或 Blnk 的核心实现。A2A 是当前最需要做版本兼容测试的一层，其他组件的主要工作是 API 配置、身份映射和业务适配。</p>
-<h2 id="_4">自研边界<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="自研边界">自研边界<a class="headerlink" href="#自研边界" title="Permanent link">¶</a></h2>
 <p>YQ Dev 自研以下平台语义：</p>
 <ul>
 <li>身份映射与账户开通 API，包括 <code>principal</code>、账户成员关系、租户成员关系和平台访问状态</li>
@@ -997,7 +997,7 @@
 <li>运营审计、异常处理和跨系统关联</li>
 </ul>
 <p>平台不重新实现 Keycloak 登录、Gravitee 网关、Kagent 编排、Lago 计费或 Blnk 钱包。接入通过公开 API、协议和配置完成，不修改开源核心。</p>
-<h2 id="_5">运行限制<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h2 id="运行限制">运行限制<a class="headerlink" href="#运行限制" title="Permanent link">¶</a></h2>
 <p>当前使用 SQLite、单进程 Worker 和本地文件卷。这些是工程阶段的实现限制，不是领域契约，可替换路径与不得改变的语义见<a href="evolution.html">演进约束</a>。</p>
 <p>组件许可、商业插件和模型权重的使用条款需要在每次发布前单独审查。平台规范不替代法律审查。</p>
 

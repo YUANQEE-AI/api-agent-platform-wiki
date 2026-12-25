@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#http-api" class="md-skip">
+        <a href="#http-api-契约" class="md-skip">
           跳转至
         </a>
       
@@ -448,7 +448,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#方法语义" class="md-nav__link">
     <span class="md-ellipsis">
       方法语义
     </span>
@@ -457,7 +457,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#url" class="md-nav__link">
+  <a href="#url-与参数" class="md-nav__link">
     <span class="md-ellipsis">
       URL 与参数
     </span>
@@ -466,7 +466,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#通用请求" class="md-nav__link">
     <span class="md-ellipsis">
       通用请求
     </span>
@@ -475,7 +475,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#通用成功响应" class="md-nav__link">
     <span class="md-ellipsis">
       通用成功响应
     </span>
@@ -484,7 +484,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#通用错误响应" class="md-nav__link">
     <span class="md-ellipsis">
       通用错误响应
     </span>
@@ -493,7 +493,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#幂等与重试" class="md-nav__link">
     <span class="md-ellipsis">
       幂等与重试
     </span>
@@ -502,7 +502,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#分页与条件请求" class="md-nav__link">
     <span class="md-ellipsis">
       分页与条件请求
     </span>
@@ -511,7 +511,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#运行时响应头" class="md-nav__link">
     <span class="md-ellipsis">
       运行时响应头
     </span>
@@ -865,7 +865,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#方法语义" class="md-nav__link">
     <span class="md-ellipsis">
       方法语义
     </span>
@@ -874,7 +874,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#url" class="md-nav__link">
+  <a href="#url-与参数" class="md-nav__link">
     <span class="md-ellipsis">
       URL 与参数
     </span>
@@ -883,7 +883,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#通用请求" class="md-nav__link">
     <span class="md-ellipsis">
       通用请求
     </span>
@@ -892,7 +892,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#通用成功响应" class="md-nav__link">
     <span class="md-ellipsis">
       通用成功响应
     </span>
@@ -901,7 +901,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#通用错误响应" class="md-nav__link">
     <span class="md-ellipsis">
       通用错误响应
     </span>
@@ -910,7 +910,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#幂等与重试" class="md-nav__link">
     <span class="md-ellipsis">
       幂等与重试
     </span>
@@ -919,7 +919,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#分页与条件请求" class="md-nav__link">
     <span class="md-ellipsis">
       分页与条件请求
     </span>
@@ -928,7 +928,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#运行时响应头" class="md-nav__link">
     <span class="md-ellipsis">
       运行时响应头
     </span>
@@ -952,9 +952,9 @@
 
 
 
-<h1 id="http-api">HTTP API 契约<a class="headerlink" href="#http-api" title="Permanent link">¶</a></h1>
+<h1 id="http-api-契约">HTTP API 契约<a class="headerlink" href="#http-api-契约" title="Permanent link">¶</a></h1>
 <p>HTTP 产品必须在产品说明中声明资源、方法、路径、参数、响应、状态码、幂等和计量。平台提供以下统一方法语义。</p>
-<h2 id="_1">方法语义<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="方法语义">方法语义<a class="headerlink" href="#方法语义" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -1010,7 +1010,7 @@
 </tbody>
 </table>
 <p><code>GET</code>、<code>HEAD</code> 和 <code>OPTIONS</code> 不得修改业务资源、余额、用量或收费状态。长任务使用 <code>POST</code> 提交，再用 <code>GET</code> 查询终态。流式响应只适用于产品明确声明的 <code>GET</code> 或 <code>POST</code>，连接关闭不代表成功。</p>
-<h2 id="url">URL 与参数<a class="headerlink" href="#url" title="Permanent link">¶</a></h2>
+<h2 id="url-与参数">URL 与参数<a class="headerlink" href="#url-与参数" title="Permanent link">¶</a></h2>
 <ul>
 <li>路径使用名词和主版本，例如 <code>/v1/documents/{document_id}</code>。</li>
 <li>路径标识用于定位资源，查询过滤和分页使用 query 参数。</li>
@@ -1020,7 +1020,7 @@
 <li>除非产品明确声明扩展字段策略，否则未知 JSON 字段返回 <code>400</code>，<code>null</code> 与缺省值必须分别定义。</li>
 <li>文件输入必须声明 <code>multipart/form-data</code> 字段、最大字节数、媒体类型、文件数量、摘要算法和保留期限。文件也可以先上传为受控对象引用，再在任务请求中传递引用。</li>
 </ul>
-<h2 id="_2">通用请求<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="通用请求">通用请求<a class="headerlink" href="#通用请求" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/{product-path}</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Host</span><span class="o">:</span> <span class="l">gateway.example</span>
 <span class="na">X-Gravitee-Api-Key</span><span class="o">:</span> <span class="l">&lt;subscription-key&gt;</span>
@@ -1031,7 +1031,7 @@
 
 <span class="p">{</span><span class="nt">"input"</span><span class="p">:</span><span class="s2">"product-defined"</span><span class="p">}</span>
 </code></pre></div>
-<h2 id="_3">通用成功响应<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="通用成功响应">通用成功响应<a class="headerlink" href="#通用成功响应" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -1062,7 +1062,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_4">通用错误响应<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="通用错误响应">通用错误响应<a class="headerlink" href="#通用错误响应" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -1134,15 +1134,15 @@
 </tbody>
 </table>
 <p>错误状态不能代替业务状态。<code>202</code>、<code>unknown</code> 和 <code>504</code> 都不能说明任务失败。调用方必须使用 <code>run_id</code> 查询终态。</p>
-<h2 id="_5">幂等与重试<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h2 id="幂等与重试">幂等与重试<a class="headerlink" href="#幂等与重试" title="Permanent link">¶</a></h2>
 <p>平台以应用、产品、HTTP 方法、规范化路径和 <code>Idempotency-Key</code> 组成幂等范围，并保存请求体摘要。相同键和相同摘要返回原响应。相同键但摘要不同返回 <code>409 idempotency_conflict</code>。执行中重复请求返回 <code>409 request_in_progress</code> 或产品声明的等价状态。</p>
 <p>网络超时后只能使用原幂等键重试。若下游可能已经执行，平台必须先查询原 <code>run_id</code> 或业务订单，不能生成新键重跑。</p>
-<h2 id="_6">分页与条件请求<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h2 id="分页与条件请求">分页与条件请求<a class="headerlink" href="#分页与条件请求" title="Permanent link">¶</a></h2>
 <p>集合接口至少支持 <code>limit</code> 和 <code>cursor</code>。<code>limit</code> 必须有服务端上限。响应使用：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">"next_cursor"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
 </code></pre></div>
 <p>可变资源应提供 <code>ETag</code>。更新或删除可以要求 <code>If-Match</code>，版本不一致返回 <code>412</code>。产品不支持条件请求时必须在契约中明确说明。</p>
-<h2 id="_7">运行时响应头<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h2 id="运行时响应头">运行时响应头<a class="headerlink" href="#运行时响应头" title="Permanent link">¶</a></h2>
 <p>异步受理响应应返回 <code>Location</code> 或等价的状态查询地址。限流响应可以返回 <code>Retry-After</code>、<code>RateLimit-Limit</code>、<code>RateLimit-Remaining</code> 和 <code>RateLimit-Reset</code>。调用方必须把 <code>Retry-After</code> 作为建议等待时间，不能以高频轮询替代状态查询。</p>
 <p>产品声明流式响应时必须说明 <code>text/event-stream</code> 或其他媒体类型、事件格式、心跳、重连和终止语义。连接中断不代表任务取消，调用方仍需使用原 <code>run_id</code> 查询终态。</p>
 

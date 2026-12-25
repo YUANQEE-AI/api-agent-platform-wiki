@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#04" class="md-skip">
+        <a href="#04-用量套餐与资金结算" class="md-skip">
           跳转至
         </a>
       
@@ -705,7 +705,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#内部应用的用量链路" class="md-nav__link">
     <span class="md-ellipsis">
       内部应用的用量链路
     </span>
@@ -714,7 +714,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#当前服务和计量指标" class="md-nav__link">
     <span class="md-ellipsis">
       当前服务和计量指标
     </span>
@@ -723,7 +723,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#查看内部用量" class="md-nav__link">
     <span class="md-ellipsis">
       查看内部用量
     </span>
@@ -732,7 +732,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#lago" class="md-nav__link">
+  <a href="#lago-暂时不可用" class="md-nav__link">
     <span class="md-ellipsis">
       Lago 暂时不可用
     </span>
@@ -750,7 +750,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#单笔对账" class="md-nav__link">
     <span class="md-ellipsis">
       单笔对账
     </span>
@@ -847,7 +847,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#内部应用的用量链路" class="md-nav__link">
     <span class="md-ellipsis">
       内部应用的用量链路
     </span>
@@ -856,7 +856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#当前服务和计量指标" class="md-nav__link">
     <span class="md-ellipsis">
       当前服务和计量指标
     </span>
@@ -865,7 +865,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#查看内部用量" class="md-nav__link">
     <span class="md-ellipsis">
       查看内部用量
     </span>
@@ -874,7 +874,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#lago" class="md-nav__link">
+  <a href="#lago-暂时不可用" class="md-nav__link">
     <span class="md-ellipsis">
       Lago 暂时不可用
     </span>
@@ -892,7 +892,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#单笔对账" class="md-nav__link">
     <span class="md-ellipsis">
       单笔对账
     </span>
@@ -916,9 +916,9 @@
 
 
 
-<h1 id="04">04　用量、套餐与资金结算<a class="headerlink" href="#04" title="Permanent link">¶</a></h1>
+<h1 id="04-用量套餐与资金结算">04　用量、套餐与资金结算<a class="headerlink" href="#04-用量套餐与资金结算" title="Permanent link">¶</a></h1>
 <p>Gravitee 决定应用能访问哪个 API，YQ Dev 决定调用归属和用量，Lago 管理套餐与用量事件，Blnk 处理启用资金结算的客户账户。</p>
-<h2 id="_1">内部应用的用量链路<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="内部应用的用量链路">内部应用的用量链路<a class="headerlink" href="#内部应用的用量链路" title="Permanent link">¶</a></h2>
 <p>内部技术账户使用 <code>internal-v1</code>。当前套餐单价为零，因此内部调用不需要余额。</p>
 <div class="highlight"><pre><span></span><code>API Key
   → Gravitee 订阅校验
@@ -928,7 +928,7 @@
   → 向 Lago 投递 yq_* 用量
 </code></pre></div>
 <p>内部调用不会创建 Blnk 冻结或扣款流水。调用失败也会保留调用状态和审计记录。</p>
-<h2 id="_2">当前服务和计量指标<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="当前服务和计量指标">当前服务和计量指标<a class="headerlink" href="#当前服务和计量指标" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -966,7 +966,7 @@
 </tbody>
 </table>
 <p>服务绑定中的“关联计量”指定指标和数量来源。按次服务的数量字段留空，平台记录 <code>units = 1</code>。按量服务从原始响应提取数量，例如 OCR 使用 <code>usage.processed_pages</code>。</p>
-<h2 id="_3">查看内部用量<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="查看内部用量">查看内部用量<a class="headerlink" href="#查看内部用量" title="Permanent link">¶</a></h2>
 <ol>
 <li>用 <code>admin</code> 打开 <a href="http://localhost:18090/#/check">YQ Dev 账务对账</a>。</li>
 <li>按 <code>run_id</code> 查询调用记录，确认应用、账户、服务、状态和 Lago 投递状态。</li>
@@ -974,13 +974,13 @@
 <li>按 <code>yq_agent</code>、<code>yq_echo</code> 或 <code>yq_ocr</code> 核对累计用量。</li>
 </ol>
 <p>当前内部套餐的金额为零，因此 Lago 中可以看到用量，但费用为 <code>0 CNY</code>。需要成本分摊时，给 <code>internal-v1</code> 配置内部核算价格，并增加应用级配额和告警。</p>
-<h2 id="lago">Lago 暂时不可用<a class="headerlink" href="#lago" title="Permanent link">¶</a></h2>
+<h2 id="lago-暂时不可用">Lago 暂时不可用<a class="headerlink" href="#lago-暂时不可用" title="Permanent link">¶</a></h2>
 <p>内部账户使用缓存中的套餐和价格。Lago 短暂不可用时，缓存仍在宽限期内可以支持调用，成功调用产生的事件进入 outbox。Lago 恢复后，后台按原交易编号补报事件。</p>
 <p>缓存超过约 10 分钟后，平台暂停内部账户的新调用，避免使用过期套餐执行。恢复 Lago 并完成同步后，调用自动恢复。</p>
 <h2 id="external-prepaid">预付费账户<a class="headerlink" href="#external-prepaid" title="Permanent link">¶</a></h2>
 <p>预付费账户使用 <code>api-cny-v1</code>。YQ Dev 在调用前按用量上限计算预留金额，并通过 Blnk 冻结余额。调用成功后按实际用量结算，释放剩余冻结金额，再向 Lago 投递用量事件。</p>
 <p>预付费账户余额不足时返回 <code>402 insufficient_balance</code>。充值、退款和真实资金收款当前未开放。本机保留 Blnk 接口和结算代码，用于后续接入真实支付。</p>
-<h2 id="_4">单笔对账<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="单笔对账">单笔对账<a class="headerlink" href="#单笔对账" title="Permanent link">¶</a></h2>
 <ol>
 <li>从调用响应复制 <code>run_id</code>。</li>
 <li>在 <a href="http://localhost:18090/#/runs">YQ Dev 调用记录</a>搜索该编号。</li>

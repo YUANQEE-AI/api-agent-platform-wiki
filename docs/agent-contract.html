@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#agent-a2a" class="md-skip">
+        <a href="#agent-与-a2a-契约" class="md-skip">
           跳转至
         </a>
       
@@ -471,7 +471,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#agent-api" class="md-nav__link">
+  <a href="#外部-agent-api" class="md-nav__link">
     <span class="md-ellipsis">
       外部 Agent API
     </span>
@@ -480,7 +480,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a2a" class="md-nav__link">
+  <a href="#a2a-映射" class="md-nav__link">
     <span class="md-ellipsis">
       A2A 映射
     </span>
@@ -489,7 +489,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#工具和模型边界" class="md-nav__link">
     <span class="md-ellipsis">
       工具和模型边界
     </span>
@@ -820,7 +820,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#agent-api" class="md-nav__link">
+  <a href="#外部-agent-api" class="md-nav__link">
     <span class="md-ellipsis">
       外部 Agent API
     </span>
@@ -829,7 +829,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a2a" class="md-nav__link">
+  <a href="#a2a-映射" class="md-nav__link">
     <span class="md-ellipsis">
       A2A 映射
     </span>
@@ -838,7 +838,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#工具和模型边界" class="md-nav__link">
     <span class="md-ellipsis">
       工具和模型边界
     </span>
@@ -862,9 +862,9 @@
 
 
 
-<h1 id="agent-a2a">Agent 与 A2A 契约<a class="headerlink" href="#agent-a2a" title="Permanent link">¶</a></h1>
+<h1 id="agent-与-a2a-契约">Agent 与 A2A 契约<a class="headerlink" href="#agent-与-a2a-契约" title="Permanent link">¶</a></h1>
 <p>Agent 对外仍是 HTTP 产品。A2A 只作为平台内部的运行协议，不把 Kagent 的内部对象直接暴露给调用方。</p>
-<h2 id="agent-api">外部 Agent API<a class="headerlink" href="#agent-api" title="Permanent link">¶</a></h2>
+<h2 id="外部-agent-api">外部 Agent API<a class="headerlink" href="#外部-agent-api" title="Permanent link">¶</a></h2>
 <p>Agent 产品至少声明以下操作：</p>
 <table>
 <thead>
@@ -898,7 +898,7 @@
 </tbody>
 </table>
 <p>任务请求至少包含 <code>input</code>、可选 <code>session_id</code>、执行约束和业务 <code>tenant_id</code> 的服务端绑定。不能由请求体指定模型、工具权限或其他租户资源，除非产品契约明确允许。</p>
-<h2 id="a2a">A2A 映射<a class="headerlink" href="#a2a" title="Permanent link">¶</a></h2>
+<h2 id="a2a-映射">A2A 映射<a class="headerlink" href="#a2a-映射" title="Permanent link">¶</a></h2>
 <p>YQ Dev 将外部请求转换为部署版本支持的 A2A binding。外部产品始终保持统一 HTTP 契约，不能把 Kagent 的传输方式、端口或内部对象直接暴露给调用方。适配器启动或刷新 Agent 配置时，应读取 Agent Card 或等价的能力描述，确认支持的输入输出模式、流式能力、任务操作和协议版本。</p>
 <p>Kagent 版本可能提供 JSON-RPC over HTTP 或 gRPC binding。采用 JSON-RPC 时使用 <code>SendMessage</code> 等 A2A 方法，采用 gRPC 时使用对应的 A2A service。部署要求的 <code>A2A-Version</code>、认证元数据和 endpoint 必须由适配器配置或能力发现确定，不能硬编码为某一个发行版的默认值。<code>run_id</code> 作为平台调用标识，A2A 的 <code>messageId</code> 作为一次内部消息标识，<code>contextId</code> 只表示 Agent 会话上下文。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -919,7 +919,7 @@
 <p>上例是 JSON-RPC binding 的示例。它不是外部 API 的格式要求，也不限制 Kagent 使用 gRPC 或其他兼容 binding。YQ Dev 必须把不同 binding 的结果归一到平台 <code>run</code> 状态和错误结构。</p>
 <p>平台将 A2A 结果映射为平台 <code>run</code> 的 <code>accepted</code>、<code>running</code>、<code>succeeded</code>、<code>failed</code>、<code>cancelled</code> 或 <code>unknown</code>。A2A 的 <code>completed</code>、<code>success</code> 等部署方状态统一映射为 <code>succeeded</code>，外部 HTTP 契约不暴露另一套终态名称。A2A 连接断开不能直接映射为 <code>failed</code>，必须查询或保留 <code>unknown</code>。</p>
 <p>Agent 输入可以是文本、结构化 JSON 或受控文件引用。文件引用必须先通过业务应用和平台授权校验，Agent 不能根据输入字段自行扩大租户、工具或文件访问范围。异步任务的超时、取消和重试都使用原 <code>run_id</code> 与幂等键协调，不能因为重新连接就创建新的逻辑任务。</p>
-<h2 id="_1">工具和模型边界<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="工具和模型边界">工具和模型边界<a class="headerlink" href="#工具和模型边界" title="Permanent link">¶</a></h2>
 <p>Kagent 负责模型、Skill、工具和子 Agent 的编排。MCP 服务负责工具级资源授权。平台 API Key 不直接传给 MCP 工具，工具使用独立服务凭证或受信调用上下文。</p>
 <p>每次 Agent Run 至少审计 Agent 版本、模型标识、工具名称、参数摘要、结果状态和时间。提示词、模型响应和文件内容按业务数据保密等级保存。</p>
 <p>产品若支持流式输出，必须定义事件序号、重连位置、最终状态事件和错误事件。客户端断开只停止传输，不自动撤销已经提交的任务。模型或工具重试必须在同一个 <code>run_id</code> 下记录尝试次数和最终计量结果。</p>

@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#01" class="md-skip">
+        <a href="#01-登录账号与权限" class="md-skip">
           跳转至
         </a>
       
@@ -645,7 +645,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#当前账号" class="md-nav__link">
     <span class="md-ellipsis">
       当前账号
     </span>
@@ -654,7 +654,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#入口和权限" class="md-nav__link">
     <span class="md-ellipsis">
       入口和权限
     </span>
@@ -663,7 +663,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#创建开发者账号" class="md-nav__link">
     <span class="md-ellipsis">
       创建开发者账号
     </span>
@@ -838,7 +838,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#当前账号" class="md-nav__link">
     <span class="md-ellipsis">
       当前账号
     </span>
@@ -847,7 +847,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#入口和权限" class="md-nav__link">
     <span class="md-ellipsis">
       入口和权限
     </span>
@@ -856,7 +856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#创建开发者账号" class="md-nav__link">
     <span class="md-ellipsis">
       创建开发者账号
     </span>
@@ -880,7 +880,7 @@
 
 
 
-<h1 id="01">01　登录账号与权限<a class="headerlink" href="#01" title="Permanent link">¶</a></h1>
+<h1 id="01-登录账号与权限">01　登录账号与权限<a class="headerlink" href="#01-登录账号与权限" title="Permanent link">¶</a></h1>
 <h2 id="developer-entry">开发者入口<a class="headerlink" href="#developer-entry" title="Permanent link">¶</a></h2>
 <ol>
 <li>打开 <a href="http://localhost:18085/user/login">Gravitee 开发者门户</a>，选择 <strong>Keycloak</strong> 登录。</li>
@@ -889,7 +889,7 @@
 <li>修改密码或管理会话时，打开 <a href="http://localhost:18091/realms/yq-dev/account/">Keycloak 账号中心</a>。</li>
 </ol>
 <p>本页的 <code>localhost</code> 指运行试用环境的计算机。GitHub Pages 只展示文档，不提供这些本地服务。切换 <code>admin</code> 和开发者身份时，请使用不同的浏览器配置文件。</p>
-<h2 id="_1">当前账号<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<h2 id="当前账号">当前账号<a class="headerlink" href="#当前账号" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -921,7 +921,7 @@
 </tbody>
 </table>
 <p><code>robotdog-internel</code> 保留现有账号名称中的 <code>internel</code> 拼写。<code>kc-admin</code> 属于 Keycloak <code>master</code> 管理域，不是 YQ Dev 业务账户。</p>
-<h2 id="_2">入口和权限<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="入口和权限">入口和权限<a class="headerlink" href="#入口和权限" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -964,7 +964,7 @@
 </tbody>
 </table>
 <p>Gravitee 的本地应急管理员只用于 Keycloak 故障时恢复管理。日常业务用户统一使用 Keycloak 登录。Gravitee 门户退出目前仍有 <code>id_token_hint</code> 问题，切换身份时使用不同浏览器配置文件。</p>
-<h2 id="_3">创建开发者账号<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="创建开发者账号">创建开发者账号<a class="headerlink" href="#创建开发者账号" title="Permanent link">¶</a></h2>
 <ol>
 <li>用 <code>kc-admin</code> 登录 Keycloak，切换到 <code>yq-dev</code>。</li>
 <li>进入 <strong>Users → Add user</strong>，填写用户名、姓名和邮箱。</li>

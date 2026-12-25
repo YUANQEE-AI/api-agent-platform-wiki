@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#用量与收费契约" class="md-skip">
           跳转至
         </a>
       
@@ -494,7 +494,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#用量事件" class="md-nav__link">
     <span class="md-ellipsis">
       用量事件
     </span>
@@ -503,7 +503,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#计量来源" class="md-nav__link">
     <span class="md-ellipsis">
       计量来源
     </span>
@@ -512,7 +512,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#资金状态机" class="md-nav__link">
     <span class="md-ellipsis">
       资金状态机
     </span>
@@ -521,7 +521,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#统一收费接口" class="md-nav__link">
     <span class="md-ellipsis">
       统一收费接口
     </span>
@@ -530,7 +530,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#消费对账" class="md-nav__link">
     <span class="md-ellipsis">
       消费对账
     </span>
@@ -838,7 +838,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#用量事件" class="md-nav__link">
     <span class="md-ellipsis">
       用量事件
     </span>
@@ -847,7 +847,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#计量来源" class="md-nav__link">
     <span class="md-ellipsis">
       计量来源
     </span>
@@ -856,7 +856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#资金状态机" class="md-nav__link">
     <span class="md-ellipsis">
       资金状态机
     </span>
@@ -865,7 +865,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#统一收费接口" class="md-nav__link">
     <span class="md-ellipsis">
       统一收费接口
     </span>
@@ -874,7 +874,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#消费对账" class="md-nav__link">
     <span class="md-ellipsis">
       消费对账
     </span>
@@ -898,9 +898,9 @@
 
 
 
-<h1 id="_1">用量与收费契约<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<h1 id="用量与收费契约">用量与收费契约<a class="headerlink" href="#用量与收费契约" title="Permanent link">¶</a></h1>
 <p>用量是不可变事实，价格是 Lago 的配置，资金是 Blnk 的账本。YQ Dev 负责把三者按 <code>run_id</code> 和固定引用编排起来。</p>
-<h2 id="_2">用量事件<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h2 id="用量事件">用量事件<a class="headerlink" href="#用量事件" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"usage_event_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"evt-123"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run-123"</span><span class="p">,</span>
@@ -919,7 +919,7 @@
 </code></pre></div>
 <p><code>run_id</code> 是平台内部逻辑调用编号，<code>transaction_id</code> 是投递给 Lago 或其他计量后端的稳定外部交易编号。二者都必须可回溯到同一个 Run。相同 <code>transaction_id</code>、指标编码和账期只能产生一个有效事件。Outbox 重试使用原事件编号和原交易编号。Lago 不可用时保留事件，不重新执行业务。</p>
 <p>用量事件必须能够回溯到产品版本、应用、租户、订阅、计量单位和 <code>run_id</code>。事件一旦写入不可修改，纠错通过冲正或更正事件完成。Lago 的外部事件编号由平台稳定生成，重复投递必须得到同一幂等结果。</p>
-<h2 id="_3">计量来源<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="计量来源">计量来源<a class="headerlink" href="#计量来源" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -952,7 +952,7 @@
 </tbody>
 </table>
 <p>产品必须声明取整、上限、失败是否计量和部分成功规则。内部模型调用和工具调用可以记录成本，但不能在未声明时重复向客户计费。</p>
-<h2 id="_4">资金状态机<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="资金状态机">资金状态机<a class="headerlink" href="#资金状态机" title="Permanent link">¶</a></h2>
 <p>启用预付费的收费单使用：</p>
 <div class="highlight"><pre><span></span><code>quoted → reserved → settling → settled
                     └→ cancelling → cancelled
@@ -960,7 +960,7 @@
 </code></pre></div>
 <p>零价套餐直接执行并产生 <code>settled</code> 的零金额结果，跳过 Blnk 冻结和扣款。它仍必须保存收费单、用量事件和审计记录。</p>
 <p>报价必须保存价格版本、币种、计量单位、最大用量、有效期和计算摘要。建单时固定引用 <code>quote_id</code>，不得在完成时重新读取可能已经变化的价格。收费单必须保存预估金额、实际金额、结算币种、关联订单、<code>run_id</code> 和外部交易引用。</p>
-<h2 id="_5">统一收费接口<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h2 id="统一收费接口">统一收费接口<a class="headerlink" href="#统一收费接口" title="Permanent link">¶</a></h2>
 <p>内部应用通过 <code>/billing/v1</code> 使用以下操作：</p>
 <table>
 <thead>
@@ -1004,7 +1004,7 @@
 </tbody>
 </table>
 <p>写操作必须带 <code>Idempotency-Key</code>。报价、建单和用户确认绑定应用、用户、收费项、版本和上限。应用不能在请求中指定付款账户、单价或最终实扣金额。</p>
-<h2 id="_6">消费对账<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
+<h2 id="消费对账">消费对账<a class="headerlink" href="#消费对账" title="Permanent link">¶</a></h2>
 <p>平台按 <code>run_id</code> 核对四类记录：平台 Run、usage event、Lago 用量和 Blnk 交易。缺少任一记录时保留异常状态，不以重复调用补偿。Lago 多出的事件标记为孤立事件，Blnk 引用不匹配时暂停自动结算。</p>
 <p>本章的结论只用于 <code>run</code> 级消费核对。渠道账单、充值单和入账流水的核对属于资金对账，使用另一套结论，见<a href="payment-contract.html">充值、退款与对账契约</a>。两者不平不能互相抵销。</p>
 <p>对账结果至少区分 <code>matched</code>、<code>pending</code>、<code>missing_usage</code>、<code>missing_invoice</code>、<code>missing_funds</code>、<code>duplicate</code>、<code>amount_mismatch</code> 和 <code>manual_review</code>。对账修复只能补发原事件、关联正确引用或生成冲正，不能创建新的业务 Run 伪造历史。</p>

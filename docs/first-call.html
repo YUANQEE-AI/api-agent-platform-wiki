@@ -75,7 +75,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#05" class="md-skip">
+        <a href="#05-从内部账号到首次调用" class="md-skip">
           跳转至
         </a>
       
@@ -728,7 +728,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#51" class="md-nav__link">
+  <a href="#51-登录开发者门户" class="md-nav__link">
     <span class="md-ellipsis">
       5.1 登录开发者门户
     </span>
@@ -737,7 +737,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#52-yq-dev" class="md-nav__link">
+  <a href="#52-核对-yq-dev-绑定" class="md-nav__link">
     <span class="md-ellipsis">
       5.2 核对 YQ Dev 绑定
     </span>
@@ -746,7 +746,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#53-http" class="md-nav__link">
+  <a href="#53-调用-http-回显服务" class="md-nav__link">
     <span class="md-ellipsis">
       5.3 调用 HTTP 回显服务
     </span>
@@ -755,7 +755,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#54-lago" class="md-nav__link">
+  <a href="#54-核对调用和-lago-用量" class="md-nav__link">
     <span class="md-ellipsis">
       5.4 核对调用和 Lago 用量
     </span>
@@ -764,7 +764,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#55" class="md-nav__link">
+  <a href="#55-验证幂等重放" class="md-nav__link">
     <span class="md-ellipsis">
       5.5 验证幂等重放
     </span>
@@ -773,7 +773,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#56" class="md-nav__link">
+  <a href="#56-外部应用的差异" class="md-nav__link">
     <span class="md-ellipsis">
       5.6 外部应用的差异
     </span>
@@ -847,7 +847,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#51" class="md-nav__link">
+  <a href="#51-登录开发者门户" class="md-nav__link">
     <span class="md-ellipsis">
       5.1 登录开发者门户
     </span>
@@ -856,7 +856,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#52-yq-dev" class="md-nav__link">
+  <a href="#52-核对-yq-dev-绑定" class="md-nav__link">
     <span class="md-ellipsis">
       5.2 核对 YQ Dev 绑定
     </span>
@@ -865,7 +865,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#53-http" class="md-nav__link">
+  <a href="#53-调用-http-回显服务" class="md-nav__link">
     <span class="md-ellipsis">
       5.3 调用 HTTP 回显服务
     </span>
@@ -874,7 +874,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#54-lago" class="md-nav__link">
+  <a href="#54-核对调用和-lago-用量" class="md-nav__link">
     <span class="md-ellipsis">
       5.4 核对调用和 Lago 用量
     </span>
@@ -883,7 +883,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#55" class="md-nav__link">
+  <a href="#55-验证幂等重放" class="md-nav__link">
     <span class="md-ellipsis">
       5.5 验证幂等重放
     </span>
@@ -892,7 +892,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#56" class="md-nav__link">
+  <a href="#56-外部应用的差异" class="md-nav__link">
     <span class="md-ellipsis">
       5.6 外部应用的差异
     </span>
@@ -916,14 +916,14 @@
 
 
 
-<h1 id="05">05　从内部账号到首次调用<a class="headerlink" href="#05" title="Permanent link">¶</a></h1>
+<h1 id="05-从内部账号到首次调用">05　从内部账号到首次调用<a class="headerlink" href="#05-从内部账号到首次调用" title="Permanent link">¶</a></h1>
 <p>本章使用当前本机的 <code>robotdog-internel</code> 和应用 <code>YQ Internal · RobotDog</code>。该应用使用 <code>internal-v1</code>，余额为零也可以调用内部服务。</p>
-<h2 id="51">5.1 登录开发者门户<a class="headerlink" href="#51" title="Permanent link">¶</a></h2>
+<h2 id="51-登录开发者门户">5.1 登录开发者门户<a class="headerlink" href="#51-登录开发者门户" title="Permanent link">¶</a></h2>
 <p>打开 <a href="http://localhost:18085/user/login">Gravitee 开发者门户</a>，选择 <strong>Keycloak</strong>，使用 <code>robotdog-internel</code> 登录。</p>
 <p>进入 <strong>Applications → My applications</strong>，找到 <code>YQ Internal · RobotDog</code>。</p>
 <p>如果应用还没有订阅，打开应用的 <strong>Subscriptions</strong>，订阅 HTTP 回显 API 的本地 API Key Plan。确认状态为 <strong>Accepted</strong> 后，在 API Keys 区域复制密钥。</p>
 <p>API Key 只属于这个应用。不要使用 Gravitee 管理密钥，也不要把其他应用的密钥用于本次调用。</p>
-<h2 id="52-yq-dev">5.2 核对 YQ Dev 绑定<a class="headerlink" href="#52-yq-dev" title="Permanent link">¶</a></h2>
+<h2 id="52-核对-yq-dev-绑定">5.2 核对 YQ Dev 绑定<a class="headerlink" href="#52-核对-yq-dev-绑定" title="Permanent link">¶</a></h2>
 <p>用 <code>admin</code> 打开 <a href="http://localhost:18090/#/bindings">YQ Dev 应用绑定</a>，搜索 <code>YQ Internal · RobotDog</code>。</p>
 <p>确认以下字段：</p>
 <table>
@@ -957,7 +957,7 @@
 </tbody>
 </table>
 <p>“确认为内部应用”控制内部 API 的访问资格。服务绑定中的“关联计量”控制用量上报，两者是不同配置。</p>
-<h2 id="53-http">5.3 调用 HTTP 回显服务<a class="headerlink" href="#53-http" title="Permanent link">¶</a></h2>
+<h2 id="53-调用-http-回显服务">5.3 调用 HTTP 回显服务<a class="headerlink" href="#53-调用-http-回显服务" title="Permanent link">¶</a></h2>
 <p>应用向 Gravitee 网关发送请求。每次新请求使用新的幂等键，重试同一次请求时沿用原幂等键。</p>
 <div class="highlight"><pre><span></span><code><span class="err">POST http://localhost:18082/v1/echo</span>
 <span class="err">X-Gravitee-Api-Key: &lt;YQ Internal · RobotDog 的订阅密钥&gt;</span>
@@ -983,7 +983,7 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"input":"hello-yq"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.
 </code></pre></div>
-<h2 id="54-lago">5.4 核对调用和 Lago 用量<a class="headerlink" href="#54-lago" title="Permanent link">¶</a></h2>
+<h2 id="54-核对调用和-lago-用量">5.4 核对调用和 Lago 用量<a class="headerlink" href="#54-核对调用和-lago-用量" title="Permanent link">¶</a></h2>
 <ol>
 <li>复制响应中的 <code>run_id</code>。</li>
 <li>在 <a href="http://localhost:18090/#/runs">YQ Dev 调用记录</a>搜索该编号。</li>
@@ -992,7 +992,7 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
 <li>在 <a href="http://localhost:8091/login">Lago</a> 的客户订阅 Usage 中查看 <code>yq_echo</code> 用量增加 <code>1</code>。</li>
 </ol>
 <p>Lago 短暂不可用时，YQ Dev 会把事件放入 outbox。恢复后再次打开账务对账页面，确认事件已经补报。</p>
-<h2 id="55">5.5 验证幂等重放<a class="headerlink" href="#55" title="Permanent link">¶</a></h2>
+<h2 id="55-验证幂等重放">5.5 验证幂等重放<a class="headerlink" href="#55-验证幂等重放" title="Permanent link">¶</a></h2>
 <p>沿用相同的 API Key、请求体和 <code>Idempotency-Key</code> 再次发送请求。预期结果：</p>
 <ul>
 <li>HTTP 状态仍为 <code>200</code>；</li>
@@ -1001,7 +1001,7 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
 <li>Lago 不增加第二个用量事件。</li>
 </ul>
 <p>如果保持相同幂等键但修改请求体，平台返回 <code>409 idempotency_payload_conflict</code>。</p>
-<h2 id="56">5.6 外部应用的差异<a class="headerlink" href="#56" title="Permanent link">¶</a></h2>
+<h2 id="56-外部应用的差异">5.6 外部应用的差异<a class="headerlink" href="#56-外部应用的差异" title="Permanent link">¶</a></h2>
 <p>外部应用仍使用 <code>api-cny-v1</code>。它们经过同一网关、服务绑定和 Lago 计量流程，但调用前需要可用余额。余额为零时返回 <code>402 insufficient_balance</code>，不会执行后端服务。</p>
 <p><a href="login.html">返回登录账号与权限</a> · <a href="billing.html">查看用量和内部套餐</a></p>
 
