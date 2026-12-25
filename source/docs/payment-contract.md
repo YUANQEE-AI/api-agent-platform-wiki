@@ -39,16 +39,22 @@
 
 `channel_trade` 只能由通知验签、主动查单或渠道对账单写入。三者指向同一 `transaction_id` 时必须合并为一条记录，冲突字段保留原值并产生审计事件。
 
+## 金额与限额
+
+| 项 | 默认值 | 可配置 | 越界行为 |
+| --- | --- | --- | --- |
+| 单笔充值下限 | 100 分 | 是 | `422 amount_below_minimum` |
+| 单笔充值上限 | 500000 分 | 是 | `422 amount_above_maximum` |
+| 单账户日累计充值 | 2000000 分 | 是 | `409 amount_daily_limit` |
+| 订单有效期 | 900 秒 | 是 | 1 到 3600 秒，超范围 `422` |
+| 退款免复核阈值 | 50000 分 | 是 | 超过阈值需要第二名财务复核 |
+| 对账账期 | T+1 | 否 | `Asia/Shanghai` 00:00 日切 |
+
+限额按账户和渠道分别计算，跨渠道不合并。限额变更属于 `payment_config` 变更，须留审计，不回写历史订单。
+
 ## 状态机
 
 ### 充值单
-
-```text
-created → channel_pending → paid → crediting → credited
-   │            │                          └→ review_required
-   │            └→ expired
-   └→ closed
-```
 
 | 状态 | 含义 | 允许的下一步 | 终态 |
 | --- | --- | --- | --- |
@@ -67,31 +73,39 @@ created → channel_pending → paid → crediting → credited
 
 ### 退款
 
-```text
-requested → approved → executing → succeeded
-     │           │           └→ failed
-     └→ rejected └→ requested（补资料）
-任意状态 → review_required
-```
+| 状态 | 含义 | 允许的下一步 | 终态 |
+| --- | --- | --- | --- |
+| `requested` | 已提交申请，待审批 | `approved`、`rejected` | 否 |
+| `approved` | 审批通过，等待执行 | `executing` | 否 |
+| `executing` | 已冻结余额并请求渠道 | `succeeded`、`failed`、`review_required` | 否 |
+| `succeeded` | 渠道退款成功且已记反向交易 | — | 是 |
+| `rejected` | 审批拒绝 | — | 是 |
+| `failed` | 渠道拒绝或超期，已解冻 | `requested`、`review_required` | 否 |
+| `review_required` | 金额或回执异常，需人工核实 | `executing`、`rejected` | 否 |
 
-退款单固定引用 `topup_id`、渠道、金额和原因。审批人与申请人不能相同。超过阈值或走人工转账渠道时，需要第二名财务复核。
+退款单固定引用 `topup_id`、渠道、金额和原因。审批人与申请人不能相同。超过阈值或走人工转账渠道时，需要第二名财务复核。`failed` 后重新申请必须新建 `refund_id`，不复用原单。
 
 ![退款状态机](images/payment-refund.svg)
 
 ### 税务发票
 
-```text
-requested → reviewing → issuing → issued → delivered
-     │           │           └→ failed
-     └→ rejected └→ rejected
-issued → red_flushing → red_flushed
-```
+| 状态 | 含义 | 允许的下一步 | 终态 |
+| --- | --- | --- | --- |
+| `requested` | 已提交，待审核 | `reviewing`、`rejected` | 否 |
+| `reviewing` | 财务核对可开金额与发票行 | `issuing`、`rejected` | 否 |
+| `issuing` | 已提交服务商开具 | `issued`、`failed` | 否 |
+| `issued` | 已开具，待交付 | `delivered`、`red_flushing` | 否 |
+| `delivered` | 已交付且可下载 | — | 是 |
+| `rejected` | 审核拒绝 | — | 是 |
+| `failed` | 开具失败，可修正后重提 | `issuing`、`rejected` | 否 |
+| `red_flushing` | 红冲进行中 | `red_flushed` | 否 |
+| `red_flushed` | 已红冲，原发票作废 | — | 是 |
 
-`issuing` 超时先查询服务商结果，不重复开具。`red_flushed` 之后才能对同笔消费重新开票。
+`issuing` 超时先查询服务商结果，不重复开具。`red_flushed` 之后才能对同笔消费重新开票，且必须新建 `invoice_id`。
 
 ![发票状态机](images/payment-invoice.svg)
 
-### 对账
+### 对账执行状态
 
 ```text
 run:    started → collecting → comparing → closed | failed
@@ -131,6 +145,20 @@ report: balanced | discrepancy | review_pending → closed
 
 写操作必须带 `Idempotency-Key`，幂等范围为应用、方法、规范化路径和键。相同键不同请求体返回 `409 idempotency_conflict`；处理中重复请求返回 `409 request_in_progress`。
 
+通用语义沿用[协议基础](protocols.md)和 [HTTP API 契约](http-contract.md)。支付域额外固定以下各项。
+
+| 项 | 要求 |
+| --- | --- |
+| 幂等 | 所有 `POST` 必须带 `Idempotency-Key`；`GET` 不要求 |
+| 幂等结果 | 相同键相同请求体返回首次响应和原资源；原请求未完成返回 `409 request_in_progress` |
+| 状态推进幂等 | `close`、`approve`、`reject`、`issue`、`red-flush` 重复提交同一目标状态返回 `200` 和当前资源，不重复执行副作用；与当前状态冲突返回 `409` 和资源对应的冲突码 |
+| 并发控制 | 单资源 `GET` 返回 `ETag`；`close`、`approve`、`reject`、`issue` 接受 `If-Match`，版本不符返回 `412` |
+| 分页 | 集合接口使用 `limit` 与 `cursor`，`limit` 默认 50、上限 200，响应为 `{"items":[],"next_cursor":null}` |
+| 限流 | 超配额返回 `429`，附 `Retry-After` 与 `RateLimit-*`；调用方按建议等待，不轮询 |
+| 认证 | 全部 `/payment/v1` 接口要求用户令牌；`/hooks/{channel}` 例外，改用渠道签名 |
+| 响应元数据 | 每个响应返回 `X-Request-Id`；写操作返回资源 `state` 与 `updated_at` |
+| 文档 | 实现前发布 OpenAPI 3.1 与 JSON Schema，覆盖全部路径、错误码、分页和回调 |
+
 ### 充值
 
 | 方法 | 路径 | 权限 | 成功 | 说明 |
@@ -167,6 +195,24 @@ Content-Type: application/json
 
 已入账订单的查询响应必须包含 `credited_at`、`ledger_tx_id` 和 `channel_trade` 摘要。`ledger_tx_id` 是 Blnk 交易编号，人工核查以它为准。
 
+```json
+{
+  "topup_id": "top_123",
+  "state": "credited",
+  "channel": "wechat",
+  "amount_cents": 10000,
+  "credited_cents": 10000,
+  "refunded_cents": 0,
+  "channel_trade": {"transaction_id": "42000000000000", "paid_at": "2026-12-25T02:00:00Z"},
+  "ledger_tx_id": "blnk_tx_456",
+  "credited_at": "2026-12-25T02:00:05Z",
+  "updated_at": "2026-12-25T02:00:05Z",
+  "request_id": "req_124"
+}
+```
+
+不变量：`refunded_cents` 不得超过 `credited_cents`。实际可退上限还受钱包当前可用余额约束，取两者较小值；不足时返回 `402 refund_exceeds_available`，因为已入账金额可能已被消费。
+
 ### 退款
 
 | 方法 | 路径 | 权限 | 成功 | 说明 |
@@ -184,6 +230,23 @@ Content-Type: application/json
 ```
 
 执行顺序固定为：校验可退余额与累计退款上限，Blnk 冻结退款额度，调用渠道退款，成功后 Blnk 记反向交易并解冻，失败则解冻并保留失败原因。余额不足返回 `402 refund_exceeds_available`。
+
+```json
+{
+  "refund_id": "rfd_123",
+  "topup_id": "top_123",
+  "state": "executing",
+  "amount_cents": 5000,
+  "currency": "CNY",
+  "approved_by": "prn_finance_1",
+  "channel_refund_id": "5030000000000000",
+  "ledger_tx_id": null,
+  "updated_at": "2026-12-25T03:20:00Z",
+  "request_id": "req_123"
+}
+```
+
+`approved_by` 与申请人不能相同。`state` 为 `executing` 时 `ledger_tx_id` 必须为 `null`，只有 `succeeded` 才返回反向交易号。重复 `execute` 返回当前状态，不发起第二次渠道请求。
 
 ### 税务发票
 
@@ -209,7 +272,25 @@ Content-Type: application/json
 
 可开金额等于该账期已 `settled` 收费单金额之和，减去已开票金额和红冲金额。账期未关闭或没有可开消费时分别返回 `409 invoice_period_not_closed` 和 `422 invoice_nothing_to_bill`。发票行必须能回溯到 `charge_id` 和 `run_id`。
 
-### 对账
+```json
+{
+  "invoice_id": "inv_123",
+  "period": "2026-12",
+  "state": "issued",
+  "billable_cents": 128000,
+  "issued_cents": 128000,
+  "red_flushed_cents": 0,
+  "line_count": 12,
+  "provider_ref": "vendor-serial-0001",
+  "file": {"format": "pdf", "expires_at": "2026-12-25T04:00:00Z"},
+  "updated_at": "2026-12-25T03:40:00Z",
+  "request_id": "req_123"
+}
+```
+
+`billable_cents` 是提交时快照，`issued_cents` 是实际开具金额，`red_flushed_cents` 是累计红冲金额。开具成功后 `issued_cents` 必须等于 `billable_cents`；净开票额为 `issued_cents - red_flushed_cents`，账期关闭前必须与该账期已结算消费一致。
+
+### 对账接口
 
 | 方法 | 路径 | 权限 | 成功 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -220,6 +301,21 @@ Content-Type: application/json
 | `GET` | `/reconciliation/reports/{report_id}/export` | 财务、运营 | `200` | 导出 CSV，含渠道流水号和差异原因 |
 | `POST` | `/reconciliation/reports/{report_id}/close` | 财务 | `200`、`409` | 关闭日结，存在未处置差异时拒绝 |
 
+```json
+{
+  "report_id": "rec_20261224_wechat",
+  "channel": "wechat",
+  "period": "2026-12-24",
+  "state": "closed",
+  "counts": {"matched": 42, "missing_ledger_tx": 0, "orphan_channel_trade": 1, "amount_mismatch": 0},
+  "totals": {"channel_cents": 500000, "topup_cents": 500000, "ledger_cents": 500000},
+  "closed_at": "2026-12-25T01:10:00Z",
+  "request_id": "req_123"
+}
+```
+
+`totals` 三项相等才允许 `closed`。存在未处置差异时 `close` 返回 `409 reconciliation_open`，报告保持 `review_pending`。
+
 ### 渠道回调
 
 | 方法 | 路径 | 认证 | 响应 |
@@ -227,7 +323,7 @@ Content-Type: application/json
 | `POST` | `/hooks/wechat` | 平台公钥验签加 AEAD 解密 | `200 {"code":"SUCCESS"}`，失败 `4xx` 触发渠道重试 |
 | `POST` | `/hooks/alipay` | RSA2 验签 | `200 success`，失败返回 `failure` |
 
-回调必须在 5 秒内应答。处理顺序为：验签，解密，按 `channel + transaction_id` 去重落库，校验商户号、应用标识、币种和金额，推进状态，应答。入账可以异步执行，但回调重放不能产生第二笔入账。同一通知重复到达返回相同结果。
+回调遵循[协议基础](protocols.md)的入站回调约定：验签与解密通过后才写业务表，按 `channel + transaction_id` 去重，5 秒内应答，重复投递返回相同结果。渠道专有部分是签名算法、应答报文和金额字段位置，见渠道适配器表。
 
 支付结果不能只依赖回调。未收到通知的订单由定时查单和对账兜底，查单间隔从创建起按 15 秒、30 秒、1 分钟、2 分钟、5 分钟退避，超时后由对账接管。
 
@@ -245,6 +341,10 @@ Content-Type: application/json
 
 页面只做查询和受控操作，不允许直接改余额、改订单金额或改渠道流水。列表默认按创建时间倒序，每页 50 条，筛选条件和分页写入 URL 便于复核。金额展示为元，输入和存储一律为分。
 
+### 渠道配置变更
+
+`payment_config` 变更走受控流程：提交变更单，第二名 `platform-admin` 复核，写入生效时间和回滚点，变更前后各产生一条 `payment_config.changed` 审计。密钥值只存在本机环境变量或密钥管理，页面只显示指纹、证书序列号和到期时间。停用渠道只阻止新建订单，未完成订单仍可查单、入账和退款。
+
 ## 错误码
 
 | 错误码 | HTTP | 语义 |
@@ -256,6 +356,9 @@ Content-Type: application/json
 | `topup_already_credited` | `409` | 订单已入账，禁止重复入账 |
 | `refund_exceeds_credited` | `422` | 退款超过该充值单已入账金额 |
 | `refund_exceeds_available` | `402` | 可退余额不足 |
+| `amount_below_minimum` | `422` | 低于单笔充值下限 |
+| `amount_above_maximum` | `422` | 高于单笔充值上限 |
+| `amount_daily_limit` | `409` | 超过账户日累计充值上限 |
 | `refund_not_approved` | `409` | 未审批或审批人无效 |
 | `invoice_period_not_closed` | `409` | 账期未关闭，不能开票 |
 | `invoice_nothing_to_bill` | `422` | 无可开消费或金额为零 |
@@ -290,7 +393,7 @@ Content-Type: application/json
 
 对外事件沿用事件信封：`topup.credited`、`refund.succeeded`、`invoice.issued`，必须携带 `event_id`、业务单号、金额和外部交易引用。
 
-## 对账
+## 资金对账
 
 对账按渠道、账期和币种执行，四栏分别为渠道账单、平台充值单、Blnk 流水和已入账金额。日切为 `Asia/Shanghai` 00:00，T+1 上午自动执行，也支持手工重跑同一账期。
 
@@ -309,6 +412,17 @@ Content-Type: application/json
 
 差异只能通过补关联、补事件或冲正修复。禁止删除记录、重建订单或重复入账来“对齐”数字。
 
+### 与消费对账的边界
+
+平台有两种对账，结论集合不能混用。
+
+| 层 | 核对对象 | 回答的问题 | 定义位置 |
+| --- | --- | --- | --- |
+| 消费对账 | `run`、`usage_event`、Lago 用量、Blnk 扣款 | 一次调用是否被正确计量和扣款 | [用量与收费契约](metering-billing.md) |
+| 资金对账 | 渠道账单、`topup_order`、`channel_trade`、Blnk 入账 | 渠道收到的钱是否都正确入账、退款是否闭环 | 本章 |
+
+资金对账不判断服务定价是否合理，消费对账不核对渠道流水。Lago 账单金额只用于解释消费差异，渠道账单金额只用于解释资金差异，两者不平不能互相抵销。
+
 ## 安全与合规
 
 1. 商户号、API v3 密钥、私钥和证书只放本机环境变量或密钥管理，不进入 git、日志和前端。
@@ -318,6 +432,14 @@ Content-Type: application/json
 5. 证书序列号和有效期纳入巡检，到期前告警；轮换期间新旧证书并行验签。
 6. 日志脱敏：不记录完整姓名、手机号、证件号和银行卡号，只保留摘要和末四位。
 7. 资金操作全部落审计，导出和批量操作单独记录。
+
+## 版本与兼容
+
+- 路径使用 `/payment/v1`。兼容变更可以新增渠道、错误码、响应字段和可选筛选参数，不能删除字段、改变金额单位、改变状态语义或收紧既有合法值。
+- 新增渠道不改变 `/payment/v1`，只新增 `/hooks/{channel}` 和 `channel` 枚举值。下线渠道保留历史查询，禁止新建订单。
+- 状态机只允许增加不改变既有路径的状态和迁移。给已有状态改名属于破坏性变更，必须新主版本并给出映射表。
+- `topup_id`、`refund_id`、`invoice_id` 和 `channel + transaction_id` 的唯一性与语义不能改变。
+- 渠道侧接口变更由适配器吸收，不外溢到 `/payment/v1`。废弃接口先标记文档，并返回 `Deprecation` 与 `Sunset`。
 
 ## 与现有实现的关系
 

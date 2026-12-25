@@ -998,7 +998,7 @@
 </ul>
 <p>平台不重新实现 Keycloak 登录、Gravitee 网关、Kagent 编排、Lago 计费或 Blnk 钱包。接入通过公开 API、协议和配置完成，不修改开源核心。</p>
 <h2 id="_5">运行限制<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
-<p>当前使用 SQLite、单进程 Worker 和本地文件卷。它们是工程阶段的实现限制，不是领域契约。升级到 PostgreSQL、消息队列、对象存储和多实例时，必须保持 <code>run_id</code>、幂等键、usage event 和收费状态机不变。</p>
+<p>当前使用 SQLite、单进程 Worker 和本地文件卷。这些是工程阶段的实现限制，不是领域契约，可替换路径与不得改变的语义见<a href="evolution.html">演进约束</a>。</p>
 <p>组件许可、商业插件和模型权重的使用条款需要在每次发布前单独审查。平台规范不替代法律审查。</p>
 
 

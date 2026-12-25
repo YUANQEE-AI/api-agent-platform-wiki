@@ -473,10 +473,25 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="事件与回调协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      入站回调
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       统一响应元数据
     </span>
@@ -485,7 +500,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       版本协议
     </span>
@@ -910,10 +925,25 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="事件与回调协议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      入站回调
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+  <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       统一响应元数据
     </span>
@@ -922,7 +952,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       版本协议
     </span>
@@ -1119,8 +1149,18 @@
 <p>异步产品可以通过状态查询提供结果，也可以向受控回调地址投递事件。回调不是业务成功的唯一依据，调用方仍可使用 <code>run_id</code> 查询最终状态。</p>
 <p>事件信封至少包含 <code>event_id</code>、<code>event_type</code>、<code>event_version</code>、<code>occurred_at</code>、<code>run_id</code>、<code>tenant_id</code>、<code>application_id</code> 和 <code>data</code>。事件编号全局唯一且不可复用，投递方使用签名请求头和时间戳防重放，接收方按 <code>event_id</code> 幂等处理。</p>
 <p>平台至少保留以下事件类型：<code>run.accepted</code>、<code>run.succeeded</code>、<code>run.failed</code>、<code>usage.recorded</code>、<code>charge.settled</code> 和 <code>charge.review_required</code>。投递失败按指数退避重试，超过策略上限进入死信或人工处理，不能重新执行原业务 Run。</p>
+<p>充值、退款和发票的对外事件为 <code>topup.credited</code>、<code>refund.succeeded</code> 和 <code>invoice.issued</code>，字段与状态见<a href="payment-contract.html">充值、退款与对账契约</a>。</p>
+<h3 id="_7">入站回调<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
+<p>平台自身也会接收第三方回调，例如支付渠道通知。入站回调与平台对外事件方向相反，规则如下。</p>
+<ol>
+<li>在读取业务字段前完成签名验证。验签失败返回 <code>401</code>，不写业务表。</li>
+<li>按 <code>channel + transaction_id</code> 或等价的外部事件编号去重。重复投递返回相同应答，不产生第二次副作用。</li>
+<li>在对方要求的时限内应答，支付渠道通常为 5 秒。业务处理可以异步，但应答前必须完成持久化去重。</li>
+<li>只保存脱敏摘要，不保存完整卡号、证件号和敏感个人字段。</li>
+<li>回调不是唯一事实来源，必须保留主动查单或对账补偿路径。</li>
+</ol>
 <p>每个公开产品必须同时发布 OpenAPI 3.1 文档和可复用的 JSON Schema。文档至少覆盖路径、参数、请求与响应模型、<code>securitySchemes</code>、状态码、错误码、幂等要求、分页、异步状态查询和回调定义。示例可以使用本机地址，但不能把本机地址写进可部署的默认配置。</p>
-<h2 id="_7">统一响应元数据<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<h2 id="_8">统一响应元数据<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
 <p>成功或失败响应都应返回 <code>X-Request-Id</code>。已经创建或受理逻辑调用的响应应返回 <code>run_id</code>。异步结果必须提供查询地址或等价的状态查询字段。</p>
 <p>错误响应使用统一结构：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -1134,7 +1174,7 @@
 </code></pre></div>
 <p><code>code</code> 是稳定机器可读值，<code>message</code> 可以本地化。调用方不得根据自然语言判断业务分支。</p>
 <p>错误码至少按认证、授权、参数、幂等、资源状态、额度、下游依赖和内部故障分类。新增错误码可以兼容，改变既有错误码语义属于破坏性变更。</p>
-<h2 id="_8">版本协议<a class="headerlink" href="#_8" title="Permanent link">¶</a></h2>
+<h2 id="_9">版本协议<a class="headerlink" href="#_9" title="Permanent link">¶</a></h2>
 <p>外部路径使用 <code>/v1/</code> 这样的主版本。兼容变更可以增加可选字段和错误详情，不能删除字段、改变字段含义或收紧既有合法值。破坏性变更发布新的主版本和产品订阅。</p>
 <p>废弃接口必须先标记文档状态，并在响应中提供 <code>Deprecation</code> 或 <code>Sunset</code> 信息。事件和异步结果也遵循同样的版本兼容规则。</p>
 

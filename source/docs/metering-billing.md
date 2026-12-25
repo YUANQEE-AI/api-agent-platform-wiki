@@ -66,8 +66,12 @@ quoted → reserved → settling → settled
 
 写操作必须带 `Idempotency-Key`。报价、建单和用户确认绑定应用、用户、收费项、版本和上限。应用不能在请求中指定付款账户、单价或最终实扣金额。
 
-## 对账
+## 消费对账
 
 平台按 `run_id` 核对四类记录：平台 Run、usage event、Lago 用量和 Blnk 交易。缺少任一记录时保留异常状态，不以重复调用补偿。Lago 多出的事件标记为孤立事件，Blnk 引用不匹配时暂停自动结算。
 
+本章的结论只用于 `run` 级消费核对。渠道账单、充值单和入账流水的核对属于资金对账，使用另一套结论，见[充值、退款与对账契约](payment-contract.md)。两者不平不能互相抵销。
+
 对账结果至少区分 `matched`、`pending`、`missing_usage`、`missing_invoice`、`missing_funds`、`duplicate`、`amount_mismatch` 和 `manual_review`。对账修复只能补发原事件、关联正确引用或生成冲正，不能创建新的业务 Run 伪造历史。
+
+其中 `missing_usage`、`missing_invoice` 和 `missing_funds` 指同一次调用缺少用量事件、Lago 记录或 Blnk 扣款，与资金对账中的 `missing_ledger_tx`（渠道已收款但未入账）不是同一事实。

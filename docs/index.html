@@ -380,6 +380,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      契约边界
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -844,6 +853,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      契约边界
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -903,7 +921,7 @@
 <li>业务服务负责资源级授权，产品订阅不等于资源访问权。</li>
 <li>结果、用量和收费通过同一个 <code>run_id</code> 关联，重试不能重复执行或重复计量。</li>
 <li>零价套餐跳过资金动作，但仍保留 Run、审计和用量事件。</li>
-<li>充值、退款、税务发票和资金对账各有唯一事实来源。渠道只收款，Blnk 只记账，Lago 只计价，开票不改资金状态。</li>
+<li>充值、退款、税务发票和资金对账各有唯一事实来源，见<a href="payment-contract.html">充值、退款与对账契约</a>。</li>
 </ol>
 <h2 id="_3">规范目录<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <ul>
@@ -917,6 +935,64 @@
 <li><a href="selection.html">技术选型与自研范围</a></li>
 <li><a href="evolution.html">演进约束</a></li>
 </ul>
+<h2 id="_4">契约边界<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<p>每类事实只在一个文档定义，其余文档引用而不复述。评审时按此表定位唯一出处。</p>
+<table>
+<thead>
+<tr>
+<th>文档</th>
+<th>定义</th>
+<th>不定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>架构与边界</td>
+<td>组件职责、调用入口、安全边界</td>
+<td>接口字段与状态迁移</td>
+</tr>
+<tr>
+<td>领域模型</td>
+<td>对象、稳定标识、关系、不变量</td>
+<td>接口路径与状态机</td>
+</tr>
+<tr>
+<td>协议基础</td>
+<td>身份、请求元数据、入站与出站回调、错误信封、版本规则</td>
+<td>业务资源字段</td>
+</tr>
+<tr>
+<td>HTTP API 契约</td>
+<td>方法语义、状态码、幂等、分页、条件请求、流式响应</td>
+<td>产品专有资源</td>
+</tr>
+<tr>
+<td>Agent 与 A2A 契约</td>
+<td>Agent 外部 API、A2A 映射、工具与模型边界</td>
+<td>模型与工具实现</td>
+</tr>
+<tr>
+<td>用量与收费契约</td>
+<td>用量事件、报价与收费单、消费对账</td>
+<td>渠道资金、税务发票</td>
+</tr>
+<tr>
+<td>充值、退款与对账契约</td>
+<td>充值、退款、税务发票、资金对账、渠道适配器、管理页</td>
+<td>服务定价与计量</td>
+</tr>
+<tr>
+<td>技术选型与自研范围</td>
+<td>组件定版、协议支持结论、自研边界</td>
+<td>接口细节</td>
+</tr>
+<tr>
+<td>演进约束</td>
+<td>可替换部件、契约演进、验收清单</td>
+<td>当前实现细节</td>
+</tr>
+</tbody>
+</table>
 <p>操作步骤见<a href="login.html">操作手册</a>。</p>
 
 

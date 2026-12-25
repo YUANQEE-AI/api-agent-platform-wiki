@@ -110,6 +110,18 @@ Content-Type: application/json
 
 平台至少保留以下事件类型：`run.accepted`、`run.succeeded`、`run.failed`、`usage.recorded`、`charge.settled` 和 `charge.review_required`。投递失败按指数退避重试，超过策略上限进入死信或人工处理，不能重新执行原业务 Run。
 
+充值、退款和发票的对外事件为 `topup.credited`、`refund.succeeded` 和 `invoice.issued`，字段与状态见[充值、退款与对账契约](payment-contract.md)。
+
+### 入站回调
+
+平台自身也会接收第三方回调，例如支付渠道通知。入站回调与平台对外事件方向相反，规则如下。
+
+1. 在读取业务字段前完成签名验证。验签失败返回 `401`，不写业务表。
+2. 按 `channel + transaction_id` 或等价的外部事件编号去重。重复投递返回相同应答，不产生第二次副作用。
+3. 在对方要求的时限内应答，支付渠道通常为 5 秒。业务处理可以异步，但应答前必须完成持久化去重。
+4. 只保存脱敏摘要，不保存完整卡号、证件号和敏感个人字段。
+5. 回调不是唯一事实来源，必须保留主动查单或对账补偿路径。
+
 每个公开产品必须同时发布 OpenAPI 3.1 文档和可复用的 JSON Schema。文档至少覆盖路径、参数、请求与响应模型、`securitySchemes`、状态码、错误码、幂等要求、分页、异步状态查询和回调定义。示例可以使用本机地址，但不能把本机地址写进可部署的默认配置。
 
 ## 统一响应元数据

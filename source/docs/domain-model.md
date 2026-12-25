@@ -59,4 +59,4 @@
 
 `idempotency_record` 和 `outbox_event` 属于平台内部一致性对象。前者保证重复请求返回同一逻辑结果，后者保证业务结果提交后可以重试投递用量和账务事件，二者都不能用“重新执行一次业务”来补偿。
 
-`topup_order` 至少支持 `created`、`channel_pending`、`paid`、`crediting`、`credited`、`closed`、`expired` 和 `review_required`。`refund` 至少支持 `requested`、`approved`、`executing`、`succeeded`、`rejected`、`failed` 和 `review_required`。`invoice` 至少支持 `requested`、`reviewing`、`issuing`、`issued`、`delivered`、`rejected`、`red_flushing`、`red_flushed` 和 `failed`。完整迁移与错误契约见[充值、退款与对账契约](payment-contract.md)。
+`topup_order`、`refund`、`invoice` 和 `reconciliation_report` 的状态机、迁移和错误码只在[充值、退款与对账契约](payment-contract.md)定义，本章不重复。

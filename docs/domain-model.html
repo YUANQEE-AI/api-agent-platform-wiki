@@ -1020,7 +1020,7 @@
 <p><code>run</code> 至少支持 <code>accepted</code>、<code>running</code>、<code>succeeded</code>、<code>failed</code>、<code>cancelled</code> 和 <code>unknown</code>。<code>unknown</code> 表示无法确认下游是否执行，不能直接重跑。</p>
 <p><code>charge</code> 至少支持 <code>quoted</code>、<code>reserved</code>、<code>settling</code>、<code>settled</code>、<code>cancelling</code>、<code>cancelled</code> 和 <code>review_required</code>。执行状态与收费状态独立保存。</p>
 <p><code>idempotency_record</code> 和 <code>outbox_event</code> 属于平台内部一致性对象。前者保证重复请求返回同一逻辑结果，后者保证业务结果提交后可以重试投递用量和账务事件，二者都不能用“重新执行一次业务”来补偿。</p>
-<p><code>topup_order</code> 至少支持 <code>created</code>、<code>channel_pending</code>、<code>paid</code>、<code>crediting</code>、<code>credited</code>、<code>closed</code>、<code>expired</code> 和 <code>review_required</code>。<code>refund</code> 至少支持 <code>requested</code>、<code>approved</code>、<code>executing</code>、<code>succeeded</code>、<code>rejected</code>、<code>failed</code> 和 <code>review_required</code>。<code>invoice</code> 至少支持 <code>requested</code>、<code>reviewing</code>、<code>issuing</code>、<code>issued</code>、<code>delivered</code>、<code>rejected</code>、<code>red_flushing</code>、<code>red_flushed</code> 和 <code>failed</code>。完整迁移与错误契约见<a href="payment-contract.html">充值、退款与对账契约</a>。</p>
+<p><code>topup_order</code>、<code>refund</code>、<code>invoice</code> 和 <code>reconciliation_report</code> 的状态机、迁移和错误码只在<a href="payment-contract.html">充值、退款与对账契约</a>定义，本章不重复。</p>
 
 
 
