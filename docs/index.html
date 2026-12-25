@@ -881,7 +881,7 @@
 <h1 id="企业-api-与-agent-平台规范">企业 API 与 Agent 平台规范<a class="headerlink" href="#企业-api-与-agent-平台规范" title="Permanent link">¶</a></h1>
 <p>本 Wiki 是平台的规范入口。它记录概念、领域模型、协议、接口契约和技术选型。运行手册只说明如何在本机操作，不定义平台语义。</p>
 <h2 id="规范范围">规范范围<a class="headerlink" href="#规范范围" title="Permanent link">¶</a></h2>
-<p>平台向开发者应用、内部应用和普通 2C 业务应用提供统一的 HTTP 产品入口。平台能力可以是普通 HTTP API、OCR、模型推理或 Agent。它们共用身份关联、应用订阅、授权、幂等、Run、用量和收费语义。</p>
+<p>平台向开发者应用、内部应用和普通 2C 业务应用提供统一入口。产品按执行语义只有两类：HTTP 产品和 Agent 产品。OCR、模型推理和批处理都作为 HTTP 产品发布，差别在输入形态和计量单位。两类产品共用身份关联、应用订阅、授权、幂等、Run、用量和收费语义。</p>
 <table>
 <thead>
 <tr>
