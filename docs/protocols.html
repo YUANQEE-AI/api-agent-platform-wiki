@@ -436,7 +436,7 @@
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      请求元数据
+      身份与账户协议
     </span>
   </a>
   
@@ -445,7 +445,7 @@
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      统一响应元数据
+      请求元数据
     </span>
   </a>
   
@@ -453,6 +453,15 @@
       
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      统一响应元数据
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       版本协议
     </span>
@@ -817,7 +826,7 @@
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
-      请求元数据
+      身份与账户协议
     </span>
   </a>
   
@@ -826,7 +835,7 @@
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
-      统一响应元数据
+      请求元数据
     </span>
   </a>
   
@@ -834,6 +843,15 @@
       
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      统一响应元数据
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       版本协议
     </span>
@@ -862,7 +880,53 @@
 <h2 id="_2">身份协议<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
 <p>人类用户使用 OIDC Authorization Code 加 PKCE。后端验证签名、<code>iss</code>、<code>aud</code>、<code>exp</code>、<code>nbf</code>、<code>sub</code>、<code>azp</code>、客户端和角色，并按服务端映射解析租户与账户。服务间调用使用 Keycloak Service Account 或平台受控凭证。令牌过期、签名密钥轮换和撤销都由身份提供方的公开元数据与 JWKS 处理，业务应用不得把邮箱或用户名当作身份主键。</p>
 <p>平台 API Key 由 Gravitee 订阅生成，只标识调用应用。业务应用的最终客户身份由业务应用保存，并通过可信的服务端关联到 <code>tenant_id</code> 或客户账户。</p>
-<h2 id="_3">请求元数据<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h2 id="_3">身份与账户协议<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<p>YQ Dev 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>方法与路径</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>确保主体</td>
+<td><code>POST /v1/identity/principals/ensure</code></td>
+<td>根据已验证的 OIDC 主体幂等创建或更新 <code>principal</code> 和关联的 <code>customer_account</code></td>
+</tr>
+<tr>
+<td>查询账户</td>
+<td><code>GET /v1/identity/principals/{principal_id}/account</code></td>
+<td>返回主体的账户、状态、默认租户和平台访问状态</td>
+</tr>
+<tr>
+<td>绑定租户</td>
+<td><code>PUT /v1/identity/principals/{principal_id}/memberships/{tenant_id}</code></td>
+<td>幂等创建或更新主体与租户的成员关系和角色</td>
+</tr>
+<tr>
+<td>撤销租户成员关系</td>
+<td><code>DELETE /v1/identity/principals/{principal_id}/memberships/{tenant_id}</code></td>
+<td>撤销成员关系，保留历史调用和账务记录</td>
+</tr>
+<tr>
+<td>授予或撤销平台访问</td>
+<td><code>PUT /v1/identity/principals/{principal_id}/access</code></td>
+<td>设置 <code>active</code>、<code>suspended</code> 或 <code>revoked</code>，用于平台级访问控制</td>
+</tr>
+<tr>
+<td>查询成员关系</td>
+<td><code>GET /v1/identity/principals/{principal_id}/memberships</code></td>
+<td>返回主体所属租户、角色、状态和生效时间</td>
+</tr>
+</tbody>
+</table>
+<p><code>ensure</code> 的主体标识必须来自已验证令牌的 <code>iss</code> 和 <code>sub</code>，或来自受信的内部签名上下文。服务端忽略请求体中同名的 <code>issuer</code>、<code>subject</code>、<code>account_id</code> 和 <code>tenant_id</code> 字段。邮箱、用户名和显示名称只能作为资料提示，不能改变主体归属。</p>
+<p>所有写操作都要求受控服务凭证和 <code>Idempotency-Key</code>。成员绑定、平台访问变更和撤销必须记录操作者、原因、旧状态、新状态和 <code>X-Request-Id</code>。普通用户只能确保自己的主体并读取自己的账户，租户管理员只能操作自己租户，平台管理员才能跨租户管理。任何操作都不能自行授予更高角色或绕过订阅授权。</p>
+<p>账户开通可以是同步完成，也可以返回 <code>202</code> 和 <code>provisioning_state=pending</code>。调用方使用主体或账户查询接口轮询，不得通过重复创建请求推进开通。开通失败返回稳定错误码，不能创建半成品账户后静默继续调用。</p>
+<h2 id="_4">请求元数据<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <table>
 <thead>
 <tr>
@@ -916,7 +980,7 @@
 </table>
 <p>网关生成的应用标识属于可信元数据。业务适配层必须清除客户端提交的同名身份头，再使用网关签名或内部共享凭证校验来源。</p>
 <p>平台不得把客户端自定义的 <code>X-User-Id</code>、<code>X-Tenant-Id</code>、<code>X-Account-Id</code> 或等价头直接当作授权依据。需要向下游传递调用上下文时，使用内部签名的上下文或服务端查询结果。</p>
-<h2 id="_4">统一响应元数据<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
+<h2 id="_5">统一响应元数据<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
 <p>成功或失败响应都应返回 <code>X-Request-Id</code>。已经创建或受理逻辑调用的响应应返回 <code>run_id</code>。异步结果必须提供查询地址或等价的状态查询字段。</p>
 <p>错误响应使用统一结构：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -930,7 +994,7 @@
 </code></pre></div>
 <p><code>code</code> 是稳定机器可读值，<code>message</code> 可以本地化。调用方不得根据自然语言判断业务分支。</p>
 <p>错误码至少按认证、授权、参数、幂等、资源状态、额度、下游依赖和内部故障分类。新增错误码可以兼容，改变既有错误码语义属于破坏性变更。</p>
-<h2 id="_5">版本协议<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h2 id="_6">版本协议<a class="headerlink" href="#_6" title="Permanent link">¶</a></h2>
 <p>外部路径使用 <code>/v1/</code> 这样的主版本。兼容变更可以增加可选字段和错误详情，不能删除字段、改变字段含义或收紧既有合法值。破坏性变更发布新的主版本和产品订阅。</p>
 <p>废弃接口必须先标记文档状态，并在响应中提供 <code>Deprecation</code> 或 <code>Sunset</code> 信息。事件和异步结果也遵循同样的版本兼容规则。</p>
 

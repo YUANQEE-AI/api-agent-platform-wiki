@@ -885,6 +885,11 @@
 <td>平台授权和账务归属</td>
 </tr>
 <tr>
+<td><code>membership</code></td>
+<td><code>membership_id</code></td>
+<td>主体加入租户的角色、状态和生效范围</td>
+</tr>
+<tr>
 <td><code>application</code></td>
 <td><code>application_id</code></td>
 <td>调用程序、API Key 和订阅的归属</td>
@@ -943,6 +948,7 @@
 </table>
 <h2 id="_3">关系<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code>principal → tenant / customer_account
+principal + tenant → membership
 customer_account → application
 application → subscription → product
 application + tenant + request → run
@@ -950,7 +956,7 @@ application + principal → entitlement
 run → usage_event
 run → quote / charge
 </code></pre></div>
-<p>一个 <code>principal</code> 可以加入多个 <code>tenant</code>，一个 <code>tenant</code> 可以拥有多个 <code>customer_account</code> 或应用。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。<code>entitlement</code> 记录实际授权范围，不能由订阅名称或客户端字段推断。</p>
+<p>一个 <code>principal</code> 可以加入多个 <code>tenant</code>，一个 <code>tenant</code> 可以拥有多个 <code>customer_account</code> 或应用。<code>membership</code> 保存主体与租户的角色和状态，不能用邮箱或用户名替代。应用是调用凭证和订阅的归属对象，最终客户的业务身份由业务应用保存并映射到平台账户。<code>entitlement</code> 记录实际授权范围，不能由订阅名称或客户端字段推断。</p>
 <p>一个 <code>run</code> 只能属于一个应用范围。一个用量事件只能对应一个 <code>run</code>。收费单可以直接由自己的 <code>run</code> 产生事件，也可以关联子 <code>run</code>，但不能重复上报同一事实。</p>
 <h2 id="_4">不变量<a class="headerlink" href="#_4" title="Permanent link">¶</a></h2>
 <ol>
@@ -960,6 +966,7 @@ run → quote / charge
 <li><code>run</code> 终态不可被普通重试改写。冲突重试返回 <code>409</code>。</li>
 <li>订阅撤销后禁止新调用，历史记录仍可查询和对账。</li>
 <li>零价套餐的金额为零，但不能省略用量和审计记录。</li>
+<li>平台访问状态和租户成员关系独立保存。撤销一个成员关系不能删除主体，也不能改变历史账务归属。</li>
 </ol>
 <p>应用、产品和订阅都必须有显式生命周期状态。至少包括 <code>active</code>、<code>suspended</code>、<code>revoked</code> 和 <code>archived</code>。只有 <code>active</code> 的应用、产品和订阅可以创建新的 <code>run</code>，历史记录不因状态变化而删除。</p>
 <h2 id="_5">状态<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>

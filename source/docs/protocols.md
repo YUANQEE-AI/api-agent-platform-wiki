@@ -8,6 +8,25 @@
 
 平台 API Key 由 Gravitee 订阅生成，只标识调用应用。业务应用的最终客户身份由业务应用保存，并通过可信的服务端关联到 `tenant_id` 或客户账户。
 
+## 身份与账户协议
+
+YQ Dev 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。
+
+| 操作 | 方法与路径 | 语义 |
+| --- | --- | --- |
+| 确保主体 | `POST /v1/identity/principals/ensure` | 根据已验证的 OIDC 主体幂等创建或更新 `principal` 和关联的 `customer_account` |
+| 查询账户 | `GET /v1/identity/principals/{principal_id}/account` | 返回主体的账户、状态、默认租户和平台访问状态 |
+| 绑定租户 | `PUT /v1/identity/principals/{principal_id}/memberships/{tenant_id}` | 幂等创建或更新主体与租户的成员关系和角色 |
+| 撤销租户成员关系 | `DELETE /v1/identity/principals/{principal_id}/memberships/{tenant_id}` | 撤销成员关系，保留历史调用和账务记录 |
+| 授予或撤销平台访问 | `PUT /v1/identity/principals/{principal_id}/access` | 设置 `active`、`suspended` 或 `revoked`，用于平台级访问控制 |
+| 查询成员关系 | `GET /v1/identity/principals/{principal_id}/memberships` | 返回主体所属租户、角色、状态和生效时间 |
+
+`ensure` 的主体标识必须来自已验证令牌的 `iss` 和 `sub`，或来自受信的内部签名上下文。服务端忽略请求体中同名的 `issuer`、`subject`、`account_id` 和 `tenant_id` 字段。邮箱、用户名和显示名称只能作为资料提示，不能改变主体归属。
+
+所有写操作都要求受控服务凭证和 `Idempotency-Key`。成员绑定、平台访问变更和撤销必须记录操作者、原因、旧状态、新状态和 `X-Request-Id`。普通用户只能确保自己的主体并读取自己的账户，租户管理员只能操作自己租户，平台管理员才能跨租户管理。任何操作都不能自行授予更高角色或绕过订阅授权。
+
+账户开通可以是同步完成，也可以返回 `202` 和 `provisioning_state=pending`。调用方使用主体或账户查询接口轮询，不得通过重复创建请求推进开通。开通失败返回稳定错误码，不能创建半成品账户后静默继续调用。
+
 ## 请求元数据
 
 | 名称 | 方向 | 要求 |
