@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant Dev as 小元
+    participant Console as 开发者工作台
+    participant App as 笔记脚本
+    participant API as 平台 API
+    rect rgb(237,245,250)
+        Note over Dev,API: 开通服务
+        Dev->>Console: 开通文本摘要服务
+        Console-->>Dev: 显示授权状态与接入指引
+        Dev->>App: 在本机配置密钥，运行脚本
+    end
+    rect rgb(230,247,241)
+        Note over Dev,API: 调用服务
+        App->>API: 携带 API Key 提交读书笔记
+        API-->>App: 返回摘要和调用编号 run_id
+    end
+    rect rgb(237,245,250)
+        Note over Dev,API: 核对记录
+        Dev->>Console: 按 run_id 查询调用记录
+        Console-->>Dev: 显示执行状态和用量
+        Dev->>Console: 查看这次调用的收费单
+        Console-->>Dev: 显示结算状态和实扣金额
+    end

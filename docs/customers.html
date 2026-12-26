@@ -508,12 +508,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -865,8 +911,8 @@
 <h1 id="03-账户额度与内部套餐">03　账户、额度与内部套餐<a class="headerlink" href="#03-账户额度与内部套餐" title="Permanent link">¶</a></h1>
 <p>平台根据应用绑定决定费用归属。客户账户可以使用预付费套餐、零价内部套餐或后续定义的其他套餐。当前本机用内部技术账户和 <code>internal-v1</code> 验证零价调用链路。</p>
 <h2 id="预付费账户">预付费账户<a class="headerlink" href="#预付费账户" title="Permanent link">¶</a></h2>
-<p>预付费账户使用 <code>api-cny-v1</code> 套餐。调用前 YQ Dev 根据 Lago 价格检查可用余额，必要时请求 Blnk 冻结资金。调用完成后按实际用量结算并释放余款。</p>
-<p>在 <a href="http://localhost:18090/sso/billing">YQ Dev 个人费用中心</a>可以查看：</p>
+<p>预付费账户使用 <code>api-cny-v1</code> 套餐。调用前 Platform Core 根据 Lago 价格检查可用余额，必要时请求 Blnk 冻结资金。调用完成后按实际用量结算并释放余款。</p>
+<p>在 <a href="http://localhost:18090/sso/billing">个人费用中心</a>可以查看：</p>
 <table>
 <thead>
 <tr>
@@ -899,7 +945,7 @@
 <p>内部调用仍然会：</p>
 <ul>
 <li>经过 Gravitee API Key 鉴权；</li>
-<li>经过 YQ Dev 应用归属和服务权限检查；</li>
+<li>经过 Platform Core 应用归属和服务权限检查；</li>
 <li>生成调用记录和审计记录；</li>
 <li>向 Lago 投递 <code>yq_*</code> 用量事件；</li>
 <li>在 Lago 暂时不可用时进入 outbox，恢复后自动补报。</li>
@@ -912,7 +958,7 @@
 </ul>
 <p>当前内部套餐用于内部试用和用量留痕。需要成本分摊时，再为 <code>internal-v1</code> 配置内部核算价格，并增加应用级配额和告警。</p>
 <h2 id="运营人员核对应用归属">运营人员核对应用归属<a class="headerlink" href="#运营人员核对应用归属" title="Permanent link">¶</a></h2>
-<p>打开 <a href="http://localhost:18090/#/bindings">YQ Dev 应用绑定</a>，搜索应用名称，核对：</p>
+<p>打开 <a href="http://localhost:18090/#/bindings">业务运营平台 · 应用绑定</a>，搜索应用名称，核对：</p>
 <ul>
 <li>Gravitee Application ID；</li>
 <li>主所有者；</li>

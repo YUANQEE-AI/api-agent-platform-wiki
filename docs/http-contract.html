@@ -627,12 +627,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -1022,8 +1068,8 @@
 </ul>
 <h2 id="通用请求">通用请求<a class="headerlink" href="#通用请求" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/{product-path}</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
-<span class="na">Host</span><span class="o">:</span> <span class="l">gateway.example</span>
-<span class="na">X-Gravitee-Api-Key</span><span class="o">:</span> <span class="l">&lt;subscription-key&gt;</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">api.example.com</span>
+<span class="na">X-API-Key</span><span class="o">:</span> <span class="l">&lt;application-key&gt;</span>
 <span class="na">Idempotency-Key</span><span class="o">:</span> <span class="l">&lt;caller-request-id&gt;</span>
 <span class="na">X-Request-Id</span><span class="o">:</span> <span class="l">&lt;trace-id&gt;</span>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>

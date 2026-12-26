@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant Core as Platform Core
+    participant Service as 摘要服务
+    participant Lago as Lago · 计价
+    participant Blnk as Blnk · 资金
+    rect rgb(237,245,250)
+        Note over Core,Blnk: ① 执行前：最多收 2 元
+        Core->>Lago: 读取客户适用的价格（可用有效缓存）
+        Lago-->>Core: 每份 2 元
+        Core->>Blnk: 预留 2 元
+        Blnk-->>Core: 已冻结，可用余额 98 元
+    end
+    rect rgb(230,247,241)
+        Note over Core,Blnk: ② 执行：这次交付了几份？
+        Core->>Service: 生成摘要
+        Service-->>Core: 成功交付 1 份
+        Core->>Lago: 上报 1 份，关联客户订阅
+    end
+    rect rgb(237,245,250)
+        Note over Core,Blnk: ③ 结算：核对用量和金额，再确认扣款
+        Core->>Lago: 查询本期累计用量与费用
+        Lago-->>Core: 本期仅此一笔：1 份，共 2 元
+        Core->>Blnk: 从预留中扣 2 元
+        Blnk-->>Core: 已扣款，冻结 0 元，可用余额 98 元
+    end

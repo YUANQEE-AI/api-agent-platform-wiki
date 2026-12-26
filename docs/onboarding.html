@@ -506,12 +506,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -915,7 +961,7 @@
 
 
 <h1 id="06-服务接入与权限验收">06　服务接入与权限验收<a class="headerlink" href="#06-服务接入与权限验收" title="Permanent link">¶</a></h1>
-<p>当前本机已发布普通 HTTP、OCR 和 Agent 服务。所有服务都通过 Gravitee 暴露，YQ Dev 根据服务绑定选择执行端并关联 Lago 用量指标。</p>
+<p>当前本机已发布普通 HTTP、OCR 和 Agent 服务。所有服务都通过 Gravitee 暴露，Platform Core 根据服务绑定选择执行端并关联 Lago 用量指标。</p>
 <h2 id="已发布服务">已发布服务<a class="headerlink" href="#已发布服务" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -953,7 +999,7 @@
 </table>
 <p>Agent 当前连接三个 MCP 工具：<code>list_products</code>、<code>get_product</code> 和 <code>search_yuanqee</code>。Agent 任务由 kagent 组织模型推理和工具调用，调用方仍然通过普通 HTTP API 访问。</p>
 <h2 id="61-服务绑定的配置">6.1 服务绑定的配置<a class="headerlink" href="#61-服务绑定的配置" title="Permanent link">¶</a></h2>
-<p>管理员在 <a href="http://localhost:18090/#/services">YQ Dev 服务绑定</a>中维护以下内容：</p>
+<p>管理员在 <a href="http://localhost:18090/#/services">业务运营平台 · 服务绑定</a>中维护以下内容：</p>
 <table>
 <thead>
 <tr>
@@ -1005,14 +1051,14 @@
 <li>API Key 和订阅有效；</li>
 <li>内部应用标记生效；</li>
 <li>余额为零仍可调用；</li>
-<li>YQ Dev 记录 <code>billing_mode = internal</code>；</li>
+<li>Platform Core 记录 <code>billing_mode = internal</code>；</li>
 <li>Lago 收到 <code>yq_*</code> 用量事件；</li>
 <li>Blnk 没有冻结和扣款流水。</li>
 </ul>
 <h2 id="64-外部应用验收">6.4 外部应用验收<a class="headerlink" href="#64-外部应用验收" title="Permanent link">¶</a></h2>
 <p>使用外部应用的有效 API Key 调用同一服务，确认：</p>
 <ul>
-<li>有效订阅可以进入 YQ Dev；</li>
+<li>有效订阅可以进入 Platform Core；</li>
 <li>余额不足时返回 <code>402 insufficient_balance</code>；</li>
 <li>余额充足时进入预付费链路；</li>
 <li>调用成功后产生 Lago 用量并进入 Blnk 结算。</li>
@@ -1023,10 +1069,10 @@
 <li>Agent 返回任务状态和结果；</li>
 <li>Agent 产生工具调用记录；</li>
 <li>MCP Server 返回结构化工具结果；</li>
-<li>YQ Dev 的 <code>run_id</code> 与 Lago 用量事件关联；</li>
+<li>Platform Core 的 <code>run_id</code> 与 Lago 用量事件关联；</li>
 <li>同一个会话可以继续多轮调用。</li>
 </ul>
-<p>当前已经验证 YQ Dev 和网关重启后的会话关系恢复。kagent Pod 重建、模型服务故障转移和生产级长任务恢复仍需单独验收。</p>
+<p>当前已经验证 Platform Core 和网关重启后的会话关系恢复。kagent Pod 重建、模型服务故障转移和生产级长任务恢复仍需单独验收。</p>
 <p><a href="index.html">返回平台总体设计</a> · <a href="first-call.html">查看完整首次调用流程</a></p>
 
 

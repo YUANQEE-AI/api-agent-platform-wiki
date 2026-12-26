@@ -10,7 +10,7 @@
         <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/login.html">
       
       
-        <link rel="prev" href="evolution.html">
+        <link rel="prev" href="operations-platform.html">
       
       
         <link rel="next" href="apps.html">
@@ -508,12 +508,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -638,7 +684,7 @@
         <li class="md-nav__item">
   <a href="#developer-entry" class="md-nav__link">
     <span class="md-ellipsis">
-      开发者入口
+      本机原型入口（内部验证）
     </span>
   </a>
   
@@ -831,7 +877,7 @@
         <li class="md-nav__item">
   <a href="#developer-entry" class="md-nav__link">
     <span class="md-ellipsis">
-      开发者入口
+      本机原型入口（内部验证）
     </span>
   </a>
   
@@ -881,14 +927,16 @@
 
 
 <h1 id="01-登录账号与权限">01　登录账号与权限<a class="headerlink" href="#01-登录账号与权限" title="Permanent link">¶</a></h1>
-<h2 id="developer-entry">开发者入口<a class="headerlink" href="#developer-entry" title="Permanent link">¶</a></h2>
+<h2 id="developer-entry">本机原型入口（内部验证）<a class="headerlink" href="#developer-entry" title="Permanent link">¶</a></h2>
+<p>以下步骤供团队验证网关和登录集成。正式客户使用<a href="developer-platform.html">开发者平台</a>，不进入网关门户。</p>
 <ol>
 <li>打开 <a href="http://localhost:18085/user/login">Gravitee 开发者门户</a>，选择 <strong>Keycloak</strong> 登录。</li>
 <li>在门户中打开 <strong>Applications</strong>，查看应用、订阅和 API Key。</li>
-<li>同一浏览器打开 <a href="http://localhost:18090/sso/billing">YQ Dev 个人费用中心</a>。Keycloak 会话有效时无需再次输入密码。</li>
+<li>同一浏览器打开 <a href="http://localhost:18090/sso/billing">个人费用中心</a>。Keycloak 会话有效时无需再次输入密码。</li>
 <li>修改密码或管理会话时，打开 <a href="http://localhost:18091/realms/yq-dev/account/">Keycloak 账号中心</a>。</li>
 </ol>
 <p>本页的 <code>localhost</code> 指运行试用环境的计算机。GitHub Pages 只展示文档，不提供这些本地服务。切换 <code>admin</code> 和开发者身份时，请使用不同的浏览器配置文件。</p>
+<p>本机原型的运营台和个人费用中心共用一个站点。本文按用途区分两个入口，页面标题与截图可能仍显示旧名称。后台组件与操作界面的区别见<a href="architecture-baseline.html#platform-core">Platform Core 与业务运营平台</a>。</p>
 <h2 id="当前账号">当前账号<a class="headerlink" href="#当前账号" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -920,7 +968,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>robotdog-internel</code> 保留现有账号名称中的 <code>internel</code> 拼写。<code>kc-admin</code> 属于 Keycloak <code>master</code> 管理域，不是 YQ Dev 业务账户。</p>
+<p><code>robotdog-internel</code> 保留现有账号名称中的 <code>internel</code> 拼写。<code>kc-admin</code> 属于 Keycloak <code>master</code> 管理域，不是平台客户账户。</p>
 <h2 id="入口和权限">入口和权限<a class="headerlink" href="#入口和权限" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -943,7 +991,7 @@
 </tr>
 <tr>
 <td>查看个人调用和账户信息</td>
-<td><a href="http://localhost:18090/sso/billing">YQ Dev 个人费用中心</a></td>
+<td><a href="http://localhost:18090/sso/billing">个人费用中心</a></td>
 <td>当前开发者身份</td>
 </tr>
 <tr>
@@ -953,7 +1001,7 @@
 </tr>
 <tr>
 <td>核对归属、服务绑定和用量</td>
-<td><a href="http://localhost:18090/#/bindings">YQ Dev 运营台</a></td>
+<td><a href="http://localhost:18090/#/bindings">业务运营平台</a></td>
 <td><code>admin</code></td>
 </tr>
 <tr>
@@ -970,9 +1018,9 @@
 <li>进入 <strong>Users → Add user</strong>，填写用户名、姓名和邮箱。</li>
 <li>在 <strong>Groups → Join Groups</strong> 中加入 <code>yq-developers</code>。需要运营权限时加入 <code>yq-operators</code>。</li>
 <li>在 <strong>Credentials → Set password</strong> 设置密码并关闭 <strong>Temporary</strong>。</li>
-<li>用 <code>admin</code> 打开 <a href="http://localhost:18090/#/accounts">YQ Dev 账户与额度</a>，确认账号已经同步。</li>
+<li>用 <code>admin</code> 打开 <a href="http://localhost:18090/#/accounts">业务运营平台 · 账户与额度</a>，确认账号已经同步。</li>
 </ol>
-<p>系统按 Keycloak 用户 ID 自动建立 YQ Dev 账户、Lago 客户和订阅。删除后重建同名用户会产生新的用户 ID 和账户。</p>
+<p>系统按 Keycloak 用户 ID 自动建立平台客户账户、Lago 客户和订阅。删除后重建同名用户会产生新的用户 ID 和账户。</p>
 <p><a href="apps.html">下一篇　应用与 API 订阅</a></p>
 
 
@@ -1009,7 +1057,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚">
         
           
-          <a href="evolution.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 10 · 演进约束">
+          <a href="operations-platform.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 12 · 业务运营平台的实现">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -1019,7 +1067,7 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                10 · 演进约束
+                12 · 业务运营平台的实现
               </div>
             </div>
           </a>

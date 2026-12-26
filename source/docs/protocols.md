@@ -6,7 +6,7 @@
 
 人类用户使用 OIDC Authorization Code 加 PKCE。后端验证签名、`iss`、`aud`、`exp`、`nbf`、`sub`、`azp`、客户端和角色，并按服务端映射解析租户与账户。服务间调用使用 Keycloak Service Account 或平台受控凭证。令牌过期、签名密钥轮换和撤销都由身份提供方的公开元数据与 JWKS 处理，业务应用不得把邮箱或用户名当作身份主键。
 
-平台 API Key 由 Gravitee 订阅生成，只标识调用应用。业务应用的最终客户身份由业务应用保存，并通过可信的服务端关联到 `tenant_id` 或客户账户。
+平台 API Key 标识调用应用，不证明人类用户身份。平台在后台将密钥关联到应用及有效的访问授权。业务应用的最终客户身份由业务应用保存，并通过可信的服务端关联到 `tenant_id` 或客户账户。
 
 ### 认证上下文
 
@@ -31,18 +31,18 @@
 | --- | --- | --- |
 | `application_id` | Gravitee 应用绑定或受信服务映射 | 当前调用所属的应用 |
 | `client_id` | Keycloak `azp`、Service Account 或 API Key 映射 | 实际发起请求的程序身份 |
-| `principal_id` | 已验证的用户令牌和 YQ Dev 主体映射 | 人类身份。后台任务没有人类操作者时为 `null` |
+| `principal_id` | 已验证的用户令牌和 Platform Core 主体映射 | 人类身份。后台任务没有人类操作者时为 `null` |
 | `auth_method` | 验证结果 | 例如 `api_key`、`client_credentials` 或 `jwt` |
 | `scopes` | 令牌和访问授权 | 当前调用允许执行的操作 |
-| `access_grant_id` | YQ Dev 访问授权 | 应用调用产品的授权关系 |
+| `access_grant_id` | Platform Core 访问授权 | 应用调用产品的授权关系 |
 | `tenant_id` | 成员关系、应用绑定或业务上下文 | 服务端解析出的租户范围 |
 | `request_id` | 请求头或平台生成 | 链路和审计关联标识 |
 
-`principal_id` 为空只表示该调用由后台服务账号发起。此时审计主体使用 `client_id`，应用、访问授权、Run、用量事件和审计事件仍然必须存在。需要记录用户行为的业务应用应同时传递经服务端验证的用户上下文，不能把客户端提交的 `X-User-Id` 当作 `principal_id`。
+`principal_id` 为空表示该次调用缺少已验证的人类操作者，例如开发者程序仅凭 API Key 调用或后台任务使用服务账号运行。此时审计主体使用 `client_id`，应用、访问授权、Run、用量事件和审计事件仍然必须存在。要求用户身份的操作必须验证用户上下文，不能把客户端提交的 `X-User-Id` 当作 `principal_id`。
 
 ## 身份与账户协议
 
-YQ Dev 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。
+Platform Core 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。
 
 | 操作 | 方法与路径 | 语义 | 典型状态 |
 | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ Content-Type: application/json
 
 | 名称 | 方向 | 要求 |
 | --- | --- | --- |
-| `X-Gravitee-Api-Key` | 调用方 → Gateway | 使用 API Key 订阅时必填。只允许出现在受控客户端或后端 |
+| `X-API-Key` | 调用方 → Gateway | 平台公共接口使用 API Key 认证时必填。只允许出现在受控客户端或后端 |
 | `Authorization` | 调用方 → Gateway | OAuth/JWT 或统一收费用户授权时使用 |
 | `Idempotency-Key` | 调用方 → Gateway | 所有有副作用或可计费操作必填，最长 128 字符 |
 | `X-Request-Id` | 调用方 ↔ 平台 | 可选的链路标识。平台缺失时生成 |
@@ -129,6 +129,8 @@ Content-Type: application/json
 | `traceparent` | 调用方 ↔ 平台 | 遵循 W3C Trace Context 的链路追踪上下文 |
 | `Content-Type` | 调用方 → 平台 | 有请求体时声明媒体类型，默认只接受 `application/json` |
 | `Accept` | 调用方 → 平台 | 声明响应媒体类型，默认 `application/json` |
+
+`X-API-Key` 是目标公共契约，尚未切换本机网关。既有客户端迁移前保留原入口，旧请求头仅用于兼容；同一请求携带新旧两种密钥头时拒绝处理。不能把密钥放进 URL 或日志。
 
 网关生成的应用标识属于可信元数据。业务适配层必须清除客户端提交的同名身份头，再使用网关签名或内部共享凭证校验来源。
 

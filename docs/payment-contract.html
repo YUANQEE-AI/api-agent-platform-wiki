@@ -813,12 +813,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -1326,7 +1372,7 @@
 
 <h1 id="在线充值退款发票与对账契约">在线充值、退款、发票与对账契约<a class="headerlink" href="#在线充值退款发票与对账契约" title="Permanent link">¶</a></h1>
 <p>本章定义“用渠道资金换取平台余额”及其后处理的平台契约：在线充值、退款、税务发票和资金对账。它同时服务自助充值的 2C 应用和需要人工审核的企业账户。</p>
-<p>渠道只负责收付款。平台余额只由 Blnk 记账。Lago 只负责服务计价与账单。税务发票由发票服务商开具，平台保存发票档案。YQ Dev 负责订单、状态机、幂等、审计和对账编排，不自行记账。</p>
+<p>渠道只负责收付款。平台余额只由 Blnk 记账。Lago 只负责服务计价与账单。税务发票由发票服务商开具，平台保存发票档案。Platform Core 负责订单、状态机、幂等、审计和对账编排，不自行记账。</p>
 <h2 id="事实来源">事实来源<a class="headerlink" href="#事实来源" title="Permanent link">¶</a></h2>
 <table>
 <thead>
@@ -1359,8 +1405,8 @@
 </tr>
 <tr>
 <td>订单、状态、审计、对账</td>
-<td>YQ Dev</td>
-<td>YQ Dev 不替代上述任一账本</td>
+<td>Platform Core</td>
+<td>Platform Core 不替代上述任一账本</td>
 </tr>
 </tbody>
 </table>
@@ -1673,7 +1719,7 @@ report: balanced | discrepancy | review_pending → closed
 </code></pre></div>
 <p><code>closed</code> 的报告不可修改。发现差异时新增差异明细和处置记录，不重写历史报告。</p>
 <h2 id="渠道适配器">渠道适配器<a class="headerlink" href="#渠道适配器" title="Permanent link">¶</a></h2>
-<p>每个渠道实现同一组操作，由 YQ Dev 调用，不对外暴露。</p>
+<p>每个渠道实现同一组操作，由 Platform Core 调用，不对外暴露。</p>
 <table>
 <thead>
 <tr>
@@ -1878,7 +1924,7 @@ report: balanced | discrepancy | review_pending → closed
 </table>
 <div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/payment/v1/topups</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
 <span class="na">Authorization</span><span class="o">:</span> <span class="l">Bearer &lt;user-token&gt;</span>
-<span class="na">X-Gravitee-Api-Key</span><span class="o">:</span> <span class="l">&lt;subscription-key&gt;</span>
+<span class="na">X-API-Key</span><span class="o">:</span> <span class="l">&lt;application-key&gt;</span>
 <span class="na">Idempotency-Key</span><span class="o">:</span> <span class="l">topup-01J...</span>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
 
@@ -2180,7 +2226,7 @@ report: balanced | discrepancy | review_pending → closed
 <p>回调遵循<a href="protocols.html">协议基础</a>的入站回调约定：验签与解密通过后才写业务表，按 <code>channel + transaction_id</code> 去重，5 秒内应答，重复投递返回相同结果。渠道专有部分是签名算法、应答报文和金额字段位置，见渠道适配器表。</p>
 <p>支付结果不能只依赖回调。未收到通知的订单由定时查单和对账兜底，查单间隔从创建起按 15 秒、30 秒、1 分钟、2 分钟、5 分钟退避，超时后由对账接管。</p>
 <h2 id="内部管理页">内部管理页<a class="headerlink" href="#内部管理页" title="Permanent link">¶</a></h2>
-<p>管理页属于 YQ Dev，面向平台运营和财务，不自建账号体系。页面通过 Keycloak 单点登录，按 realm 角色授权，所有操作落审计。客户侧只使用业务应用自己的前端，不直接访问管理页。</p>
+<p>管理页属于<a href="operations-platform.html">业务运营平台</a>，面向运营、客服和财务人员。员工通过 Keycloak 单点登录，运营平台后端携带已验证的员工身份调用 Platform Core 管理接口。Platform Core 按 realm 角色、资源归属和订单状态校验每项操作并记录审计。客户通过自己的业务应用办理，不直接访问管理页。</p>
 <table>
 <thead>
 <tr>

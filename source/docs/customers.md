@@ -4,9 +4,9 @@
 
 ## 预付费账户
 
-预付费账户使用 `api-cny-v1` 套餐。调用前 YQ Dev 根据 Lago 价格检查可用余额，必要时请求 Blnk 冻结资金。调用完成后按实际用量结算并释放余款。
+预付费账户使用 `api-cny-v1` 套餐。调用前 Platform Core 根据 Lago 价格检查可用余额，必要时请求 Blnk 冻结资金。调用完成后按实际用量结算并释放余款。
 
-在 [YQ Dev 个人费用中心](http://localhost:18090/sso/billing)可以查看：
+在 [个人费用中心](http://localhost:18090/sso/billing)可以查看：
 
 | 页面字段 | 含义 |
 | --- | --- |
@@ -24,7 +24,7 @@
 内部调用仍然会：
 
 - 经过 Gravitee API Key 鉴权；
-- 经过 YQ Dev 应用归属和服务权限检查；
+- 经过 Platform Core 应用归属和服务权限检查；
 - 生成调用记录和审计记录；
 - 向 Lago 投递 `yq_*` 用量事件；
 - 在 Lago 暂时不可用时进入 outbox，恢复后自动补报。
@@ -39,7 +39,7 @@
 
 ## 运营人员核对应用归属
 
-打开 [YQ Dev 应用绑定](http://localhost:18090/#/bindings)，搜索应用名称，核对：
+打开 [业务运营平台 · 应用绑定](http://localhost:18090/#/bindings)，搜索应用名称，核对：
 
 - Gravitee Application ID；
 - 主所有者；

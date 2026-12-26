@@ -8,7 +8,7 @@ GitHub Pages 发布「平台设计说明」和「操作笔记」。操作笔记�
 
 ## 更新站点
 
-规范正文位于 `source/docs/` 中并以 `source/mkdocs.yml` 的 `nav` 为准。主导航只保留概念、领域模型、协议、契约、技术选型和演进约束。未列入导航的 Markdown 是操作手册、历史参考或实现笔记，不作为平台规范。修改 `source/docs/diagrams/` 中的 Mermaid 图源后，用 Mermaid CLI 11.12.0 和 `source/mermaid.json` 生成对应的 SVG，写入 `source/docs/images/`。
+规范正文位于 `source/docs/` 中并以 `source/mkdocs.yml` 的 `nav` 为准。主导航包括概念、领域模型、协议、契约、技术选型和应用实现方案。未列入导航的 Markdown 是操作手册、历史参考或实现笔记，不作为平台规范。修改 `source/docs/diagrams/` 中的 Mermaid 图源后，用 Mermaid CLI 11.12.0 和 `source/mermaid.json` 生成对应的 SVG，写入 `source/docs/images/`。
 
 在仓库根目录执行以下命令生成站点。
 

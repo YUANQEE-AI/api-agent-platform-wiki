@@ -17,7 +17,7 @@ Agent 产品至少声明以下操作：
 
 ## A2A 映射
 
-YQ Dev 将外部请求转换为部署版本支持的 A2A binding。外部产品始终保持统一 HTTP 契约，不能把 Kagent 的传输方式、端口或内部对象直接暴露给调用方。适配器启动或刷新 Agent 配置时，应读取 Agent Card 或等价的能力描述，确认支持的输入输出模式、流式能力、任务操作和协议版本。
+Platform Core 将外部请求转换为部署版本支持的 A2A binding。外部产品始终保持统一 HTTP 契约，不能把 Kagent 的传输方式、端口或内部对象直接暴露给调用方。适配器启动或刷新 Agent 配置时，应读取 Agent Card 或等价的能力描述，确认支持的输入输出模式、流式能力、任务操作和协议版本。
 
 Kagent 版本可能提供 JSON-RPC over HTTP 或 gRPC binding。采用 JSON-RPC 时使用 `SendMessage` 等 A2A 方法，采用 gRPC 时使用对应的 A2A service。部署要求的 `A2A-Version`、认证元数据和 endpoint 必须由适配器配置或能力发现确定，不能硬编码为某一个发行版的默认值。`run_id` 作为平台调用标识，A2A 的 `messageId` 作为一次内部消息标识，`contextId` 只表示 Agent 会话上下文。
 
@@ -38,7 +38,7 @@ Kagent 版本可能提供 JSON-RPC over HTTP 或 gRPC binding。采用 JSON-RPC 
 }
 ```
 
-上例是 JSON-RPC binding 的示例。它不是外部 API 的格式要求，也不限制 Kagent 使用 gRPC 或其他兼容 binding。YQ Dev 必须把不同 binding 的结果归一到平台 `run` 状态和错误结构。
+上例是 JSON-RPC binding 的示例。它不是外部 API 的格式要求，也不限制 Kagent 使用 gRPC 或其他兼容 binding。Platform Core 必须把不同 binding 的结果归一到平台 `run` 状态和错误结构。
 
 平台将 A2A 结果映射为平台 `run` 的 `accepted`、`running`、`succeeded`、`failed`、`cancelled` 或 `unknown`。A2A 的 `completed`、`success` 等部署方状态统一映射为 `succeeded`，外部 HTTP 契约不暴露另一套终态名称。A2A 连接断开不能直接映射为 `failed`，必须查询或保留 `unknown`。
 

@@ -508,12 +508,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -739,7 +785,7 @@
         <li class="md-nav__item">
   <a href="#52-核对-yq-dev-绑定" class="md-nav__link">
     <span class="md-ellipsis">
-      5.2 核对 YQ Dev 绑定
+      5.2 核对应用与账户的绑定
     </span>
   </a>
   
@@ -858,7 +904,7 @@
         <li class="md-nav__item">
   <a href="#52-核对-yq-dev-绑定" class="md-nav__link">
     <span class="md-ellipsis">
-      5.2 核对 YQ Dev 绑定
+      5.2 核对应用与账户的绑定
     </span>
   </a>
   
@@ -923,8 +969,8 @@
 <p>进入 <strong>Applications → My applications</strong>，找到 <code>YQ Internal · RobotDog</code>。</p>
 <p>如果应用还没有订阅，打开应用的 <strong>Subscriptions</strong>，订阅 HTTP 回显 API 的本地 API Key Plan。确认状态为 <strong>Accepted</strong> 后，在 API Keys 区域复制密钥。</p>
 <p>API Key 只属于这个应用。不要使用 Gravitee 管理密钥，也不要把其他应用的密钥用于本次调用。</p>
-<h2 id="52-核对-yq-dev-绑定">5.2 核对 YQ Dev 绑定<a class="headerlink" href="#52-核对-yq-dev-绑定" title="Permanent link">¶</a></h2>
-<p>用 <code>admin</code> 打开 <a href="http://localhost:18090/#/bindings">YQ Dev 应用绑定</a>，搜索 <code>YQ Internal · RobotDog</code>。</p>
+<h2 id="52-核对-yq-dev-绑定">5.2 核对应用与账户的绑定<a class="headerlink" href="#52-核对-yq-dev-绑定" title="Permanent link">¶</a></h2>
+<p>用 <code>admin</code> 打开 <a href="http://localhost:18090/#/bindings">业务运营平台 · 应用绑定</a>，搜索 <code>YQ Internal · RobotDog</code>。</p>
 <p>确认以下字段：</p>
 <table>
 <thead>
@@ -986,12 +1032,12 @@ curl<span class="w"> </span>-sS<span class="w"> </span>http://localhost:18082/v1
 <h2 id="54-核对调用和-lago-用量">5.4 核对调用和 Lago 用量<a class="headerlink" href="#54-核对调用和-lago-用量" title="Permanent link">¶</a></h2>
 <ol>
 <li>复制响应中的 <code>run_id</code>。</li>
-<li>在 <a href="http://localhost:18090/#/runs">YQ Dev 调用记录</a>搜索该编号。</li>
+<li>在 <a href="http://localhost:18090/#/runs">业务运营平台 · 调用记录</a>搜索该编号。</li>
 <li>确认状态为成功，账户为 <code>robotdog-internel</code>，计费模式为 <code>internal</code>，费用为 <code>¥0.00</code>。</li>
 <li>打开 <a href="http://localhost:18090/#/check">账务对账</a>，确认 Lago 事件已经投递。</li>
 <li>在 <a href="http://localhost:8091/login">Lago</a> 的客户订阅 Usage 中查看 <code>yq_echo</code> 用量增加 <code>1</code>。</li>
 </ol>
-<p>Lago 短暂不可用时，YQ Dev 会把事件放入 outbox。恢复后再次打开账务对账页面，确认事件已经补报。</p>
+<p>Lago 短暂不可用时，Platform Core 会把事件放入 outbox。恢复后再次打开账务对账页面，确认事件已经补报。</p>
 <h2 id="55-验证幂等重放">5.5 验证幂等重放<a class="headerlink" href="#55-验证幂等重放" title="Permanent link">¶</a></h2>
 <p>沿用相同的 API Key、请求体和 <code>Idempotency-Key</code> 再次发送请求。预期结果：</p>
 <ul>

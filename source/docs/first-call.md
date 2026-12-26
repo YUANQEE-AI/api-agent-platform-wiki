@@ -12,9 +12,9 @@
 
 API Key 只属于这个应用。不要使用 Gravitee 管理密钥，也不要把其他应用的密钥用于本次调用。
 
-## 5.2 核对 YQ Dev 绑定
+## 5.2 核对应用与账户的绑定 { #52-核对-yq-dev-绑定 }
 
-用 `admin` 打开 [YQ Dev 应用绑定](http://localhost:18090/#/bindings)，搜索 `YQ Internal · RobotDog`。
+用 `admin` 打开 [业务运营平台 · 应用绑定](http://localhost:18090/#/bindings)，搜索 `YQ Internal · RobotDog`。
 
 确认以下字段：
 
@@ -64,12 +64,12 @@ curl -sS http://localhost:18082/v1/echo \
 ## 5.4 核对调用和 Lago 用量
 
 1. 复制响应中的 `run_id`。
-2. 在 [YQ Dev 调用记录](http://localhost:18090/#/runs)搜索该编号。
+2. 在 [业务运营平台 · 调用记录](http://localhost:18090/#/runs)搜索该编号。
 3. 确认状态为成功，账户为 `robotdog-internel`，计费模式为 `internal`，费用为 `¥0.00`。
 4. 打开 [账务对账](http://localhost:18090/#/check)，确认 Lago 事件已经投递。
 5. 在 [Lago](http://localhost:8091/login) 的客户订阅 Usage 中查看 `yq_echo` 用量增加 `1`。
 
-Lago 短暂不可用时，YQ Dev 会把事件放入 outbox。恢复后再次打开账务对账页面，确认事件已经补报。
+Lago 短暂不可用时，Platform Core 会把事件放入 outbox。恢复后再次打开账务对账页面，确认事件已经补报。
 
 ## 5.5 验证幂等重放
 

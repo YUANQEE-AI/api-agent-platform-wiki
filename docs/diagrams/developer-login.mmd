@@ -1,0 +1,26 @@
+sequenceDiagram
+    participant Browser as 小元的浏览器
+    participant Console as 开发者平台后端
+    participant KC as Keycloak
+    participant Core as Platform Core
+    rect rgb(237,245,250)
+        Note over Browser,Core: 开发者平台会话已失效，重新确认身份
+        Browser->>Console: 点击登录
+        Console-->>Browser: 重定向到统一认证页
+        Browser->>KC: 使用已有单点登录会话或重新验证
+        KC-->>Browser: 认证通过，重定向到开发者平台回调地址
+        Browser->>Console: 一次性授权码 code 和 state
+        Console->>KC: 用授权码和 PKCE 校验值换取令牌
+        KC-->>Console: 身份令牌和访问令牌
+        Console->>Core: 用用户访问令牌查询个人账户
+        Core-->>Console: 原个人账户及当前访问状态
+        Console-->>Browser: 允许访问，设置新会话 Cookie
+    end
+    rect rgb(230,247,241)
+        Note over Browser,Core: 小元查看自己的消费记录
+        Browser->>Console: 查询消费明细，携带会话 Cookie
+        Console->>Core: 已验证的用户身份、查询条件
+        Core->>Core: 核验账户状态和收费单归属
+        Core-->>Console: 返回可见明细，或拒绝访问
+        Console-->>Browser: 展示消费记录，或提示无权查看
+    end

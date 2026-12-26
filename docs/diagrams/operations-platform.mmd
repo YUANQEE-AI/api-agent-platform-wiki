@@ -1,0 +1,35 @@
+sequenceDiagram
+    participant Staff as 财务人员
+    participant Ops as 业务运营平台
+    participant GW as Gravitee
+    participant Core as Platform Core
+    participant Pay as 渠道与账本
+    rect rgb(237,245,250)
+        Note over Staff,Pay: 人工操作 · 审批不等于退款成功
+        Staff->>Ops: 通过 Keycloak 登录，核对退款单
+        Ops->>GW: 提交审批意见和凭证
+        GW->>Core: 转交已认证的请求
+        Core->>Core: 校验权限、复核要求和版本
+        Core-->>GW: 审批通过
+        GW-->>Ops: 待执行
+        Ops-->>Staff: 显示审批结果
+        Staff->>Ops: 另行确认执行
+        Ops->>GW: 提交执行请求
+        GW->>Core: 请求执行退款
+        Core->>Pay: 冻结余额，发起退款
+        Core-->>GW: 已受理
+        GW-->>Ops: 处理中
+        Pay-->>Core: 渠道结果及账本记录
+        Ops->>GW: 查询原退款单
+        GW->>Core: 读取最新状态
+        Core-->>GW: 返回核实结果
+        GW-->>Ops: 更新工单
+    end
+    rect rgb(230,247,241)
+        Note over Staff,Pay: 后台任务 · 无需员工在线
+        Core->>Core: 次日按任务身份启动对账
+        Core->>Pay: 核对渠道账单与资金流水
+        Pay-->>Core: 返回核对数据
+        Core->>Core: 生成报告，记录差异与任务身份
+        Note over Ops,Core: 财务人员登录后可查看报告和处理差异
+    end

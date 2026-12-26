@@ -2,7 +2,7 @@
 
 本章定义“用渠道资金换取平台余额”及其后处理的平台契约：在线充值、退款、税务发票和资金对账。它同时服务自助充值的 2C 应用和需要人工审核的企业账户。
 
-渠道只负责收付款。平台余额只由 Blnk 记账。Lago 只负责服务计价与账单。税务发票由发票服务商开具，平台保存发票档案。YQ Dev 负责订单、状态机、幂等、审计和对账编排，不自行记账。
+渠道只负责收付款。平台余额只由 Blnk 记账。Lago 只负责服务计价与账单。税务发票由发票服务商开具，平台保存发票档案。Platform Core 负责订单、状态机、幂等、审计和对账编排，不自行记账。
 
 ## 事实来源
 
@@ -12,7 +12,7 @@
 | 余额、冻结、扣款 | Blnk 钱包与交易流水 | Blnk 不保存渠道证书和商品语义 |
 | 服务计价与账单 | Lago 指标、套餐、账单 | Lago 账单不是税务发票 |
 | 税务发票 | 发票服务商，平台保存档案 | 开票不改变资金状态 |
-| 订单、状态、审计、对账 | YQ Dev | YQ Dev 不替代上述任一账本 |
+| 订单、状态、审计、对账 | Platform Core | Platform Core 不替代上述任一账本 |
 
 ## 不变量
 
@@ -116,7 +116,7 @@ report: balanced | discrepancy | review_pending → closed
 
 ## 渠道适配器
 
-每个渠道实现同一组操作，由 YQ Dev 调用，不对外暴露。
+每个渠道实现同一组操作，由 Platform Core 调用，不对外暴露。
 
 | 操作 | 输入 | 输出 | 失败语义 |
 | --- | --- | --- | --- |
@@ -173,7 +173,7 @@ report: balanced | discrepancy | review_pending → closed
 ```http
 POST /payment/v1/topups HTTP/1.1
 Authorization: Bearer <user-token>
-X-Gravitee-Api-Key: <subscription-key>
+X-API-Key: <application-key>
 Idempotency-Key: topup-01J...
 Content-Type: application/json
 
@@ -329,7 +329,7 @@ Content-Type: application/json
 
 ## 内部管理页
 
-管理页属于 YQ Dev，面向平台运营和财务，不自建账号体系。页面通过 Keycloak 单点登录，按 realm 角色授权，所有操作落审计。客户侧只使用业务应用自己的前端，不直接访问管理页。
+管理页属于[业务运营平台](operations-platform.md)，面向运营、客服和财务人员。员工通过 Keycloak 单点登录，运营平台后端携带已验证的员工身份调用 Platform Core 管理接口。Platform Core 按 realm 角色、资源归属和订单状态校验每项操作并记录审计。客户通过自己的业务应用办理，不直接访问管理页。
 
 | 页面 | 用途 | 数据来源 | 权限 | 关键操作 |
 | --- | --- | --- | --- | --- |

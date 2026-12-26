@@ -508,12 +508,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -670,7 +716,7 @@
         <li class="md-nav__item">
   <a href="#在-yq-dev-完成应用绑定" class="md-nav__link">
     <span class="md-ellipsis">
-      在 YQ Dev 完成应用绑定
+      在业务运营平台核对应用绑定
     </span>
   </a>
   
@@ -840,7 +886,7 @@
         <li class="md-nav__item">
   <a href="#在-yq-dev-完成应用绑定" class="md-nav__link">
     <span class="md-ellipsis">
-      在 YQ Dev 完成应用绑定
+      在业务运营平台核对应用绑定
     </span>
   </a>
   
@@ -881,7 +927,8 @@
 
 
 <h1 id="02-应用与-api-订阅">02　应用与 API 订阅<a class="headerlink" href="#02-应用与-api-订阅" title="Permanent link">¶</a></h1>
-<p>Gravitee 的 <strong>Application</strong> 代表调用程序。应用在 API 下订阅一个 <strong>Plan</strong>，订阅生效后取得 API Key。YQ Dev 再把应用关联到客户账户。内部技术账户可以作为特殊客户使用零价套餐，业务应用后端可以使用 Service Account 代客户调用。</p>
+<p><strong>仅供内部联调。</strong> 本机原型通过 Gravitee Portal 手工验证开通流程，按应用主所有者关联账户，调用时使用 <code>X-Gravitee-Api-Key</code>。这些操作不是客户接入步骤。正式接入见<a href="developer-platform.html">开发者平台的实现</a>。</p>
+<p>Gravitee 的 <strong>Application</strong> 代表调用程序。应用在 API 下订阅一个 <strong>Plan</strong>，订阅生效后取得 API Key。Platform Core 再把应用关联到客户账户。内部技术账户可以作为特殊客户使用零价套餐，业务应用后端可以使用 Service Account 代客户调用。</p>
 <h2 id="创建开发者应用">创建开发者应用<a class="headerlink" href="#创建开发者应用" title="Permanent link">¶</a></h2>
 <p>当前试用使用 <code>robotdog-internel</code> 登录开发者门户。</p>
 <ol>
@@ -891,8 +938,8 @@
 <li>在 <strong>Subscription</strong> 中选择 HTTP 回显 API 和本地 API Key Plan，提交申请。</li>
 <li>进入应用的 <strong>Subscriptions</strong>，确认状态为 <strong>Accepted</strong>，从 <strong>API Keys</strong> 复制密钥。</li>
 </ol>
-<p>API Key 属于应用，不属于员工个人。调用方使用应用自己的密钥，YQ Dev 按应用绑定的技术账户记录调用。</p>
-<h2 id="在-yq-dev-完成应用绑定">在 YQ Dev 完成应用绑定<a class="headerlink" href="#在-yq-dev-完成应用绑定" title="Permanent link">¶</a></h2>
+<p>API Key 属于应用，不属于员工个人。调用方使用应用自己的密钥，Platform Core 按应用绑定的技术账户记录调用。</p>
+<h2 id="在-yq-dev-完成应用绑定">在业务运营平台核对应用绑定<a class="headerlink" href="#在-yq-dev-完成应用绑定" title="Permanent link">¶</a></h2>
 <ol>
 <li>用 <code>admin</code> 打开 <a href="http://localhost:18090/#/bindings">应用绑定</a>。</li>
 <li>搜索 <code>YQ Internal · RobotDog</code>，核对主所有者为 <code>robotdog-internel</code>。</li>
@@ -902,7 +949,7 @@
 </ol>
 <p>“确认为内部应用”只授予内部 API 的访问资格。它不修改 API Key，不改变应用所有者，也不单独决定计量规则。</p>
 <h2 id="外部应用">外部应用<a class="headerlink" href="#外部应用" title="Permanent link">¶</a></h2>
-<p>外部应用使用同样的 Gravitee 创建流程。YQ Dev 将外部应用关联到 Gravitee 主所有者的账户，费用按该账户和订阅套餐处理。外部应用不能通过内部应用标记取得内部 API 权限。</p>
+<p>外部应用使用同样的 Gravitee 创建流程。Platform Core 将外部应用关联到 Gravitee 主所有者的账户，费用按该账户和订阅套餐处理。外部应用不能通过内部应用标记取得内部 API 权限。</p>
 <h2 id="账户和权限关系">账户和权限关系<a class="headerlink" href="#账户和权限关系" title="Permanent link">¶</a></h2>
 <div class="highlight"><pre><span></span><code>Keycloak 用户
     ↓ 登录
@@ -910,7 +957,7 @@ Gravitee Application
     ↓ 订阅 API Plan
 API Key
     ↓ 调用
-YQ Dev 应用绑定
+Platform Core 应用绑定
     ├── 访问范围
     ├── 账户归属
     └── Lago 套餐

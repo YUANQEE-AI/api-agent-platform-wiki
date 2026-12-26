@@ -30,8 +30,8 @@ HTTP 产品必须在产品说明中声明资源、方法、路径、参数、响
 
 ```http
 POST /v1/{product-path} HTTP/1.1
-Host: gateway.example
-X-Gravitee-Api-Key: <subscription-key>
+Host: api.example.com
+X-API-Key: <application-key>
 Idempotency-Key: <caller-request-id>
 X-Request-Id: <trace-id>
 Content-Type: application/json

@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant Browser as 客户浏览器
+    participant Console as 开发者平台后端
+    participant KC as Keycloak
+    participant Core as Platform Core
+    rect rgb(237,245,250)
+        Note over Browser,Core: 注册登录身份
+        Browser->>Console: 点击注册
+        Console-->>Browser: 重定向到统一认证页
+        Browser->>KC: 注册资料、密码，按要求完成验证
+        KC-->>Browser: 认证通过，重定向到开发者平台回调地址
+        Browser->>Console: 一次性授权码 code 和 state
+        Console->>KC: 用授权码和 PKCE 校验值换取令牌
+        KC-->>Console: 身份令牌和访问令牌
+    end
+    rect rgb(230,247,241)
+        Note over Browser,Core: 首次进入开发者平台，开通个人账户
+        Console->>Core: ensure：用户访问令牌、幂等键
+        Core->>Core: 按 iss + sub 关联主体与个人账户
+        Core-->>Console: 主体编号、账户编号、开通状态
+        Console-->>Browser: 账户就绪且允许访问，设置会话 Cookie
+    end

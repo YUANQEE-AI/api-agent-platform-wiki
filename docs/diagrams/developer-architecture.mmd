@@ -1,0 +1,38 @@
+---
+config:
+  htmlLabels: false
+  flowchart:
+    subGraphTitleMargin:
+      top: 6
+      bottom: 16
+---
+flowchart TB
+    Person["客户与开发者"]
+    App["客户自己的程序"]
+    subgraph Product["开发者平台 · 客户入口"]
+        Web["产品中心与文档"]
+        Console["开发者工作台<br/>服务 · 密钥 · 权限 · 费用"]
+        API["公共 API 域名"]
+    end
+    subgraph Backend["后台实现 · 业务后端与共享组件"]
+        Auth["Keycloak<br/>登录认证"]
+        Service["开发者平台后端"]
+        Gateway["Gravitee Gateway<br/>凭证校验与限流"]
+        Core["Platform Core<br/>授权 · 执行 · 计量 · 交易"]
+        Admin["Gravitee 管理接口<br/>配置应用与授权"]
+        Runtime["HTTP 服务 / Kagent<br/>执行产品"]
+        Billing["Lago / Blnk<br/>计费与资金结算"]
+    end
+    Person --> Web
+    Person --> Console
+    Console -.统一登录.-> Auth
+    Console --> Service
+    Service --> Core
+    App --> API
+    API --> Gateway
+    Gateway --> Core
+    Core --> Admin
+    Core --> Runtime
+    Core --> Billing
+    style Product fill:#effaf5,stroke:#248166
+    style Backend fill:#f3f7fc,stroke:#6286ac

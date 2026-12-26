@@ -4,7 +4,7 @@
 
 ## 当前实现允许简化
 
-- YQ Dev 使用 SQLite、单进程和本地 Outbox。
+- Platform Core 使用 SQLite、单进程和本地 Outbox。
 - 文件使用受控本地卷，按对象键和租户授权访问。
 - Agent、OCR 和短任务可以同步闭环。
 - Keycloak、Lago 和 Blnk 继续使用各自的 PostgreSQL。

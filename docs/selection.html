@@ -13,7 +13,7 @@
         <link rel="prev" href="payment-contract.html">
       
       
-        <link rel="next" href="evolution.html">
+        <link rel="next" href="selection-faq.html">
       
       
       <link rel="icon" href="assets/images/favicon.png">
@@ -591,12 +591,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -899,7 +945,7 @@
 <tr>
 <td>API 管理</td>
 <td>Gravitee APIM</td>
-<td>API、Plan、Subscription、API Key、Gateway Policy 和开发者门户</td>
+<td>通过管理接口维护应用、Plan、访问授权和 API Key，通过 Gateway 执行入口策略</td>
 </tr>
 <tr>
 <td>Agent 运行</td>
@@ -922,9 +968,9 @@
 <td>钱包、冻结、扣款、释放和流水</td>
 </tr>
 <tr>
-<td>平台控制层</td>
-<td>YQ Dev</td>
-<td>统一维护跨组件关系、调用状态、幂等、收费和对账</td>
+<td>平台核心服务</td>
+<td><a href="architecture-baseline.html#platform-core">Platform Core</a>（自研）</td>
+<td>管理平台对象及其关系，执行授权、调用与交易规则</td>
 </tr>
 </tbody>
 </table>
@@ -949,47 +995,48 @@
 <td>API Key、OAuth2、JWT、Plan、Subscription</td>
 <td>Gravitee、Keycloak</td>
 <td>支持</td>
-<td>YQ Dev 关联应用、订阅、客户账户和产品授权</td>
+<td>Platform Core 关联应用、订阅、客户账户和产品授权</td>
 </tr>
 <tr>
 <td>统一 HTTP API</td>
-<td>Gravitee、FastAPI、YQ Dev</td>
+<td>Gravitee、FastAPI、Platform Core</td>
 <td>支持</td>
-<td>YQ Dev 提供 <code>run_id</code>、幂等、错误、计量和资源级授权</td>
+<td>Platform Core 提供 <code>run_id</code>、幂等、错误、计量和平台资源授权</td>
 </tr>
 <tr>
 <td>A2A Agent 调用</td>
-<td>Kagent、YQ Dev</td>
+<td>Kagent、Platform Core</td>
 <td>支持，需适配部署版本</td>
-<td>YQ Dev 读取 Agent Card，适配 JSON-RPC 或 gRPC binding，并归一任务状态</td>
+<td>Platform Core 读取 Agent Card，适配 JSON-RPC 或 gRPC binding，并归一任务状态</td>
 </tr>
 <tr>
 <td>用量事件与账单</td>
-<td>Lago、YQ Dev</td>
+<td>Lago、Platform Core</td>
 <td>支持</td>
-<td>YQ Dev 负责 Outbox、事件幂等、<code>run_id</code> 关联和对账</td>
+<td>Platform Core 负责 Outbox、事件幂等、<code>run_id</code> 关联和对账</td>
 </tr>
 <tr>
 <td>资金冻结、扣款、释放</td>
-<td>Blnk、YQ Dev</td>
+<td>Blnk、Platform Core</td>
 <td>支持</td>
-<td>YQ Dev 固定报价快照并编排收费状态，Blnk 保存资金事实</td>
+<td>Platform Core 固定报价快照并编排收费状态，Blnk 保存资金事实</td>
 </tr>
 <tr>
 <td>在线充值、退款、发票与对账</td>
-<td>渠道适配器、Blnk、Lago、YQ Dev</td>
+<td>渠道适配器、Blnk、Lago、Platform Core</td>
 <td>支持</td>
-<td>YQ Dev 自研渠道适配层、退款状态机、开票档案和四栏对账，不修改渠道 SDK 和开源核心</td>
+<td>Platform Core 自研渠道适配层、退款状态机、开票档案和四栏对账，不修改渠道 SDK 和开源核心</td>
 </tr>
 </tbody>
 </table>
-<p>这套技术选型支持 Wiki 定义的协议组合，但支持形式是“开源组件提供基础协议，YQ Dev 提供平台统一契约”。它不要求侵入 Keycloak、Gravitee、Kagent、Lago 或 Blnk 的核心实现。A2A 是当前最需要做版本兼容测试的一层，其他组件的主要工作是 API 配置、身份映射和业务适配。</p>
+<p>这套技术选型支持 Wiki 定义的协议组合，但支持形式是“开源组件提供基础协议，Platform Core 提供平台统一契约”。它不要求侵入 Keycloak、Gravitee、Kagent、Lago 或 Blnk 的核心实现。A2A 是当前最需要做版本兼容测试的一层，其他组件的主要工作是 API 配置、身份映射和业务适配。</p>
 <h2 id="自研边界">自研边界<a class="headerlink" href="#自研边界" title="Permanent link">¶</a></h2>
-<p>YQ Dev 自研以下平台语义：</p>
+<p>客户在我们自研的开发者工作台管理应用和服务。开发者平台后端通过 Platform Core 接入 Gravitee 管理接口，开发者的程序直接请求网关。开通流程、密钥交付和验收条件见<a href="developer-platform.html">开发者平台的实现</a>。</p>
+<p>Platform Core 负责以下平台能力：</p>
 <ul>
 <li>身份映射与账户开通 API，包括 <code>principal</code>、账户成员关系、租户成员关系和平台访问状态</li>
 <li><code>principal</code>、<code>tenant</code>、<code>customer_account</code>、<code>application</code> 和 <code>subscription</code> 的关联</li>
-<li>产品执行端绑定和资源级授权</li>
+<li>产品执行端绑定和平台资源授权；文件、订单等业务资源由持有它们的服务授权</li>
 <li>Run、幂等、状态机和请求结果保存</li>
 <li>Usage Event Outbox、Lago 投递和用量对账</li>
 <li>报价、收费单、Blnk 交易编排和统一收费接口</li>
@@ -998,7 +1045,7 @@
 </ul>
 <p>平台不重新实现 Keycloak 登录、Gravitee 网关、Kagent 编排、Lago 计费或 Blnk 钱包。接入通过公开 API、协议和配置完成，不修改开源核心。</p>
 <h2 id="运行限制">运行限制<a class="headerlink" href="#运行限制" title="Permanent link">¶</a></h2>
-<p>当前使用 SQLite、单进程 Worker 和本地文件卷。这些是工程阶段的实现限制，不是领域契约，可替换路径与不得改变的语义见<a href="evolution.html">演进约束</a>。</p>
+<p>当前使用 SQLite、单进程 Worker 和本地文件卷。替换存储、执行器或供应商时，必须保持标识唯一性、租户隔离、幂等结果、用量单位和对账引用不变。接口与事件变更遵循<a href="protocols.html#版本协议">版本协议</a>。</p>
 <p>组件许可、商业插件和模型权重的使用条款需要在每次发布前单独审查。平台规范不替代法律审查。</p>
 
 
@@ -1052,13 +1099,13 @@
         
         
           
-          <a href="evolution.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 10 · 演进约束">
+          <a href="selection-faq.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 10 · 技术选型答疑">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                10 · 演进约束
+                10 · 技术选型答疑
               </div>
             </div>
             <div class="md-footer__button md-icon">

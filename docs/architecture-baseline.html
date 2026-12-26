@@ -388,6 +388,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#platform-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      Platform Core 与业务运营平台
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#共用信任边界" class="md-nav__link">
     <span class="md-ellipsis">
       共用信任边界
@@ -409,7 +418,7 @@
           <li class="md-nav__item">
   <a href="#开发者应用" class="md-nav__link">
     <span class="md-ellipsis">
-      开发者应用
+      开发者平台
     </span>
   </a>
   
@@ -430,9 +439,9 @@
       内部应用 · 人工操作
     </span>
   </a>
-
+  
 </li>
-
+        
           <li class="md-nav__item">
   <a href="#内部应用-后台任务" class="md-nav__link">
     <span class="md-ellipsis">
@@ -642,12 +651,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -889,6 +944,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#platform-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      Platform Core 与业务运营平台
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#共用信任边界" class="md-nav__link">
     <span class="md-ellipsis">
       共用信任边界
@@ -910,7 +974,7 @@
           <li class="md-nav__item">
   <a href="#开发者应用" class="md-nav__link">
     <span class="md-ellipsis">
-      开发者应用
+      开发者平台
     </span>
   </a>
   
@@ -931,9 +995,9 @@
       内部应用 · 人工操作
     </span>
   </a>
-
+  
 </li>
-
+        
           <li class="md-nav__item">
   <a href="#内部应用-后台任务" class="md-nav__link">
     <span class="md-ellipsis">
@@ -992,6 +1056,10 @@
 <li><strong>是否收费，费用归谁？</strong> 接入配置决定是否启用商业计费，服务端绑定决定付款账户。</li>
 </ol>
 <p>本章描述目标架构。字段、报文和状态迁移由对应契约定义，各条路径的实现状态需单独核实。</p>
+<h2 id="platform-core">Platform Core 与业务运营平台<a class="headerlink" href="#platform-core" title="Permanent link">¶</a></h2>
+<p><strong>Platform Core（平台核心服务）</strong> 是自研后端组件。它维护账户、租户、应用和产品之间的关系，执行平台统一的授权与调用规则，记录执行结果和用量。只有启用商业计费时，才需要协调计费与资金结算。</p>
+<p><strong>业务运营平台</strong> 是供运营、客服和财务人员使用的内部应用。员工在这里查询记录、处理工单、提交审批。运营平台后端调用 Platform Core 的管理接口，不能直接修改平台订单或资金账本。</p>
+<p>两者可以在同一进程中部署。即使更换管理页面，或改由授权程序调用接口，Platform Core 也必须执行相同的规则。退款审批和定时对账的具体流程见<a href="operations-platform.html">业务运营平台的实现</a>。</p>
 <h2 id="共用信任边界">共用信任边界<a class="headerlink" href="#共用信任边界" title="Permanent link">¶</a></h2>
 <p>每次交接都由接收方验证下表所列信息。</p>
 <table>
@@ -1014,8 +1082,8 @@
 <td>程序身份。涉及用户身份时需要单独验证。</td>
 </tr>
 <tr>
-<td>Gravitee Gateway → YQ Dev</td>
-<td>网关清除外部传入的内部身份头，从认证结果生成上下文。YQ Dev 仅在受控链路接收该上下文，并核对服务端绑定和产品操作授权。</td>
+<td>Gravitee Gateway → Platform Core</td>
+<td>网关清除外部传入的内部身份头，从认证结果生成上下文。Platform Core 仅在受控链路接收该上下文，并核对服务端绑定和产品操作授权。</td>
 <td>应用归属、租户范围、账户绑定和产品访问资格。客户端字段不能覆盖服务端结论。</td>
 </tr>
 <tr>
@@ -1024,25 +1092,25 @@
 <td>该用户或服务账号能否读写具体资源。</td>
 </tr>
 <tr>
-<td>YQ Dev ↔ Lago / Blnk</td>
-<td>YQ Dev 按产品契约确认执行结果和用量，再按服务端计费配置和固定引用调用接口。</td>
+<td>Platform Core ↔ Lago / Blnk</td>
+<td>Platform Core 按产品契约确认执行结果和用量，再按服务端计费配置和固定引用调用接口。</td>
 <td>最终用量、单价和实扣金额由服务端确定。客户端可提交契约允许的输入和计量上限。</td>
 </tr>
 </tbody>
 </table>
-<p>运行请求共用 <code>调用程序 → Gravitee Gateway → YQ Dev → HTTP 产品或 Kagent</code> 这条路径。内部运营调用默认无需套餐、计费订阅或收费单，仍保留运行、用量和审计记录。启用商业计费时按<a href="metering-billing.html">用量与收费契约</a>执行。商业零价套餐仍生成零金额收费单，跳过 Blnk 资金动作。</p>
+<p>运行请求共用 <code>调用程序 → Gravitee Gateway → Platform Core → HTTP 产品或 Kagent</code> 这条路径。内部运营调用默认无需套餐、计费订阅或收费单，仍保留运行、用量和审计记录。启用商业计费时按<a href="metering-billing.html">用量与收费契约</a>执行。商业零价套餐仍生成零金额收费单，跳过 Blnk 资金动作。</p>
 <h2 id="四种业务形态的请求流转">四种业务形态的请求流转<a class="headerlink" href="#四种业务形态的请求流转" title="Permanent link">¶</a></h2>
-<h3 id="开发者应用">开发者应用<a class="headerlink" href="#开发者应用" title="Permanent link">¶</a></h3>
-<p><strong>路径</strong>　开发者用 Keycloak 登录 Gravitee Portal，登记应用并申请访问授权。开通后，开发者程序持 API Key 调用网关，也可在已配置应用级 OAuth2 的入口使用应用令牌。</p>
-<p>Portal 审计记录管理操作的开发者，运行记录归调用程序和应用。产品计价时，费用归应用绑定的客户账户。</p>
+<h3 id="开发者应用">开发者平台<a class="headerlink" href="#开发者应用" title="Permanent link">¶</a></h3>
+<p><strong>路径</strong>　客户登录后，在开发者工作台选择账户并开通服务。Keycloak 负责认证。Platform Core 在后台关联调用应用，通过 Gravitee 管理接口配置访问权限。开发者的程序持 API Key 或应用级 OAuth2 令牌请求平台的公共 API 域名。</p>
+<p>管理操作审计记录开发者，运行记录归调用应用，费用按该应用绑定的客户账户归集。详见<a href="developer-platform.html">开发者平台的实现</a>。</p>
 <h3 id="2c-业务应用">2C 业务应用<a class="headerlink" href="#2c-业务应用" title="Permanent link">¶</a></h3>
 <p><strong>路径</strong>　客户经 Keycloak 注册或登录 → 业务后端建立会话并检查文件权限 → 后端用 Service Account 令牌调用网关。该入口无需额外 API Key。</p>
-<p>需要关联客户归属或审计时，YQ Dev 仅接受该应用获准传递且符合<a href="protocols.html">协议基础</a>的已验证客户上下文，再映射到 <code>principal</code>。Agent 工具再次读文件时，由持有文件的服务检查权限。启用商业计费时，付款账户按接入配置从应用、租户或客户绑定中确定。</p>
+<p>需要关联客户归属或审计时，Platform Core 仅接受该应用获准传递且符合<a href="protocols.html">协议基础</a>的已验证客户上下文，再映射到 <code>principal</code>。Agent 工具再次读文件时，由持有文件的服务检查权限。启用商业计费时，付款账户按接入配置从应用、租户或客户绑定中确定。</p>
 <h3 id="内部应用-人工操作">内部应用 · 人工操作<a class="headerlink" href="#内部应用-人工操作" title="Permanent link">¶</a></h3>
 <p><strong>路径</strong>　员工经 Keycloak 登录 → 内部后端检查员工角色、租户和工单权限 → 后端用 Service Account 令牌调用网关，并按协议传递已验证的员工上下文。</p>
 <p>审计同时记录操作员工和调用程序。</p>
 <h3 id="内部应用-后台任务">内部应用 · 后台任务<a class="headerlink" href="#内部应用-后台任务" title="Permanent link">¶</a></h3>
-<p><strong>路径</strong>　调度器启动 Worker → Worker 用自己的 Service Account 令牌调用网关 → YQ Dev 检查应用、租户和目标操作的授权范围。</p>
+<p><strong>路径</strong>　调度器启动 Worker → Worker 用自己的 Service Account 令牌调用网关 → Platform Core 检查应用、租户和目标操作的授权范围。</p>
 <p>任务参数只能在授权范围内选取资源。没有人类操作者时，<code>principal_id</code> 为空，审计记录服务账号和用于追踪的任务标识（若有）。</p>
 <h2 id="组件责任">组件责任<a class="headerlink" href="#组件责任" title="Permanent link">¶</a></h2>
 <table>
@@ -1059,10 +1127,10 @@
 </tr>
 <tr>
 <td>Gravitee</td>
-<td>管理 API 发布、Plan 和入口策略。Gateway 负责凭证验证、路由和流量控制，Portal 提供开发者应用和访问授权的管理入口。</td>
+<td>提供 API 发布、应用、访问授权和密钥管理接口。Gateway 负责凭证验证、路由和流量控制。</td>
 </tr>
 <tr>
-<td>YQ Dev</td>
+<td>Platform Core</td>
 <td>管理平台身份映射、应用、租户和账户关联、产品访问授权、Run、幂等、用量和平台审计，编排收费与对账。</td>
 </tr>
 <tr>

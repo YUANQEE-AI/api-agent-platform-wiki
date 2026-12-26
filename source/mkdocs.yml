@@ -49,6 +49,8 @@ exclude_docs: |
   scenarios.md
   extensions.md
   product-fit.md
+  evolution.md
+  interaction-examples.md
 plugins:
   - search:
       lang: zh
@@ -74,7 +76,9 @@ nav:
       - "07 · 用量与收费契约": metering-billing.md
       - "08 · 充值、退款与对账": payment-contract.md
       - "09 · 技术选型与自研范围": selection.md
-      - "10 · 演进约束": evolution.md
+      - "10 · 技术选型答疑": selection-faq.md
+      - "11 · 开发者平台的实现": developer-platform.md
+      - "12 · 业务运营平台的实现": operations-platform.md
   - 操作笔记:
       - "01 · 登录账号与权限": login.md
       - "02 · 应用与 API 订阅": apps.md

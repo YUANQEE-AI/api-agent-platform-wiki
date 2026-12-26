@@ -654,12 +654,58 @@
   
   
     <li class="md-nav__item">
-      <a href="evolution.html" class="md-nav__link">
+      <a href="selection-faq.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    10 · 演进约束
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="developer-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
     
   </span>
   
@@ -1010,7 +1056,7 @@
 <p>本章定义跨产品复用的身份、调用和响应元数据。产品文档只补充业务字段，不重复定义这些基础语义。</p>
 <h2 id="身份协议">身份协议<a class="headerlink" href="#身份协议" title="Permanent link">¶</a></h2>
 <p>人类用户使用 OIDC Authorization Code 加 PKCE。后端验证签名、<code>iss</code>、<code>aud</code>、<code>exp</code>、<code>nbf</code>、<code>sub</code>、<code>azp</code>、客户端和角色，并按服务端映射解析租户与账户。服务间调用使用 Keycloak Service Account 或平台受控凭证。令牌过期、签名密钥轮换和撤销都由身份提供方的公开元数据与 JWKS 处理，业务应用不得把邮箱或用户名当作身份主键。</p>
-<p>平台 API Key 由 Gravitee 订阅生成，只标识调用应用。业务应用的最终客户身份由业务应用保存，并通过可信的服务端关联到 <code>tenant_id</code> 或客户账户。</p>
+<p>平台 API Key 标识调用应用，不证明人类用户身份。平台在后台将密钥关联到应用及有效的访问授权。业务应用的最终客户身份由业务应用保存，并通过可信的服务端关联到 <code>tenant_id</code> 或客户账户。</p>
 <h3 id="认证上下文">认证上下文<a class="headerlink" href="#认证上下文" title="Permanent link">¶</a></h3>
 <p>网关和身份层完成认证后，平台把调用归一为内部认证上下文。这个上下文由服务端生成，客户端不能在请求体或自定义请求头中提交、覆盖或伪造。</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -1046,7 +1092,7 @@
 </tr>
 <tr>
 <td><code>principal_id</code></td>
-<td>已验证的用户令牌和 YQ Dev 主体映射</td>
+<td>已验证的用户令牌和 Platform Core 主体映射</td>
 <td>人类身份。后台任务没有人类操作者时为 <code>null</code></td>
 </tr>
 <tr>
@@ -1061,7 +1107,7 @@
 </tr>
 <tr>
 <td><code>access_grant_id</code></td>
-<td>YQ Dev 访问授权</td>
+<td>Platform Core 访问授权</td>
 <td>应用调用产品的授权关系</td>
 </tr>
 <tr>
@@ -1076,9 +1122,9 @@
 </tr>
 </tbody>
 </table>
-<p><code>principal_id</code> 为空只表示该调用由后台服务账号发起。此时审计主体使用 <code>client_id</code>，应用、访问授权、Run、用量事件和审计事件仍然必须存在。需要记录用户行为的业务应用应同时传递经服务端验证的用户上下文，不能把客户端提交的 <code>X-User-Id</code> 当作 <code>principal_id</code>。</p>
+<p><code>principal_id</code> 为空表示该次调用缺少已验证的人类操作者，例如开发者程序仅凭 API Key 调用或后台任务使用服务账号运行。此时审计主体使用 <code>client_id</code>，应用、访问授权、Run、用量事件和审计事件仍然必须存在。要求用户身份的操作必须验证用户上下文，不能把客户端提交的 <code>X-User-Id</code> 当作 <code>principal_id</code>。</p>
 <h2 id="身份与账户协议">身份与账户协议<a class="headerlink" href="#身份与账户协议" title="Permanent link">¶</a></h2>
-<p>YQ Dev 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。</p>
+<p>Platform Core 提供身份映射和平台账户开通能力，但不保存密码、不签发 OIDC 令牌，也不替代 Keycloak 的注册和登录。</p>
 <table>
 <thead>
 <tr>
@@ -1198,9 +1244,9 @@
 </thead>
 <tbody>
 <tr>
-<td><code>X-Gravitee-Api-Key</code></td>
+<td><code>X-API-Key</code></td>
 <td>调用方 → Gateway</td>
-<td>使用 API Key 订阅时必填。只允许出现在受控客户端或后端</td>
+<td>平台公共接口使用 API Key 认证时必填。只允许出现在受控客户端或后端</td>
 </tr>
 <tr>
 <td><code>Authorization</code></td>
@@ -1239,6 +1285,7 @@
 </tr>
 </tbody>
 </table>
+<p><code>X-API-Key</code> 是目标公共契约，尚未切换本机网关。既有客户端迁移前保留原入口，旧请求头仅用于兼容；同一请求携带新旧两种密钥头时拒绝处理。不能把密钥放进 URL 或日志。</p>
 <p>网关生成的应用标识属于可信元数据。业务适配层必须清除客户端提交的同名身份头，再使用网关签名或内部共享凭证校验来源。</p>
 <p>平台不得把客户端自定义的 <code>X-User-Id</code>、<code>X-Tenant-Id</code>、<code>X-Account-Id</code> 或等价头直接当作授权依据。需要向下游传递调用上下文时，使用内部签名的上下文或服务端查询结果。</p>
 <h2 id="事件与回调协议">事件与回调协议<a class="headerlink" href="#事件与回调协议" title="Permanent link">¶</a></h2>

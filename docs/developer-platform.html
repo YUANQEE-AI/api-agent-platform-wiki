@@ -1,0 +1,1795 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="服务类型、接口契约、授权、计量与运行架构">
+      
+      
+      
+        <link rel="canonical" href="https://yuanqee-ai.github.io/api-agent-platform-wiki/developer-platform.html">
+      
+      
+        <link rel="prev" href="selection-faq.html">
+      
+      
+        <link rel="next" href="operations-platform.html">
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>11 · 开发者平台的实现 - 企业 API 与 Agent 服务平台</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#开发者平台的实现" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="." title="企业 API 与 Agent 服务平台" class="md-header__button md-logo" aria-label="企业 API 与 Agent 服务平台" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            企业 API 与 Agent 服务平台
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              11 · 开发者平台的实现
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+  平台规范
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="login.html" class="md-tabs__link">
+          
+  
+  
+  操作笔记
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="企业 API 与 Agent 服务平台" class="md-nav__button md-logo" aria-label="企业 API 与 Agent 服务平台" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    企业 API 与 Agent 服务平台
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    平台规范
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            平台规范
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 规范总览
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="architecture-baseline.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 架构与边界
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="domain-model.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 领域模型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="protocols.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · 协议基础
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="http-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · HTTP API 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="agent-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · Agent 与 A2A 契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="metering-billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 · 用量与收费契约
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="payment-contract.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 · 充值、退款与对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 · 技术选型与自研范围
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="selection-faq.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    10 · 技术选型答疑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="developer-platform.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 · 开发者平台的实现
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#product-positioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      开发者平台是什么产品？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#developer-workbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      客户能使用哪些功能？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      用户登录与程序调用分别验证什么？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity-account-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      用户主体、个人账户与应用的关系
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#产品和基础设施怎么分工" class="md-nav__link">
+    <span class="md-ellipsis">
+      产品和基础设施怎么分工？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      注册、登录与鉴权的数据流
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="注册、登录与鉴权的数据流">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register" class="md-nav__link">
+    <span class="md-ellipsis">
+      新用户注册
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#login" class="md-nav__link">
+    <span class="md-ellipsis">
+      老用户登录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      登录后，每次请求怎么鉴权？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#从开通服务到程序调用" class="md-nav__link">
+    <span class="md-ellipsis">
+      从开通服务到程序调用
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#开通产品与交付密钥" class="md-nav__link">
+    <span class="md-ellipsis">
+      开通产品与交付密钥
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="开通产品与交付密钥">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#后台如何保证开通结果正确" class="md-nav__link">
+    <span class="md-ellipsis">
+      后台如何保证开通结果正确？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#示例小元开通文本摘要服务" class="md-nav__link">
+    <span class="md-ellipsis">
+      示例：小元开通文本摘要服务
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#受控终端如何领取密钥" class="md-nav__link">
+    <span class="md-ellipsis">
+      受控终端如何领取密钥？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#一次按量调用如何结算" class="md-nav__link">
+    <span class="md-ellipsis">
+      一次调用如何关联到费用？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#account-activity" class="md-nav__link">
+    <span class="md-ellipsis">
+      充值、调用和消费怎么核对？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="充值、调用和消费怎么核对？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topups" class="md-nav__link">
+    <span class="md-ellipsis">
+      费用中心 → 在线充值与充值记录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#call-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      开发者工作台 → 调用记录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spending" class="md-nav__link">
+    <span class="md-ellipsis">
+      费用中心 → 消费记录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activity-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      工作台接口草案
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#实施与验收" class="md-nav__link">
+    <span class="md-ellipsis">
+      实施与验收
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="operations-platform.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    12 · 业务运营平台的实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    操作笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            操作笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="login.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 · 登录账号与权限
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="apps.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 · 应用与 API 订阅
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="customers.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 · 个人账户与额度
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="billing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 · 用量与资金对账
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="first-call.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 · 从开户到首次调用
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="onboarding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 · 服务接入与权限验收
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#product-positioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      开发者平台是什么产品？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#developer-workbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      客户能使用哪些功能？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      用户登录与程序调用分别验证什么？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity-account-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      用户主体、个人账户与应用的关系
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#产品和基础设施怎么分工" class="md-nav__link">
+    <span class="md-ellipsis">
+      产品和基础设施怎么分工？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      注册、登录与鉴权的数据流
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="注册、登录与鉴权的数据流">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#register" class="md-nav__link">
+    <span class="md-ellipsis">
+      新用户注册
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#login" class="md-nav__link">
+    <span class="md-ellipsis">
+      老用户登录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#console-authorization" class="md-nav__link">
+    <span class="md-ellipsis">
+      登录后，每次请求怎么鉴权？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#从开通服务到程序调用" class="md-nav__link">
+    <span class="md-ellipsis">
+      从开通服务到程序调用
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#开通产品与交付密钥" class="md-nav__link">
+    <span class="md-ellipsis">
+      开通产品与交付密钥
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="开通产品与交付密钥">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#后台如何保证开通结果正确" class="md-nav__link">
+    <span class="md-ellipsis">
+      后台如何保证开通结果正确？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#示例小元开通文本摘要服务" class="md-nav__link">
+    <span class="md-ellipsis">
+      示例：小元开通文本摘要服务
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#受控终端如何领取密钥" class="md-nav__link">
+    <span class="md-ellipsis">
+      受控终端如何领取密钥？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#一次按量调用如何结算" class="md-nav__link">
+    <span class="md-ellipsis">
+      一次调用如何关联到费用？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#account-activity" class="md-nav__link">
+    <span class="md-ellipsis">
+      充值、调用和消费怎么核对？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="充值、调用和消费怎么核对？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topups" class="md-nav__link">
+    <span class="md-ellipsis">
+      费用中心 → 在线充值与充值记录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#call-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      开发者工作台 → 调用记录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spending" class="md-nav__link">
+    <span class="md-ellipsis">
+      费用中心 → 消费记录
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activity-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      工作台接口草案
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#实施与验收" class="md-nav__link">
+    <span class="md-ellipsis">
+      实施与验收
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="开发者平台的实现">开发者平台的实现<a class="headerlink" href="#开发者平台的实现" title="Permanent link">¶</a></h1>
+<h2 id="product-positioning">开发者平台是什么产品？<a class="headerlink" href="#product-positioning" title="Permanent link">¶</a></h2>
+<p><strong>开发者平台让开发者自助开通 HTTP API 和 Agent 服务，并在自己的程序里调用。</strong></p>
+<p>我们参考的是<a href="https://www.volcengine.com/about">火山引擎</a>如何组织多项技术服务。火山引擎是云服务平台，火山方舟是其中提供大模型服务的产品。客户通过<a href="https://docs.volcengine.com/docs/management-console/volcano-engine-management-console?lang=zh">统一控制台</a>管理服务，按产品要求配置<a href="https://docs.volcengine.com/docs/iam/api-access-key-management?lang=zh&amp;redirect=1">访问密钥</a>，在<a href="https://docs.volcengine.com/docs/billing-center/common-billing-issues?lang=zh">费用中心</a>核对消费。我们借鉴的是这种自助接入方式。</p>
+<p>按照平台的<a href="index.html#product-design-principle">产品设计原则</a>，开发者通过我们的产品页面、文档和 API 完成接入，无需进入第三方组件的管理界面。</p>
+<h2 id="developer-workbench">客户能使用哪些功能？<a class="headerlink" href="#developer-workbench" title="Permanent link">¶</a></h2>
+<p><strong>开发者工作台</strong>是客户登录开发者平台后，用来管理自己应用和费用的网页。客户可以在这里开通服务、管理密钥、查看调用记录，也可以进入费用中心充值、查账。它与仅供员工使用的<a href="operations-platform.html">业务运营平台</a>是两个不同的入口。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/developer-workbench.png" data-desc-position="bottom"><img alt="开发者工作台概览：小元的笔记脚本已开通文本摘要 API，最近一次调用成功，实扣 2 元，可用余额 98 元" src="images/developer-workbench.png"></a></p>
+<p><em>页面示意，非实际产品截图。右上角显示登录用户，图中“我的应用”列出已开通的服务，“最近调用”可按调用编号查看对应费用。</em></p>
+<table>
+<thead>
+<tr>
+<th>产品入口</th>
+<th>客户在这里做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品中心</td>
+<td>浏览 HTTP API 和 Agent，比较功能、价格、计量单位、使用条件和限额。</td>
+</tr>
+<tr>
+<td>开发文档</td>
+<td>查阅快速入门、接口参数、请求示例、错误码和排查方法。</td>
+</tr>
+<tr>
+<td>个人账户</td>
+<td><a href="#register">新用户注册</a>、<a href="#login">老用户登录</a>，查看自己的账户状态。</td>
+</tr>
+<tr>
+<td>开发者工作台</td>
+<td>在“我的服务”查看开通状态，在“应用与密钥”管理调用凭证，在“<a href="#call-history">调用记录</a>”查执行结果和用量。</td>
+</tr>
+<tr>
+<td>工作台 → 费用中心</td>
+<td>查看余额、<a href="#topups">在线充值与充值记录</a>、<a href="#spending">消费记录</a>和账单，申请退款和开票。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes-example">用户登录与程序调用分别验证什么？<a class="headerlink" href="#notes-example" title="Permanent link">¶</a></h2>
+<p>登录开发者平台时，系统验证的是<strong>用户身份</strong>。程序调用 API 时，平台通过应用凭证识别<strong>调用方应用</strong>，再检查该应用是否有权使用目标服务。程序不依赖开发者的浏览器登录状态。</p>
+<p><strong>示例：用 API Key 调用文本摘要服务。</strong> 小元想给每篇读书笔记自动添加摘要。他在自己的电脑上写了一个笔记脚本，负责读取笔记、将正文发给平台的文本摘要 API，再把返回的摘要写到笔记开头。</p>
+<ol>
+<li><strong>小元在工作台开通服务。</strong> 他用浏览器注册并登录，给个人账户充值，为笔记脚本开通文本摘要服务。平台把这个应用关联到他的个人账户。</li>
+<li><strong>脚本凭密钥调用服务。</strong> 小元把为这个应用领取的调用密钥（API Key）配置在自己的电脑上。脚本每次请求都带上密钥，平台据此识别应用、检查服务授权，再按应用绑定的个人账户结算。</li>
+</ol>
+<p>小元退出开发者平台后，脚本仍可在密钥和授权有效、余额充足时生成摘要。它不需要小元的登录密码，也不需要浏览器一直开着。</p>
+<h2 id="identity-account-application">用户主体、个人账户与应用的关系<a class="headerlink" href="#identity-account-application" title="Permanent link">¶</a></h2>
+<p>即使开发者是唯一的使用者，平台也要分别记录谁在操作、费用记入哪个账户、哪个应用发起了调用。以小元的笔记脚本为例：</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>对应的对象</th>
+<th>示例编号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁登录开发者平台？</td>
+<td>小元本人，平台称为用户主体。</td>
+<td><code>principal_id = prn_123</code></td>
+</tr>
+<tr>
+<td>充值和扣费记在哪里？</td>
+<td>小元的个人账户。</td>
+<td><code>account_id = acct_123</code></td>
+</tr>
+<tr>
+<td>哪个程序调用 API？</td>
+<td>小元的笔记脚本，在平台上对应一个应用。</td>
+<td><code>application_id = app_notes</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="产品和基础设施怎么分工">产品和基础设施怎么分工？<a class="headerlink" href="#产品和基础设施怎么分工" title="Permanent link">¶</a></h2>
+<p>开发者平台与<a href="operations-platform.html">业务运营平台</a>都是使用 Platform Core 的业务应用。小元只使用开发者平台，不需要进入内部管理页面。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/developer-architecture.svg" data-desc-position="bottom"><img alt="客户通过产品中心和工作台管理服务，客户程序通过公共 API 调用服务；两条路径在后台复用 Platform Core" src="images/developer-architecture.svg"></a></p>
+<table>
+<thead>
+<tr>
+<th>客户使用的功能</th>
+<th>后台职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>注册与登录</td>
+<td>Keycloak 负责认证，开发者平台后端建立会话。Platform Core 按已验证的 <code>iss + sub</code> 映射主体，找到小元的个人账户并检查访问状态。</td>
+</tr>
+<tr>
+<td>开通服务、管理凭证</td>
+<td>Platform Core 维护产品与应用的授权关系，通过 Gravitee 管理接口配置接入。工作台显示产品名称、授权范围和处理状态。</td>
+</tr>
+<tr>
+<td>调用产品</td>
+<td>客户程序访问我们的 API 域名。Gravitee Gateway 验证凭证并限流；Platform Core 核对调用资格，协调 HTTP 服务或 Kagent 执行。</td>
+</tr>
+<tr>
+<td>查用量与费用</td>
+<td>Platform Core 通过 <code>run_id</code> 关联调用、用量与收费单。Lago 管理商业计量和账单，Blnk 记录余额与资金流水。</td>
+</tr>
+<tr>
+<td>充值、退款与开票</td>
+<td>开发者平台后端调用<a href="payment-contract.html#http-契约">支付接口</a>。Platform Core 管理订单状态，协调支付渠道、账本和发票服务。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gravitee 是后台组件，不是客户门户。</strong> 客户无需注册或登录 Gravitee，也无需选择网关的 Plan 或操作 Subscription。开发者平台后端与 Platform Core 可以在同一个进程内分模块部署。只有服务端适配器持有网关管理凭证。</p>
+<h2 id="identity-flow">注册、登录与鉴权的数据流<a class="headerlink" href="#identity-flow" title="Permanent link">¶</a></h2>
+<p><strong>Keycloak 确认“你是谁”，开发者平台后端记住“这次会话是谁的”，Platform Core 判断“你能查看哪些记录、执行哪些操作”。</strong></p>
+<h3 id="register">新用户注册<a class="headerlink" href="#register" title="Permanent link">¶</a></h3>
+<p>小元从开发者平台点击“注册”。浏览器跳转到 Keycloak 托管的认证页，选择注册并按要求完成验证。密码只提交给 Keycloak，开发者平台后端和 Platform Core 都不接收密码。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/developer-register.svg" data-desc-position="bottom"><img alt="小元在 Keycloak 注册并完成认证，开发者平台后端换取令牌，Platform Core 开通个人账户" src="images/developer-register.svg"></a></p>
+<p><strong>在 Keycloak 注册成功，不等于已经有了平台账户。</strong> 图中展示个人账户同步开通成功的路径：</p>
+<ol>
+<li><strong>Keycloak 创建登录身份。</strong> 认证通过后，浏览器把一次性授权码 <code>code</code> 和本次登录的关联值 <code>state</code> 带回开发者平台。后端校验 <code>state</code>，用授权码和保存在服务端的 PKCE 校验值换取令牌，验证身份令牌的签名、签发方、受众、有效期及 <code>nonce</code>。</li>
+<li><strong>Platform Core 关联平台主体。</strong> 开发者平台后端用面向 Platform Core 的用户访问令牌和幂等键调用 <code>POST /v1/identity/principals/ensure</code>。Platform Core 验证令牌，用签发方 <code>iss</code> 和用户标识 <code>sub</code> 找到或创建主体 <code>prn_123</code>，再关联个人账户 <code>acct_123</code>。邮箱不是身份主键。</li>
+<li><strong>开发者平台后端建立会话。</strong> 个人账户已就绪且允许访问时，后端创建服务端会话，通过 <code>Set-Cookie</code> 把随机会话标识交给浏览器。若返回 <code>202 pending</code>，页面显示“账户开通中”，后端查询原开通结果，不重复开户。</li>
+</ol>
+<p>接口和完整字段见<a href="protocols.html#身份与账户协议">身份与账户协议</a>。</p>
+<h3 id="login">老用户登录<a class="headerlink" href="#login" title="Permanent link">¶</a></h3>
+<p>小元第二天再次打开工作台，<strong>是否需要输入密码，取决于两处会话的状态</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>开发者平台会话</th>
+<th>Keycloak 单点登录会话</th>
+<th>小元看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有效</td>
+<td>普通查询无需重新跳转</td>
+<td>直接进入工作台。每次查询仍要检查业务权限。</td>
+</tr>
+<tr>
+<td>已失效</td>
+<td>有效且满足认证要求</td>
+<td>浏览器跳转后自动返回，通常不用再输密码。</td>
+</tr>
+<tr>
+<td>已失效</td>
+<td>已失效或需要再次验证</td>
+<td>在认证页完成登录或额外验证，再回到工作台。</td>
+</tr>
+</tbody>
+</table>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/developer-login.svg" data-desc-position="bottom"><img alt="小元重新登录后，开发者平台后端找回个人账户，查询消费时再核验收费单归属" src="images/developer-login.svg"></a></p>
+<p>重新登录时，开发者平台后端用用户访问令牌调用 <code>GET /v1/identity/me/account</code>。Platform Core 根据相同的 <code>iss + sub</code> 找回小元的主体 <code>prn_123</code> 和个人账户 <code>acct_123</code>，检查当前访问状态。<strong>换了一次会话，账户、余额和历史记录都不变。</strong></p>
+<h3 id="console-authorization">登录后，每次请求怎么鉴权？<a class="headerlink" href="#console-authorization" title="Permanent link">¶</a></h3>
+<p>小元点击“消费记录”。浏览器向开发者平台后端发送：</p>
+<div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/console/v1/charges?time_basis=settled_at</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Cookie</span><span class="o">:</span> <span class="l">session=&lt;console-session&gt;</span>
+</code></pre></div>
+<ol>
+<li><strong>开发者平台后端查会话。</strong> 从服务端会话确认当前用户是小元。会话无效返回 <code>401</code>。浏览器不需要提交密码、用户编号或产品 API Key。</li>
+<li><strong>Platform Core 查权限。</strong> 根据已验证的身份找到小元的个人账户，检查访问状态，只返回该账户的<a href="#spending">消费明细</a>。如果小元的账户已暂停访问，即使登录成功，查账也会返回 <code>403</code>。</li>
+</ol>
+<p><strong>为什么请求里没有账户编号？</strong> 后端能从小元的登录身份找到他的个人账户，不需要浏览器指定查谁的账。</p>
+<p>开发者平台会话 Cookie 使用 <code>HttpOnly</code>、<code>Secure</code> 和 <code>SameSite=Lax</code>。令牌保存在开发者平台后端，不交给前端脚本。认证流程采用 <a href="https://www.keycloak.org/securing-apps/oidc-layers">Keycloak OIDC</a> 的授权码模式和 <a href="https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1.1">PKCE S256</a>，客户身份域需启用<a href="https://www.keycloak.org/docs/latest/server_admin/">自助注册</a>。</p>
+<h2 id="从开通服务到程序调用">从开通服务到程序调用<a class="headerlink" href="#从开通服务到程序调用" title="Permanent link">¶</a></h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="images/developer-platform.svg" data-desc-position="bottom"><img alt="小元开通服务，用脚本调用文本摘要 API，再按调用编号核对结果和费用" src="images/developer-platform.svg"></a></p>
+<p><strong>管理面</strong>：小元用登录会话在工作台开通服务、查账。<strong>调用面</strong>：笔记脚本用 API Key 请求生成摘要。脚本不需要小元的登录密码，API Key 也不能代替小元登录开发者平台。</p>
+<h2 id="开通产品与交付密钥">开通产品与交付密钥<a class="headerlink" href="#开通产品与交付密钥" title="Permanent link">¶</a></h2>
+<p>以下是目标设计，尚未完成自助开通联调。后台必须能识别调用应用，但这不意味着每位客户都要先填写一张应用登记表。</p>
+<table>
+<thead>
+<tr>
+<th>设计问题</th>
+<th>当前方案</th>
+<th>待评审项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否必须手动创建应用？</td>
+<td>首次开通时可由服务端创建或复用默认应用。需要区分业务或环境的客户可单独创建应用。</td>
+<td>哪些产品必须显式选择应用？默认应用的授权范围如何提示？</td>
+</tr>
+<tr>
+<td>一把密钥能否访问多个产品？</td>
+<td>按应用和服务授权分别发钥作为基线，工作台显示每把密钥的可用范围。</td>
+<td>评估同一应用跨产品用一把密钥，验证单项撤权、轮换权限和泄露影响范围。</td>
+</tr>
+<tr>
+<td>客户如何取得密钥？</td>
+<td>现行<a href="index.html#规范范围">安全原则</a>不允许浏览器持有调用密钥，受控终端一次性领取是候选实现。</td>
+<td>评估工作台一次性展示的便利性与风险。若采用，须先明确安全例外、重新认证、禁止缓存和泄露处置。</td>
+</tr>
+<tr>
+<td>公共接口如何认证？</td>
+<td>面向客户的 API Key 请求头采用平台自有名称 <code>X-API-Key</code>，网关内部配置不写进客户代码。</td>
+<td>上线前验证网关配置、历史客户端兼容和冲突凭证处理。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="后台如何保证开通结果正确">后台如何保证开通结果正确？<a class="headerlink" href="#后台如何保证开通结果正确" title="Permanent link">¶</a></h3>
+<ol>
+<li><strong>绑定账户。</strong> Platform Core 将笔记脚本对应的应用 <code>app_notes</code> 绑定到小元的个人账户 <code>acct_123</code>。脚本调用时，平台根据这条绑定确定从哪个账户扣款。</li>
+<li><strong>开通服务。</strong> 按产品版本映射网关 API 和 Plan，创建或复用 Gravitee Application，保存 Subscription 标识。若需要审批，显示“待审批”。应用绑定、访问授权和必要的计费配置均有效后才允许调用。</li>
+<li><strong>处理超时。</strong> 重复申请返回原申请进度。管理接口超时先核对映射与操作记录，不能确认时显示“待核实”，暂停发钥并交运营核对。归属冲突时阻止新调用。</li>
+<li><strong>轮换与撤销。</strong> 轮换时公布旧钥到期时间。紧急撤销时阻断相关访问，核实网关已拒绝旧钥后才显示“已撤销”。保留原调用和账务归属。</li>
+</ol>
+<p>实现参考：Gravitee 4.10 的<a href="https://documentation.gravitee.io/apim/4.10/how-to-guides/use-case-tutorials/create-applications-and-subscriptions-using-the-management-api">应用与订阅管理接口</a>、<a href="https://documentation.gravitee.io/apim/4.10/secure-and-expose-apis/plans/api-key">共享密钥的限制</a>和<a href="https://documentation.gravitee.io/apim/4.10/create-and-configure-apis/apply-policies/policy-reference/api-key">自定义凭证请求头</a>。</p>
+<h3 id="示例小元开通文本摘要服务">示例：小元开通文本摘要服务<a class="headerlink" href="#示例小元开通文本摘要服务" title="Permanent link">¶</a></h3>
+<p>小元点击“开通”后，开发者平台后端根据登录会话确认笔记脚本 <code>app_notes</code> 属于他，再通过 Platform Core 申请产品授权。下面只演示这次交互，<code>/console/v1</code> 是开发者平台的内部接口路径，不是平台公共 API。</p>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/console/v1/applications/app_notes/grants</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Cookie</span><span class="o">:</span> <span class="l">session=&lt;console-session&gt;</span>
+<span class="na">X-CSRF-Token</span><span class="o">:</span> <span class="l">&lt;csrf-token&gt;</span>
+<span class="na">Idempotency-Key</span><span class="o">:</span> <span class="l">notes-summary-01</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"product_id"</span><span class="p">:</span><span class="s2">"summary"</span><span class="p">,</span><span class="nt">"major_version"</span><span class="p">:</span><span class="mi">1</span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">202</span> <span class="ne">Accepted</span>
+<span class="na">Location</span><span class="o">:</span> <span class="l">/console/v1/applications/app_notes/grants/grant_01</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"grant_id"</span><span class="p">:</span><span class="s2">"grant_01"</span><span class="p">,</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"pending_approval"</span><span class="p">}</span>
+</code></pre></div>
+<p>这里跟踪的是开通申请。实际调用产品时才创建产品 Run。幂等键按操作人、账户、方法和路径隔离，同键不同内容返回 <code>409</code>。会话失效返回 <code>401</code>，权限不足返回 <code>403</code>。错误格式见<a href="protocols.html">协议基础</a>。</p>
+<h3 id="受控终端如何领取密钥">受控终端如何领取密钥？<a class="headerlink" href="#受控终端如何领取密钥" title="Permanent link">¶</a></h3>
+<p>若采用受控终端方案，终端发起 OIDC 授权码流程（PKCE），浏览器完成登录后，终端凭短期用户访问令牌调用领取接口。服务端验证令牌受众、领取权限、账户归属和密钥状态，原子地标记已领取，仅向终端返回一次密钥，响应带 <code>Cache-Control: no-store</code>。</p>
+<p>领取接口使用用户令牌和幂等键。已领取或并发重复领取返回 <code>409</code>。若首次响应丢失，开发者发起轮换并撤销原钥，避免从缓存或日志重放明文。限制单次领取由 Platform Core 实施，Gravitee 管理接口的密钥读取权限仅授予受控适配器。</p>
+<h2 id="一次按量调用如何结算">一次调用如何关联到费用？<a class="headerlink" href="#一次按量调用如何结算" title="Permanent link">¶</a></h2>
+<p>服务开通并充值到账后，小元运行脚本，提交一段读书笔记。下面用一次同步调用说明，具体产品的输入输出和异步流程见 <a href="http-contract.html">HTTP API 契约</a>和 <a href="agent-contract.html">Agent 契约</a>。</p>
+<div class="highlight"><pre><span></span><code><span class="nf">POST</span> <span class="nn">/v1/summary/runs</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">api.example.com</span>
+<span class="na">X-API-Key</span><span class="o">:</span> <span class="l">&lt;application-key&gt;</span>
+<span class="na">Idempotency-Key</span><span class="o">:</span> <span class="l">summary-001</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
+
+<span class="p">{</span><span class="nt">"input"</span><span class="p">:</span><span class="s2">"读完一章后，我先合上书，用自己的话写下要点，再翻书检查遗漏。"</span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run_001"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"succeeded"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"读完一章，先回忆要点，再对照原文查漏。"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"usage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call"</span><span class="p">,</span><span class="w"> </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>程序用 <code>run_id</code> 关联调用记录和收费单。这个示例只按成功调用次数收费，相同请求用原幂等键重试，不重复执行或扣费。结果未知时先查原调用，不能换键重跑。</p>
+<p><strong>预付费方案待评审。</strong> API Key 只证明调用应用。允许脚本自动扣费前，小元需确认应用、产品、价格版本和单次上限。授权失效、价格变化或超限时须重新确认。执行前报价、建单并预留资金，余额不足返回 <code>402</code>。结算、释放与对账遵循<a href="metering-billing.html">用量与收费契约</a>。</p>
+<h2 id="account-activity">充值、调用和消费怎么核对？<a class="headerlink" href="#account-activity" title="Permanent link">¶</a></h2>
+<p>假设小元的个人账户初始余额为 0 元。他用微信充值 100 元，再运行脚本成功生成一次摘要。为方便核算，示例单价设为 2 元，期间没有其他交易。</p>
+<table>
+<thead>
+<tr>
+<th>时点</th>
+<th style="text-align: right;">可用余额</th>
+<th style="text-align: right;">冻结金额</th>
+<th style="text-align: right;">累计实扣</th>
+<th>客户看到的记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>微信已收款，平台尚未入账</td>
+<td style="text-align: right;">0 元</td>
+<td style="text-align: right;">0 元</td>
+<td style="text-align: right;">0 元</td>
+<td>充值单：已支付，入账中</td>
+</tr>
+<tr>
+<td>平台确认入账</td>
+<td style="text-align: right;">100 元</td>
+<td style="text-align: right;">0 元</td>
+<td style="text-align: right;">0 元</td>
+<td>充值单：已到账</td>
+</tr>
+<tr>
+<td>发起调用，预留 2 元</td>
+<td style="text-align: right;">98 元</td>
+<td style="text-align: right;">2 元</td>
+<td style="text-align: right;">0 元</td>
+<td>调用：执行中；收费单：已预留</td>
+</tr>
+<tr>
+<td>调用成功，扣款已确认</td>
+<td style="text-align: right;">98 元</td>
+<td style="text-align: right;">0 元</td>
+<td style="text-align: right;">2 元</td>
+<td>调用：成功；收费单：已结算</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么结算后可用余额还是 98 元？</strong> 发起调用时已经冻结了 2 元，结算时从冻结金额扣除，不再减一次可用余额。如果调用失败并确认释放预留，可用余额恢复到 100 元，实扣为 0 元。</p>
+<h3 id="topups">费用中心 → 在线充值与充值记录<a class="headerlink" href="#topups" title="Permanent link">¶</a></h3>
+<p>充值只增加小元个人账户的可用余额，不会自动开通服务。确认页显示<strong>收款账户名称、充值金额、支付渠道、订单有效期</strong>。</p>
+<ol>
+<li><strong>创建订单。</strong> 小元输入 100 元，选择微信支付。开发者平台后端校验个人账户状态和充值权限，按<a href="payment-contract.html#http-契约">支付接口</a>创建充值单。页面显示平台订单号、二维码和到期时间。</li>
+<li><strong>等待到账。</strong> 扫码后页面查询原单。支付渠道确认收款后显示“已支付，入账中”；只有 <code>credited</code> 才显示“已到账”并刷新余额。用户关闭页面不影响后台处理。</li>
+<li><strong>查看记录。</strong> 支持按订单号、创建时间、渠道和状态筛选。详情显示下单金额、实际入账金额、已退款金额、创建时间和到账时间。重新打开待支付订单时显示原单的有效支付信息。</li>
+<li><strong>处理异常。</strong> 创建超时用原幂等键重试。收到 <code>409 topup_in_progress</code> 时打开已有订单；已付款但未到账时提示“请勿重复支付”，由后台查单。需人工核实时显示订单号和联系支持入口，不允许客户手工标记到账。</li>
+</ol>
+<h3 id="call-history">开发者工作台 → 调用记录<a class="headerlink" href="#call-history" title="Permanent link">¶</a></h3>
+<p>小元想知道“脚本这次生成摘要了吗？”列表按 <code>run_id</code> 展示，一次逻辑调用只占一行。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>页面行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>找到调用</td>
+<td>选择应用，按提交时间、产品、执行状态筛选，或输入 <code>run_id</code>、<code>request_id</code> 精确定位。多个请求编号可指向同一个任务。</td>
+</tr>
+<tr>
+<td>查看详情</td>
+<td>展示产品版本、提交和完成时间、耗时、状态、计量用量、错误码及结果有效期。失败时给出脱敏原因；状态未知时查询原任务，不建议重新提交。</td>
+</tr>
+<tr>
+<td>查看结果</td>
+<td>按产品契约和资源权限展示结果。结果到期后保留历史调用状态和用量。</td>
+</tr>
+<tr>
+<td>核对费用</td>
+<td>核验账户归属和查账权限后，显示这次调用的收费明细。没有收费单时区分“不计费”和“待核实”，不能直接显示“实扣 0 元”。</td>
+</tr>
+</tbody>
+</table>
+<p>入口认证失败或余额不足等请求若尚未创建 Run，不生成虚假调用记录。页面提示使用响应中的 <code>request_id</code> 排查。</p>
+<h3 id="spending">费用中心 → 消费记录<a class="headerlink" href="#spending" title="Permanent link">¶</a></h3>
+<p>小元想核实“这次摘要扣了多少钱？”列表以收费单 <code>charge_id</code> 为一行，按收费单创建时间、应用、产品和收费状态筛选，也可以按 <code>charge_id</code> 或 <code>run_id</code> 查询。详情展示计量数量和单位、报价时的价格版本、单价、预留金额、实扣金额、结算时间和相关调用编号。</p>
+<ul>
+<li><strong>按状态展示金额。</strong> 预留和结算中不算已消费；待核实显示“实扣待确认”，不把未知金额写成零。取消并释放预留与零价结算都可能实扣 0 元，但必须保留不同的收费状态。</li>
+<li><strong>按结算时间汇总。</strong> 账期按北京时间划分，只汇总期内已结算的实际消费，冲正单独列示并计入净额。跨月任务可在上月调用记录、本月消费账单中出现。充值和充值退款不计入服务消费。</li>
+<li><strong>按权限追溯。</strong> 点击调用编号返回有权查看的任务摘要。查账权限不包含读取业务输入和结果的权限。充值单和收费单通过客户账户归集，不假定某次充值对应某次调用。</li>
+</ul>
+<p>例如，小元在调用记录里看到 <code>run_001</code> 已成功，打开对应收费单 <code>chg_001</code> 却可能仍看到“结算中”。执行状态和收费状态分别更新。发现用量或扣款不一致时，按<a href="metering-billing.html#消费对账">消费对账</a>核实原记录，不重新调用产品。</p>
+<h3 id="activity-api">工作台接口草案<a class="headerlink" href="#activity-api" title="Permanent link">¶</a></h3>
+<p>以下路径相对于 <code>/console/v1</code>。浏览器使用开发者平台会话，写操作需附带 CSRF 令牌和 <code>Idempotency-Key</code>。浏览器不直接访问支付渠道管理接口、Lago 或 Blnk。</p>
+<table>
+<thead>
+<tr>
+<th>方法与相对路径</th>
+<th>输入或返回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /balance</code></td>
+<td>返回 <code>available_cents</code>、<code>reserved_cents</code>、<code>currency</code>、<code>as_of</code>，以账本为准。</td>
+</tr>
+<tr>
+<td><code>POST /topups</code></td>
+<td>提交 <code>{"channel":"wechat","amount_cents":10000}</code>。首次创建返回 <code>201</code>，同键重放返回 <code>200</code>，包含原单号、状态、支付参数及到期时间。</td>
+</tr>
+<tr>
+<td><code>GET /topups</code>、<code>GET /topups/{topup_id}</code></td>
+<td>按 <code>channel</code>、<code>state</code> 查询列表，按订单号查看支付、入账与退款摘要。</td>
+</tr>
+<tr>
+<td><code>GET /applications/{app_id}/runs</code>、<code>GET /applications/{app_id}/runs/{run_id}</code></td>
+<td>按 <code>product_id</code>、<code>status</code>、<code>request_id</code> 筛选，详情返回执行结果摘要和有权查看的收费单引用。</td>
+</tr>
+<tr>
+<td><code>GET /charges</code>、<code>GET /charges/{charge_id}</code></td>
+<td>按 <code>application_id</code>、<code>product_id</code>、<code>state</code>、<code>run_id</code> 筛选。按账期核对时指定 <code>time_basis=settled_at</code>，默认 <code>created_at</code>。</td>
+</tr>
+</tbody>
+</table>
+<p>列表用 <code>from</code>、<code>to</code> 表示左闭右开的 UTC 时间区间，按所选时间和记录编号倒序，采用<a href="http-contract.html#分页与条件请求">游标分页</a>，默认 50 条、最多 200 条。金额用人民币分传输，页面显示元。服务端对列表、详情、关联跳转和下载逐次校验权限，不以链接或编号作为授权依据。</p>
+<p>下面是三个详情页的字段摘录，示例数据取自同一账户。各页独立查询，不是一个合并接口：</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"topup"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"topup_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"top_123"</span><span class="p">,</span><span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"credited"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"channel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wechat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"credited_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"run"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run_001"</span><span class="p">,</span><span class="w"> </span><span class="nt">"application_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"app_notes"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"product_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"summary"</span><span class="p">,</span><span class="w"> </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"succeeded"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"usage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"call"</span><span class="p">,</span><span class="w"> </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"charge"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"charge_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"chg_001"</span><span class="p">,</span><span class="w"> </span><span class="nt">"run_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run_001"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"settled"</span><span class="p">,</span><span class="w"> </span><span class="nt">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CNY"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"unit_price_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"actual_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="实施与验收">实施与验收<a class="headerlink" href="#实施与验收" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>验收条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户入口</td>
+<td>仅凭平台账号、文档和公开 API，客户即可开通、调用和查账。无需登录网关门户，页面、示例和错误提示不依赖网关管理地址或内部标识。</td>
+</tr>
+<tr>
+<td>自助开通</td>
+<td>无论应用由平台代建还是客户选择，都必须绑定正确的客户账户。审批中无法调用。模拟管理接口超时后，重复申请只产生一条有效授权。</td>
+</tr>
+<tr>
+<td>凭证与隔离</td>
+<td>小元只能管理自己的密钥、查看自己的调用记录。轮换后新钥可用，已撤销的旧钥被拒绝。审计可定位操作者，日志中查不到密钥明文。</td>
+</tr>
+<tr>
+<td>按量消费</td>
+<td>同键重试不重复计费。按 <code>run_id</code> 核对小元的个人账户、Lago 事件与 Blnk 交易。</td>
+</tr>
+<tr>
+<td>充值到账</td>
+<td>关闭页面后仍能查到原单；同一支付通知重复送达，100 元只入账一次。</td>
+</tr>
+<tr>
+<td>记录互查</td>
+<td>通过请求编号找到原任务，再按 Run 找到 2 元收费单；预留不重复计入实扣。查看收费单与读取笔记原文分别鉴权。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>待实测</strong>的部分包括本机 Gravitee 4.10 管理账号的最小权限、轮换和撤销的实际生效时间，以及程序自动消费授权与现有收费单确认流程的衔接。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚">
+        
+          
+          <a href="selection-faq.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 10 · 技术选型答疑">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                10 · 技术选型答疑
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="operations-platform.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 12 · 业务运营平台的实现">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                12 · 业务运营平台的实现
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "navigation.top", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

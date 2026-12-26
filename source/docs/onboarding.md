@@ -1,6 +1,6 @@
 # 06　服务接入与权限验收
 
-当前本机已发布普通 HTTP、OCR 和 Agent 服务。所有服务都通过 Gravitee 暴露，YQ Dev 根据服务绑定选择执行端并关联 Lago 用量指标。
+当前本机已发布普通 HTTP、OCR 和 Agent 服务。所有服务都通过 Gravitee 暴露，Platform Core 根据服务绑定选择执行端并关联 Lago 用量指标。
 
 ## 已发布服务
 
@@ -14,7 +14,7 @@ Agent 当前连接三个 MCP 工具：`list_products`、`get_product` 和 `searc
 
 ## 6.1 服务绑定的配置
 
-管理员在 [YQ Dev 服务绑定](http://localhost:18090/#/services)中维护以下内容：
+管理员在 [业务运营平台 · 服务绑定](http://localhost:18090/#/services)中维护以下内容：
 
 | 配置项 | 作用 |
 | --- | --- |
@@ -46,7 +46,7 @@ Agent 当前连接三个 MCP 工具：`list_products`、`get_product` 和 `searc
 - API Key 和订阅有效；
 - 内部应用标记生效；
 - 余额为零仍可调用；
-- YQ Dev 记录 `billing_mode = internal`；
+- Platform Core 记录 `billing_mode = internal`；
 - Lago 收到 `yq_*` 用量事件；
 - Blnk 没有冻结和扣款流水。
 
@@ -54,7 +54,7 @@ Agent 当前连接三个 MCP 工具：`list_products`、`get_product` 和 `searc
 
 使用外部应用的有效 API Key 调用同一服务，确认：
 
-- 有效订阅可以进入 YQ Dev；
+- 有效订阅可以进入 Platform Core；
 - 余额不足时返回 `402 insufficient_balance`；
 - 余额充足时进入预付费链路；
 - 调用成功后产生 Lago 用量并进入 Blnk 结算。
@@ -66,9 +66,9 @@ Agent 当前连接三个 MCP 工具：`list_products`、`get_product` 和 `searc
 - Agent 返回任务状态和结果；
 - Agent 产生工具调用记录；
 - MCP Server 返回结构化工具结果；
-- YQ Dev 的 `run_id` 与 Lago 用量事件关联；
+- Platform Core 的 `run_id` 与 Lago 用量事件关联；
 - 同一个会话可以继续多轮调用。
 
-当前已经验证 YQ Dev 和网关重启后的会话关系恢复。kagent Pod 重建、模型服务故障转移和生产级长任务恢复仍需单独验收。
+当前已经验证 Platform Core 和网关重启后的会话关系恢复。kagent Pod 重建、模型服务故障转移和生产级长任务恢复仍需单独验收。
 
 [返回平台总体设计](index.md) · [查看完整首次调用流程](first-call.md)
